@@ -143,15 +143,16 @@ nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight
 <section id="ask">
   <h2>상담·체험 신청</h2>
   <p class="lead">남겨 주시면 원장님이 직접 연락드려요.</p>
-  <div class="card">
-    <div class="f"><label>보호자 성함</label><input type="text" placeholder="예: 김OO 어머님"></div>
-    <div class="f"><label>연락처</label><input type="tel" placeholder="010-0000-0000"></div>
-    <div class="f"><label>아이 나이</label><select><option>골라 주세요</option><option>5세</option><option>6세</option><option>7세</option><option>초1~2</option><option>초3~4</option><option>초5~6</option></select></div>
-    <div class="f"><label>관심 있는 운동</label><select id="askSport"><option>아직 모르겠어요</option></select></div>
-    <div class="f"><label>궁금한 점 <span class="small">(선택)</span></label><textarea rows="3" placeholder="예: 운동을 처음 해요, 차량이 되나요?"></textarea></div>
-    <button class="btn" onclick="document.getElementById('done').style.display='block';this.disabled=true">신청하기</button>
-    <div class="done" id="done">신청됐어요. 원장님이 확인하고 연락드릴게요. <span class="small">(시안이라 실제로는 저장되지 않아요)</span></div>
-    <p class="small" style="margin:10px 0 0">남겨 주신 정보는 상담 연락에만 써요.</p>
+  <div class="card" id="askForm">
+    <div class="f"><label for="aParent">보호자 성함</label><input type="text" id="aParent" maxlength="30" autocomplete="name" placeholder="예: 김OO 어머님"></div>
+    <div class="f"><label for="aTel">연락처</label><input type="tel" id="aTel" maxlength="13" autocomplete="tel" inputmode="numeric" placeholder="010-0000-0000"></div>
+    <div class="f"><label for="aAge">아이 나이</label><select id="aAge"><option value="">골라 주세요</option><option>5세</option><option>6세</option><option>7세</option><option>초1~2</option><option>초3~4</option><option>초5~6</option></select></div>
+    <div class="f"><label for="askSport">관심 있는 운동</label><select id="askSport"><option>아직 모르겠어요</option></select></div>
+    <div class="f"><label for="aMemo">궁금한 점 <span class="small">(선택)</span></label><textarea id="aMemo" rows="3" maxlength="500" placeholder="예: 운동을 처음 해요, 차량이 되나요?"></textarea></div>
+    <input type="text" id="aHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin:4px 0 2px"><input type="checkbox" id="aAgree" style="width:auto;margin-top:3px"><span>상담 연락을 위해 성함·연락처·아이 나이를 받아요. 상담에만 쓰고, 상담이 끝나면 지워요. 동의해요.</span></label>
+    <button class="btn" id="aSend">신청하기</button>
+    <div class="done" id="done"></div>
   </div>
 </section>
 
@@ -199,6 +200,19 @@ $('days').onclick=e=>{if(e.target.dataset.d){day=e.target.dataset.d;draw();}};
 $('filter').onclick=e=>{if(e.target.dataset.s){only=e.target.dataset.s==='전체'?'':e.target.dataset.s;draw();}};
 const td='일월화수목금토'[new Date().getDay()];if(TT[td])day=td;draw();
 document.querySelector('.seg').onclick=e=>{const v=e.target.dataset.v;if(!v)return;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.vac').forEach(d=>d.classList.toggle('on',d.id==='v-'+v));};
+const HOME_API='https://script.google.com/macros/s/AKfycby2fpR6ZbNSyG1GkZVz_NYJ8jIj4g1Ky2wjB1D_jO4dV0PGl8IiqNfYEvhqWf2aEbomsw/exec';
+$('aSend').onclick=async()=>{const v=id=>$(id).value.trim(),msg=t=>{$('done').style.display='block';$('done').textContent=t;};
+  const tel=v('aTel').replace(/\D/g,'');
+  if(!v('aParent'))return msg('보호자 성함을 적어 주세요.');
+  if(!/^010\d{8}$/.test(tel))return msg('연락처를 010으로 시작하는 11자리로 적어 주세요.');
+  if(!$('aAgree').checked)return msg('개인정보 이용에 동의해 주세요.');
+  const b=$('aSend');b.disabled=true;b.textContent='보내는 중…';
+  try{const r=await fetch(HOME_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'consult',parent:v('aParent'),tel,age:v('aAge'),cls:v('askSport'),memo:v('aMemo'),hp:$('aHp').value,agree:true})});
+    const j=await r.json();if(!j.ok)throw new Error(j.msg||'');
+    msg('신청됐어요. 원장님이 확인하고 연락드릴게요.');b.textContent='신청 완료';
+    ['aParent','aTel','aMemo'].forEach(id=>$(id).value='');
+  }catch(e){msg((e.message&&!/fetch|JSON|network/i.test(e.message)?e.message+' ':'')+'보내지 못했어요. 잠시 뒤 다시 눌러 주세요.');b.disabled=false;b.textContent='신청하기';}
+};
 const navs=[...document.querySelectorAll('nav a')];navs.forEach(a=>a.addEventListener('click',()=>{navs.forEach(x=>x.classList.remove('on'));a.classList.add('on');}));
 </script>
 </body></html>
