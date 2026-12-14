@@ -51,6 +51,10 @@ footer{padding:20px 18px;color:var(--sub);font-size:13px;text-align:center}
 .cats a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;white-space:nowrap}
 .cats a.on{background:var(--main);border-color:var(--main);color:#fff}
 body.sub header{padding:14px 20px 16px;border-radius:0 0 18px 18px}body.sub header h1,body.sub header p,body.sub header .chips{display:none}
+.shots{display:flex;gap:10px;overflow-x:auto;padding:2px 18px 8px;margin:0 -18px;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none}.shots::-webkit-scrollbar{display:none}
+.shots figure{flex:0 0 46%;margin:0;scroll-snap-align:start}.shots img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;background:#e9eef0}
+.shots figcaption{font-size:13px;font-weight:700;margin-top:6px}.shots figcaption span{display:block;font-weight:400;color:var(--sub);font-size:12px}
+.skiimg{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 70%;border-radius:14px;display:block;margin-bottom:12px}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:9}
 nav .in{display:flex;max-width:560px;width:100%}nav a{flex:1;text-align:center;text-decoration:none;color:var(--sub);font-size:12px;padding:8px 0 10px}
 nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight:700}
@@ -93,6 +97,19 @@ nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight
 </div>
 
 <a class="vac-bn" href="#vacation" data-page="home"><b>겨울방학 특강 모집 중 ›</b><span>1월 4일 ~ 2월 19일 · 오전 1부·2부 · 원하는 날짜만 골라요</span></a>
+
+<section id="photos" data-page="home">
+  <h2>우리 수업 장면</h2>
+  <p class="lead">실제 수업 사진이에요. 옆으로 넘겨 보세요. (아이 얼굴은 가렸어요)</p>
+  <div class="shots">
+    <figure><img src="img/inline.jpg" alt="인라인 수업" loading="lazy"><figcaption>인라인<span>콘 사이를 지나가요</span></figcaption></figure>
+    <figure><img src="img/sports.jpg" alt="생활체육 수업" loading="lazy"><figcaption>생활체육<span>장애물 뛰어넘기</span></figcaption></figure>
+    <figure><img src="img/soccer.jpg" alt="축구 수업" loading="lazy"><figcaption>초등축구<span>공 몰고 콘 지나가기</span></figcaption></figure>
+    <figure><img src="img/basket.jpg" alt="농구 수업" loading="lazy"><figcaption>농구<span>제자리 드리블</span></figcaption></figure>
+    <figure><img src="img/kidsgym.jpg" alt="키즈짐 수업" loading="lazy"><figcaption>키즈짐<span>트램펄린 몸놀이</span></figcaption></figure>
+    <figure><img src="img/badminton.jpg" alt="배드민턴 수업" loading="lazy"><figcaption>배드민턴<span>라켓으로 셔틀콕 치기</span></figcaption></figure>
+  </div>
+</section>
 
 <section id="news" data-page="home">
   <h2>센터 소식</h2>
@@ -166,6 +183,7 @@ nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight
 <section id="ski" data-page="ski">
   <h2>스키 강습</h2>
   <div class="card ski">
+    <img class="skiimg" src="img/ski.jpg" alt="스키 강습 날 슬로프">
     <b>처음 타는 아이도 A자 멈추기부터 차근차근</b>
     <ol class="steps"><li>장비 신고 걷기 · 넘어졌다 일어나기</li><li>A자로 멈추기 · 방향 바꾸기</li><li>리프트 타고 내려오기</li></ol>
     <dl class="kv">
