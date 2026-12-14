@@ -16,7 +16,7 @@ header{background:linear-gradient(160deg,var(--main),var(--deep));color:#fff;pad
 .brand b{font-size:19px;display:block}.brand span{font-size:13px;opacity:.85}
 header h1{font-size:24px;line-height:1.4;margin:20px 0 6px}header p{margin:0;font-size:15px;opacity:.9}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.chips i{font-style:normal;font-size:13px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:3px 10px;border-radius:20px}
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-18px 16px 0;position:relative}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 16px 0;position:relative}
 .quick a{display:block;background:#fff;border-radius:16px;padding:14px;text-decoration:none;color:var(--ink);box-shadow:0 4px 14px rgba(31,94,112,.12)}
 .quick a b{display:block;font-size:16px}.quick a span{font-size:13px;color:var(--sub)}
 .quick a.hot{background:var(--sun)}.quick a.hot span{color:#5a4a10}
@@ -45,6 +45,12 @@ input,select,textarea{width:100%;font:inherit;padding:11px;border:1px solid #b9c
 .small{font-size:13px;color:var(--sub)}
 .home-add{background:var(--peach);border-radius:16px;padding:14px 16px;font-size:14px}
 footer{padding:20px 18px;color:var(--sub);font-size:13px;text-align:center}
+[hidden]{display:none!important}
+.cats{position:sticky;top:0;z-index:8;background:#f6f8f8;display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.cats::-webkit-scrollbar{display:none}
+.cats a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.cats a.on{background:var(--main);border-color:var(--main);color:#fff}
+body.sub header{padding:14px 20px 16px;border-radius:0 0 18px 18px}body.sub header h1,body.sub header p,body.sub header .chips{display:none}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:9}
 nav .in{display:flex;max-width:560px;width:100%}nav a{flex:1;text-align:center;text-decoration:none;color:var(--sub);font-size:12px;padding:8px 0 10px}
 nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight:700}
@@ -75,16 +81,20 @@ nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight
   <div class="chips"><i>원장 직강</i><i>차량 운행</i><i>주 1~3회</i></div>
 </header>
 
-<div class="quick">
+<div class="cats" id="cats">
+  <a href="#top" data-p="home">홈</a><a href="#time" data-p="time">시간표</a><a href="#discount" data-p="discount">할인 이벤트</a><a href="#vacation" data-p="vacation">방학특강 신청</a><a href="#ski" data-p="ski">스키 강습 신청</a><a href="#ask" data-p="ask">상담 신청</a><a href="#info" data-p="info">오시는 길</a>
+</div>
+
+<div class="quick" data-page="home">
   <a class="hot" href="https://script.google.com/macros/s/AKfycby2fpR6ZbNSyG1GkZVz_NYJ8jIj4g1Ky2wjB1D_jO4dV0PGl8IiqNfYEvhqWf2aEbomsw/exec"><div class="ico">✎</div><b>회원 가입원서</b><span>폰으로 3분이면 끝나요</span></a>
   <a href="#ask"><div class="ico">☎</div><b>상담·체험 신청</b><span>편한 시간에 연락드려요</span></a>
   <a href="#time"><div class="ico">◷</div><b>시간표</b><span>요일·종목별로 보기</span></a>
   <a href="#ski"><div class="ico">⛷</div><b>스키 강습</b><span>겨울 시즌 안내</span></a>
 </div>
 
-<a class="vac-bn" href="#vacation"><b>겨울방학 특강 모집 중 ›</b><span>1월 4일 ~ 2월 19일 · 오전 1부·2부 · 원하는 날짜만 골라요</span></a>
+<a class="vac-bn" href="#vacation" data-page="home"><b>겨울방학 특강 모집 중 ›</b><span>1월 4일 ~ 2월 19일 · 오전 1부·2부 · 원하는 날짜만 골라요</span></a>
 
-<section id="news">
+<section id="news" data-page="home">
   <h2>센터 소식</h2>
   <a class="card notice" href="#vacation" style="display:block;color:inherit;text-decoration:none"><span class="badge">모집 중</span><br><b>겨울방학 특강 모집해요</b><br><span class="small">2027년 1월 4일 ~ 2월 19일 · 오전 1부 9:00 / 2부 10:30 · 차량 무료<br>자세히 보기 ›</span></a>
   <a class="card notice" href="#discount" style="display:block;color:inherit;text-decoration:none"><span class="badge">상시</span><br><b>교육비 할인 이벤트</b><br><span class="small">첫 달 10% · 친구 추천 둘 다 10% · 형제 할인 · 1년 넘게 다니면 차량비 무료<br>자세히 보기 ›</span></a>
@@ -92,13 +102,13 @@ nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight
   <div class="card notice"><small>12월</small><br><b>스키 강습 진행 중</b><br><span class="small">강습 일정은 스키 칸을 봐 주세요.</span></div>
 </section>
 
-<section id="sports">
+<section id="sports" data-page="home">
   <h2>이런 운동을 해요</h2>
   <p class="lead">나이와 좋아하는 것에 맞춰 골라요. 처음이면 상담 때 같이 정해요.</p>
   <div class="sports" id="spList"></div>
 </section>
 
-<section id="time">
+<section id="time" data-page="time">
   <h2>겨울학기 시간표</h2>
   <p class="lead">요일을 누르고, 보고 싶은 종목만 골라 볼 수 있어요.</p>
   <div class="days" id="days"></div>
@@ -106,7 +116,7 @@ nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight
   <div class="card slots" id="slots"></div>
 </section>
 
-<section id="discount">
+<section id="discount" data-page="discount">
   <h2>교육비 할인 이벤트</h2>
   <p class="lead">주 2회 등록을 기준으로 늘 하고 있는 할인이에요. 내 아이에게 맞는 할인은 상담 때 같이 계산해 드려요.</p>
   <div class="card">
@@ -121,7 +131,7 @@ nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight
   </div>
 </section>
 
-<section id="vacation">
+<section id="vacation" data-page="vacation">
   <h2>방학 특강</h2>
   <p class="lead">방학에만 하는 오전 특강이에요. 정규 수업과 따로 신청해요.</p>
   <div class="seg"><button data-v="winter" class="on">겨울방학</button><button data-v="summer">여름방학</button></div>
@@ -152,7 +162,7 @@ nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight
   </div></div>
 </section>
 
-<section id="ski">
+<section id="ski" data-page="ski">
   <h2>스키 강습</h2>
   <div class="card ski">
     <b>처음 타는 아이도 A자 멈추기부터 차근차근</b>
@@ -184,7 +194,7 @@ nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight
   </div>
 </section>
 
-<section id="ask">
+<section id="ask" data-page="ask">
   <h2>상담·체험 신청</h2>
   <p class="lead">남겨 주시면 원장님이 직접 연락드려요.</p>
   <div class="card" id="askForm">
@@ -200,7 +210,7 @@ nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight
   </div>
 </section>
 
-<section id="info">
+<section id="info" data-page="info">
   <h2>찾아오시는 길</h2>
   <div class="card">
     <b>서울 성북구 보국문로 10 부광빌딩 3층</b>
@@ -278,6 +288,14 @@ $('sSend').onclick=async()=>{const v=id=>$(id).value.trim(),msg=t=>{$('sDone').s
     msg('신청됐어요. 날짜와 자리를 확인하고 연락드릴게요.');b.textContent='신청 완료';
   }catch(e){msg((e.message&&!/fetch|JSON|network/i.test(e.message)?e.message+' ':'')+'보내지 못했어요. 잠시 뒤 다시 눌러 주세요.');b.disabled=false;b.textContent='스키 강습 신청하기';}
 };
-const navs=[...document.querySelectorAll('nav a')];navs.forEach(a=>a.addEventListener('click',()=>{navs.forEach(x=>x.classList.remove('on'));a.classList.add('on');}));
+// 위 분류를 누르면 그 칸만 보여 줌 (주소 끝 #time 같은 표시로 바로 열 수도 있음)
+const PAGES=['time','discount','vacation','ski','ask','info'];
+function route(){const h=location.hash.slice(1),p=h==='skiForm'?'ski':(PAGES.includes(h)?h:'home');
+  document.querySelectorAll('[data-page]').forEach(e=>e.hidden=e.dataset.page!==p);
+  document.body.classList.toggle('sub',p!=='home');
+  document.querySelectorAll('#cats a').forEach(a=>{const on=a.dataset.p===p;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})});
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===(p==='home'?'#top':'#'+p)));
+  setTimeout(()=>{if(h==='skiForm')$('skiForm').scrollIntoView();else scrollTo(0,0)},0)}
+addEventListener('hashchange',route);route();
 </script>
 </body></html>
