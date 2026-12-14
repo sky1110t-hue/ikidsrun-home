@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아이키즈런스포츠클럽</title>
+<meta name="theme-color" content="#2f7f95">
+<meta name="description" content="서울 성북구 아이키즈런스포츠클럽 — 인라인·음악줄넘기·생활체육·축구·농구·스키, 시간표와 방학 특강 안내">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.jpg"><link rel="apple-touch-icon" href="logo.jpg">
+<style>
+:root{--main:#2f7f95;--deep:#1f5e70;--soft:#e4f1f2;--peach:#f8cbb1;--sun:#ffd25e;--ink:#26323a;--sub:#64717a;--line:#d9e0e3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#f6f8f8;color:var(--ink);font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.6;word-break:keep-all}
+.wrap{max-width:560px;margin:0 auto;padding:0 0 92px}
+.test{background:#fff3cd;color:#6b5200;text-align:center;font-size:13px;padding:7px 12px}
+header{background:linear-gradient(160deg,var(--main),var(--deep));color:#fff;padding:22px 20px 26px;border-radius:0 0 26px 26px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{height:48px;width:48px;object-fit:contain;background:#fff;border-radius:12px;padding:4px}
+.brand b{font-size:19px;display:block}.brand span{font-size:13px;opacity:.85}
+header h1{font-size:24px;line-height:1.4;margin:20px 0 6px}header p{margin:0;font-size:15px;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.chips i{font-style:normal;font-size:13px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:3px 10px;border-radius:20px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-18px 16px 0;position:relative}
+.quick a{display:block;background:#fff;border-radius:16px;padding:14px;text-decoration:none;color:var(--ink);box-shadow:0 4px 14px rgba(31,94,112,.12)}
+.quick a b{display:block;font-size:16px}.quick a span{font-size:13px;color:var(--sub)}
+.quick a.hot{background:var(--sun)}.quick a.hot span{color:#5a4a10}
+.ico{width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;margin-bottom:8px;color:var(--main)}
+.quick a.hot .ico{background:#fff4cc;color:#8a6a00}
+section{padding:26px 18px 6px}h2{font-size:20px;margin:0 0 4px}.lead{color:var(--sub);font-size:14px;margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+.notice{border-left:5px solid var(--main)}.notice small{color:var(--sub)}
+.sports{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px}.sp b{display:block;font-size:16px}.sp span{font-size:13px;color:var(--sub)}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.days button{flex:0 0 auto;font:inherit;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:7px 0;cursor:pointer}
+.days button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.slots{margin-top:10px}.slot{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-bottom:1px dashed var(--line)}
+.slot .t{flex:0 0 74px;white-space:nowrap;font-weight:700;color:var(--main)}.slot .c{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:14px;background:var(--soft);border-radius:8px;padding:3px 9px}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.filter button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:3px 11px;cursor:pointer}.filter button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slot.dim{opacity:.25}
+.ski{background:linear-gradient(160deg,#eaf6fb,#fff);border:1px solid #cfe7f1}
+ol.steps{margin:6px 0 0;padding-left:20px}ol.steps li{margin:4px 0}
+.btn{display:block;text-align:center;font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:13px;margin-top:10px;background:var(--main);color:#fff;border:0;width:100%;cursor:pointer}
+.btn.w{background:#fff;color:var(--main);border:2px solid var(--main)}
+.row{display:flex;gap:8px}.row .btn{flex:1}
+.f{margin:0 0 12px}.f label{display:block;font-weight:700;margin-bottom:5px;font-size:15px}
+input,select,textarea{width:100%;font:inherit;padding:11px;border:1px solid #b9c5ca;border-radius:10px;background:#fff;color:var(--ink)}
+.small{font-size:13px;color:var(--sub)}
+.home-add{background:var(--peach);border-radius:16px;padding:14px 16px;font-size:14px}
+footer{padding:20px 18px;color:var(--sub);font-size:13px;text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:9}
+nav .in{display:flex;max-width:560px;width:100%}nav a{flex:1;text-align:center;text-decoration:none;color:var(--sub);font-size:12px;padding:8px 0 10px}
+nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight:700}
+.vac-bn{display:block;margin:14px 16px 0;background:linear-gradient(120deg,#ff8a5c,#ffb36b);color:#fff;text-decoration:none;border-radius:16px;padding:14px 16px}
+.vac-bn b{font-size:17px;display:block}.vac-bn span{font-size:13px;opacity:.95}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#e9eef0;border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{font:inherit;font-weight:700;border:0;border-radius:11px;padding:9px 0;background:transparent;color:var(--sub);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.vac{display:none}.vac.on{display:block}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;background:#ffe2d3;color:#b4471a;margin-bottom:6px}
+.badge.gray{background:#e9eef0;color:var(--sub)}
+.kv{display:grid;grid-template-columns:62px 1fr;gap:6px 10px;margin:10px 0 0;font-size:15px}.kv dt{color:var(--sub);font-weight:700}.kv dd{margin:0}
+.perk{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.perk span{font-size:13px;background:#fff4e8;border:1px solid #ffd9b8;border-radius:8px;padding:3px 9px}
+.done{display:none;background:var(--soft);border-radius:12px;padding:14px;margin-top:10px}
+</style></head>
+<body><div class="wrap">
+<div class="test">준비 중인 화면이에요 — 곧 열어요</div>
+
+<header id="top">
+  <div class="brand"><img alt="아이키즈런" src="logo.jpg"><div><b>아이키즈런스포츠클럽</b><span>서울 성북구 · 5~13세 어린이 스포츠</span></div></div>
+  <h1>오늘 수업, 어떤 운동이<br>우리 아이에게 맞을까요?</h1>
+  <p>인라인부터 줄넘기·축구·농구·스키까지, 16년째 아이들과 함께 운동해요.</p>
+  <div class="chips"><i>원장 직강</i><i>차량 운행</i><i>주 1~3회</i></div>
+</header>
+
+<div class="quick">
+  <a class="hot" href="https://script.google.com/macros/s/AKfycby2fpR6ZbNSyG1GkZVz_NYJ8jIj4g1Ky2wjB1D_jO4dV0PGl8IiqNfYEvhqWf2aEbomsw/exec"><div class="ico">✎</div><b>회원 가입원서</b><span>폰으로 3분이면 끝나요</span></a>
+  <a href="#ask"><div class="ico">☎</div><b>상담·체험 신청</b><span>편한 시간에 연락드려요</span></a>
+  <a href="#time"><div class="ico">◷</div><b>시간표</b><span>요일·종목별로 보기</span></a>
+  <a href="#ski"><div class="ico">⛷</div><b>스키 강습</b><span>겨울 시즌 안내</span></a>
+</div>
+
+<a class="vac-bn" href="#vacation"><b>겨울방학 특강 모집 중 ›</b><span>1월 4일 ~ 2월 19일 · 오전 1부·2부 · 원하는 날짜만 골라요</span></a>
+
+<section id="news">
+  <h2>센터 소식</h2>
+  <div class="card notice"><small>12월</small><br><b>겨울학기 시간표가 나왔어요</b><br><span class="small">아래 시간표에서 요일별로 볼 수 있어요.</span></div>
+  <div class="card notice"><small>12월</small><br><b>스키 강습 진행 중</b><br><span class="small">강습 일정은 스키 칸을 봐 주세요.</span></div>
+</section>
+
+<section id="sports">
+  <h2>이런 운동을 해요</h2>
+  <p class="lead">나이와 좋아하는 것에 맞춰 골라요. 처음이면 상담 때 같이 정해요.</p>
+  <div class="sports" id="spList"></div>
+</section>
+
+<section id="time">
+  <h2>겨울학기 시간표</h2>
+  <p class="lead">요일을 누르고, 보고 싶은 종목만 골라 볼 수 있어요.</p>
+  <div class="days" id="days"></div>
+  <div class="filter" id="filter"></div>
+  <div class="card slots" id="slots"></div>
+</section>
+
+<section id="vacation">
+  <h2>방학 특강</h2>
+  <p class="lead">방학에만 하는 오전 특강이에요. 정규 수업과 따로 신청해요.</p>
+  <div class="seg"><button data-v="winter" class="on">겨울방학</button><button data-v="summer">여름방학</button></div>
+
+  <div class="vac on" id="v-winter"><div class="card">
+    <span class="badge">모집 중</span><br>
+    <b style="font-size:18px">겨울방학 특강 · 생활체육 + 인라인</b>
+    <dl class="kv">
+      <dt>기간</dt><dd>2027년 1월 4일(월) ~ 2월 19일(금)<br><span class="small">설 연휴 2/8·2/9 쉼 · 총 33회</span></dd>
+      <dt>시간</dt><dd>1부 오전 9:00~10:20<br>2부 오전 10:30~11:50</dd>
+      <dt>수업</dt><dd>월·수·금 생활체육 40분<br>화·목 음악줄넘기 40분<br>+ 매일 인라인 40분</dd>
+      <dt>신청</dt><dd>10회 이상, 원하는 날짜를 달력에서 골라요</dd>
+      <dt>정원</dt><dd>각 부 16명 (반당 8명)</dd>
+      <dt>차량</dt><dd>정릉·길음·돈암·삼양·미아 · 각 부 9명 선착순</dd>
+    </dl>
+    <div class="perk"><span>차량비 무료</span><span>걸어서 등원 5% 할인</span><span>20회 이상 10% 할인</span><span>친구 3명과 함께 5% 할인</span></div>
+    <p class="small" style="margin:10px 0 0">인라인 장비는 센터에 있어요. 운동복만 입고 오면 돼요. 정원이 차면 일찍 마감해요.</p>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf7x1lTs6RvWznimP89B3j35c3shjsmwbM4VPt9ysYjWJWh3w/viewform" target="_blank" rel="noopener">겨울방학 특강 신청하기</a>
+    <a class="btn w" href="#ask">먼저 상담하고 싶어요</a>
+  </div></div>
+
+  <div class="vac" id="v-summer"><div class="card">
+    <span class="badge gray">준비 중</span><br>
+    <b style="font-size:18px">여름방학 특강</b>
+    <p style="margin:8px 0 0">2027년 여름방학 특강은 일정이 정해지면 여기에 가장 먼저 올려요.</p>
+    <p class="small" style="margin:6px 0 0">방학 오전에 여러 운동을 골고루 하는 특강이에요. 알림을 받고 싶으면 아래 상담 칸에 '여름방학 특강'을 골라 남겨 주세요.</p>
+    <a class="btn w" href="#ask">여름 특강 알림 받기</a>
+  </div></div>
+</section>
+
+<section id="ski">
+  <h2>스키 강습</h2>
+  <div class="card ski">
+    <b>처음 타는 아이도 A자 멈추기부터 차근차근</b>
+    <ol class="steps"><li>장비 신고 걷기 · 넘어졌다 일어나기</li><li>A자로 멈추기 · 방향 바꾸기</li><li>리프트 타고 내려오기</li></ol>
+    <p class="small" style="margin:10px 0 0">강습 영상으로 자세를 살펴보고, 끝나면 부모님께 피드백을 보내 드려요.</p>
+    <a class="btn w" href="https://blog.naver.com/ileportsdae" target="_blank" rel="noopener">스키 강습 후기 보기</a>
+  </div>
+</section>
+
+<section id="ask">
+  <h2>상담·체험 신청</h2>
+  <p class="lead">남겨 주시면 원장님이 직접 연락드려요.</p>
+  <div class="card">
+    <div class="f"><label>보호자 성함</label><input type="text" placeholder="예: 김OO 어머님"></div>
+    <div class="f"><label>연락처</label><input type="tel" placeholder="010-0000-0000"></div>
+    <div class="f"><label>아이 나이</label><select><option>골라 주세요</option><option>5세</option><option>6세</option><option>7세</option><option>초1~2</option><option>초3~4</option><option>초5~6</option></select></div>
+    <div class="f"><label>관심 있는 운동</label><select id="askSport"><option>아직 모르겠어요</option></select></div>
+    <div class="f"><label>궁금한 점 <span class="small">(선택)</span></label><textarea rows="3" placeholder="예: 운동을 처음 해요, 차량이 되나요?"></textarea></div>
+    <button class="btn" onclick="document.getElementById('done').style.display='block';this.disabled=true">신청하기</button>
+    <div class="done" id="done">신청됐어요. 원장님이 확인하고 연락드릴게요. <span class="small">(시안이라 실제로는 저장되지 않아요)</span></div>
+    <p class="small" style="margin:10px 0 0">남겨 주신 정보는 상담 연락에만 써요.</p>
+  </div>
+</section>
+
+<section id="info">
+  <h2>찾아오시는 길</h2>
+  <div class="card">
+    <b>서울 성북구 보국문로 10 부광빌딩 3층</b>
+    <p class="small" style="margin:6px 0 0">차량 운행: 정릉 · 길음 · 돈암 · 삼양 · 미아</p>
+    <a class="btn w" href="https://map.naver.com/p/search/%EC%84%B1%EB%B6%81%EA%B5%AC%20%EB%B3%B4%EA%B5%AD%EB%AC%B8%EB%A1%9C%2010" target="_blank" rel="noopener">네이버 지도로 보기</a>
+  </div>
+  <div class="row">
+    <a class="btn w" href="https://blog.naver.com/ileportsdae" target="_blank" rel="noopener">블로그</a>
+    <a class="btn w" href="https://www.instagram.com/ikidsrun_sportsclub" target="_blank" rel="noopener">인스타그램</a>
+  </div>
+  <div class="home-add" style="margin-top:14px"><b>앱처럼 쓰기</b><br>아이폰: 공유 버튼 → 홈 화면에 추가<br>갤럭시: 오른쪽 위 ⋮ → 홈 화면에 추가</div>
+</section>
+
+<footer>아이키즈런스포츠클럽 · 서울 성북구<br>이 화면은 비밀번호·카드번호를 묻지 않고, 앱 설치도 필요 없어요.</footer>
+</div>
+
+<nav><div class="in">
+  <a href="#top" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
+  <a href="#time"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>시간표</a>
+  <a href="https://script.google.com/macros/s/AKfycby2fpR6ZbNSyG1GkZVz_NYJ8jIj4g1Ky2wjB1D_jO4dV0PGl8IiqNfYEvhqWf2aEbomsw/exec"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>가입원서</a>
+  <a href="#ask"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg>상담</a>
+</div></nav>
+
+<script>
+const J='음악줄넘기',K='키즈짐(5·6·7세)',I='인라인',L='생활체육',D='방송댄스';
+const TT={월:{15:[L],16:[I],17:[L],18:[D],20:['농구']},화:{15:[I,J],16:[I,J],17:[K,J],18:[I,J],19:['배드민턴']},수:{15:[I],16:[L],17:['초등축구'],18:['농구'],19:[D,I]},목:{15:[L,J],16:[I,J],17:[K,J],18:[L,J],19:['배드민턴']},금:{15:[L,J],16:[I,J],17:[L,J],18:[I,J],19:['농구'],20:['농구']},토:{9:[I,D],10:[I,J],11:[I,L],12:[I,K]}};
+const SP=[['인라인','6세~ · 균형과 자신감'],['음악줄넘기','초등 · 박자 맞춰 뛰기'],['키즈짐(5·6·7세)','유아 · 몸놀이 기초'],['생활체육','초등 · 여러 운동 골고루'],['방송댄스','초등 · K-POP 춤'],['초등축구','초등 · 공과 팀 놀이'],['농구','초등 · 드리블·슛'],['배드민턴','초등 · 라켓 감각']];
+const $=id=>document.getElementById(id);
+$('spList').innerHTML=SP.map(s=>'<div class="sp"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join('');
+$('askSport').innerHTML+=SP.map(s=>'<option>'+s[0]+'</option>').join('')+'<option>스키 강습</option><option>겨울방학 특강</option><option>여름방학 특강</option>';
+const DAYS=Object.keys(TT);let day=DAYS[0],only='';
+const all=[...new Set(DAYS.flatMap(d=>Object.values(TT[d]).flat()))];
+function draw(){
+  $('days').innerHTML=DAYS.map(d=>'<button class="'+(d===day?'on':'')+'" data-d="'+d+'">'+d+'</button>').join('');
+  $('filter').innerHTML=['전체',...all].map(s=>'<button class="'+((s==='전체'?'':s)===only?'on':'')+'" data-s="'+s+'">'+s+'</button>').join('');
+  const hrs=Object.keys(TT[day]).map(Number).sort((a,b)=>a-b);
+  $('slots').innerHTML=hrs.map(h=>{const c=TT[day][h],hit=!only||c.includes(only);
+    return '<div class="slot'+(hit?'':' dim')+'"><div class="t">'+(h<12?'오전 ':'오후 ')+(h>12?h-12:h)+'시</div><div class="c">'+c.map(x=>'<span class="tag">'+x+'</span>').join('')+'</div></div>';}).join('');
+}
+$('days').onclick=e=>{if(e.target.dataset.d){day=e.target.dataset.d;draw();}};
+$('filter').onclick=e=>{if(e.target.dataset.s){only=e.target.dataset.s==='전체'?'':e.target.dataset.s;draw();}};
+const td='일월화수목금토'[new Date().getDay()];if(TT[td])day=td;draw();
+document.querySelector('.seg').onclick=e=>{const v=e.target.dataset.v;if(!v)return;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.vac').forEach(d=>d.classList.toggle('on',d.id==='v-'+v));};
+const navs=[...document.querySelectorAll('nav a')];navs.forEach(a=>a.addEventListener('click',()=>{navs.forEach(x=>x.classList.remove('on'));a.classList.add('on');}));
+</script>
+</body></html>
