@@ -78,6 +78,7 @@ nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight
 .perk{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.perk span{font-size:13px;background:#fff4e8;border:1px solid #ffd9b8;border-radius:8px;padding:3px 9px}
 #sDates span{cursor:pointer;font-weight:700}
 .done{display:none;background:var(--soft);border-radius:12px;padding:14px;margin-top:10px}
+.filter button{min-height:38px;padding:7px 13px}
 </style></head>
 <body><div class="wrap">
 <div class="test">준비 중인 화면이에요 — 곧 열어요</div>
@@ -172,7 +173,7 @@ nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight
       <dt>차량</dt><dd>정릉·길음·돈암·삼양·미아 · 각 부 9명 선착순</dd>
     </dl>
     <div class="perk"><span>차량비 무료</span><span>걸어서 등원 5% 할인</span><span>20회 이상 10% 할인</span><span>친구 3명과 함께 5% 할인</span></div>
-    <p class="small" style="margin:10px 0 0">인라인 장비는 센터에 있어요. 운동복만 입고 오면 돼요. 정원이 차면 일찍 마감해요.</p>
+    <p class="small" style="margin:10px 0 0">인라인 장비는 센터에 있어요. 운동복만 입고 오면 돼요. 정원이 차면 일찍 마감해요.<br>특강은 빠진 날의 보강과 환불이 안 돼요. 날짜를 잘 보고 골라 주세요.</p>
     <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf7x1lTs6RvWznimP89B3j35c3shjsmwbM4VPt9ysYjWJWh3w/viewform" target="_blank" rel="noopener">겨울방학 특강 신청하기</a>
     <a class="btn w" href="#ask">먼저 상담하고 싶어요</a>
   </div></div>
@@ -193,6 +194,7 @@ nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight
     <b>처음 타는 아이도 A자 멈추기부터 차근차근</b>
     <ol class="steps"><li>장비 신고 걷기 · 넘어졌다 일어나기</li><li>A자로 멈추기 · 방향 바꾸기</li><li>리프트 타고 내려오기</li></ol>
     <dl class="kv">
+      <dt>대상</dt><dd>6세부터, 처음 타는 아이도 가능</dd>
       <dt>장소</dt><dd>엘리시안 강촌</dd>
       <dt>인원</dt><dd>입문·초급 1:3, 중급·상급 1:4 소수 강습<br><span class="small">개인·가족 레슨도 돼요</span></dd>
       <dt>하루</dt><dd>아침 7시 전 차량 출발 → 9~12시 강습 3시간 → 점심 → 오후 2시 30분 무렵 차량으로 귀가</dd>
@@ -229,7 +231,7 @@ nav a svg{display:block;margin:0 auto 2px}nav a.on{color:var(--main);font-weight
   <h2>보강 수업 신청</h2>
   <p class="lead">빠진 수업은 센터의 다른 수업으로 보강할 수 있어요. 종목이 달라도 괜찮아요.</p>
   <div class="card"><b>보강은 이렇게 해요</b>
-    <p class="small" style="margin:6px 0 0">· 매월 결제: 빠진 그달 안에<br>· 분기 결제: 그 분기 안에<br>· 다음 달로 넘기거나 환불은 안 돼요<br>· 자리를 확인하고 센터에서 확정 연락을 드려요. 연락을 받은 뒤에 와 주세요</p></div>
+    <p class="small" style="margin:6px 0 0">· 매월 결제: 빠진 그달 안에<br>· 분기 결제: 그 분기 안에<br>· 다음 달로 넘기거나 환불은 안 돼요<br>· 정규 수업만 보강돼요 (방학 특강은 보강이 없어요)<br>· 자리를 확인하고 센터에서 확정 연락을 드려요. 연락을 받은 뒤에 와 주세요</p></div>
   <div class="card" id="mkForm">
     <div class="f"><label for="kKid">아이 이름</label><input type="text" id="kKid" maxlength="30" placeholder="예: 김OO"></div>
     <div class="f"><label for="kTel">보호자 연락처 <span class="small">(가입할 때 적은 번호)</span></label><input type="tel" id="kTel" maxlength="13" autocomplete="tel" inputmode="numeric" placeholder="010-0000-0000"></div>
@@ -295,6 +297,8 @@ const SP=[['인라인','6세~ · 균형과 자신감'],['음악줄넘기','초�
 const $=id=>document.getElementById(id);
 $('spList').innerHTML=SP.map(s=>'<div class="sp"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join('');
 $('askSport').innerHTML+=SP.map(s=>'<option>'+s[0]+'</option>').join('')+'<option>스키 강습</option><option>겨울방학 특강</option><option>여름방학 특강</option>';
+// 금 8시 농구는 여학생 반(2026-12-07 원장님). 보이는 이름만 바꾸고 저장 값은 '농구' 그대로
+const nm=(d,h,c)=>d==='금'&&+h===20&&c==='농구'?'농구 (여학생)':c;
 const DAYS=Object.keys(TT);let day=DAYS[0],only='';
 const all=[...new Set(DAYS.flatMap(d=>Object.values(TT[d]).flat()))];
 function draw(){
@@ -302,7 +306,7 @@ function draw(){
   $('filter').innerHTML=['전체',...all].map(s=>'<button class="'+((s==='전체'?'':s)===only?'on':'')+'" data-s="'+s+'">'+s+'</button>').join('');
   const hrs=Object.keys(TT[day]).map(Number).sort((a,b)=>a-b);
   $('slots').innerHTML=hrs.map(h=>{const c=TT[day][h],hit=!only||c.includes(only);
-    return '<div class="slot'+(hit?'':' dim')+'"><div class="t">'+(h<12?'오전 ':'오후 ')+(h>12?h-12:h)+'시</div><div class="c">'+c.map(x=>'<span class="tag">'+x+'</span>').join('')+'</div></div>';}).join('');
+    return '<div class="slot'+(hit?'':' dim')+'"><div class="t">'+(h<12?'오전 ':'오후 ')+(h>12?h-12:h)+'시</div><div class="c">'+c.map(x=>'<span class="tag">'+nm(day,h,x)+'</span>').join('')+'</div></div>';}).join('');
 }
 $('days').onclick=e=>{if(e.target.dataset.d){day=e.target.dataset.d;draw();}};
 $('filter').onclick=e=>{if(e.target.dataset.s){only=e.target.dataset.s==='전체'?'':e.target.dataset.s;draw();}};
@@ -321,12 +325,12 @@ $('aSend').onclick=async()=>{const v=id=>$(id).value.trim(),msg=t=>{$('done').st
     ['aParent','aTel','aMemo'].forEach(id=>$(id).value='');
   }catch(e){msg((e.message&&!/fetch|JSON|network/i.test(e.message)?e.message+' ':'')+'보내지 못했어요. 잠시 뒤 다시 눌러 주세요.');b.disabled=false;b.textContent='신청하기';}
 };
-const skiDates=[];const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);$('sDate').min=today;
+const skiDates=[];const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);$('sDate').min=today;$('sDate').max=new Date(Date.now()+9*36e5+120*864e5).toISOString().slice(0,10);
 const drawDates=()=>{$('sDates').innerHTML=skiDates.map((d,i)=>'<span data-i="'+i+'">'+d.slice(5).replace('-','/')+' ✕</span>').join('')};
 $('sAdd').onclick=()=>{const d=$('sDate').value;if(d&&d>=today&&!skiDates.includes(d)&&skiDates.length<10){skiDates.push(d);skiDates.sort();drawDates()}$('sDate').value=''};
 $('sDates').onclick=e=>{const i=e.target.dataset.i;if(i!=null){skiDates.splice(+i,1);drawDates()}};
 $('sSend').onclick=async()=>{const v=id=>$(id).value.trim(),msg=t=>{$('sDone').style.display='block';$('sDone').textContent=t;};
-  if($('sDate').value&&!skiDates.length)$('sAdd').click();
+  if($('sDate').value)$('sAdd').click();
   const tel=v('sTel').replace(/\D/g,'');
   if(!v('sKid'))return msg('아이 이름을 적어 주세요.');
   if(!v('sAge'))return msg('아이 나이를 골라 주세요.');
@@ -339,14 +343,15 @@ $('sSend').onclick=async()=>{const v=id=>$(id).value.trim(),msg=t=>{$('sDone').s
   const b=$('sSend');b.disabled=true;b.textContent='보내는 중…';
   try{const r=await fetch(HOME_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'ski',kid:v('sKid'),age:v('sAge'),level:v('sLevel'),dates:skiDates,stop:v('sStop'),height:v('sH'),foot:v('sF'),parent:v('sParent'),tel,memo:v('sMemo'),hp:$('sHp').value,agree:true})});
     const j=await r.json();if(!j.ok)throw new Error(j.msg||'');
-    msg('신청됐어요. 날짜와 자리를 확인하고 연락드릴게요.');b.textContent='신청 완료';
+    msg('신청됐어요. 날짜와 자리를 확인하고 연락드릴게요. 형제·자매는 이름만 바꿔 한 번 더 신청해 주세요.');
+    ['sKid','sAge','sLevel','sH','sF','sMemo'].forEach(id=>$(id).value='');b.disabled=false;b.textContent='한 명 더 신청하기';
   }catch(e){msg((e.message&&!/fetch|JSON|network/i.test(e.message)?e.message+' ':'')+'보내지 못했어요. 잠시 뒤 다시 눌러 주세요.');b.disabled=false;b.textContent='스키 강습 신청하기';}
 };
 // 보강 신청: 날짜를 고르면 그 요일 수업만 보여 줌
 const ETC='시간표에 없는 수업',addD=n=>new Date(Date.now()+9*36e5+n*864e5).toISOString().slice(0,10);
 $('kMd').min=addD(-100);$('kMd').max=addD(100);$('kKd').min=addD(1);$('kKd').max=addD(100);
 const clsPick=(d,s,etc)=>{const v=$(d).value,w=v&&'일월화수목금토'[new Date(v+'T00:00:00').getDay()],o=w&&TT[w];
-  $(s).innerHTML=!v?'<option value="">날짜를 먼저 골라 주세요</option>':(o?'<option value="">'+w+'요일 수업을 골라 주세요</option>'+Object.keys(o).map(Number).sort((a,b)=>a-b).map(h=>o[h].map(c=>'<option value="'+h+'|'+c+'">'+(h<12?'오전 ':'오후 ')+(h>12?h-12:h)+'시 '+c+'</option>').join('')).join(''):'<option value="">'+w+'요일은 수업이 없어요</option>')+(etc?'<option>'+ETC+'</option>':'')};
+  $(s).innerHTML=!v?'<option value="">날짜를 먼저 골라 주세요</option>':(o?'<option value="">'+w+'요일 수업을 골라 주세요</option>'+Object.keys(o).map(Number).sort((a,b)=>a-b).map(h=>o[h].map(c=>'<option value="'+h+'|'+c+'">'+(h<12?'오전 ':'오후 ')+(h>12?h-12:h)+'시 '+nm(w,h,c)+'</option>').join('')).join(''):'<option value="">'+w+'요일은 수업이 없어요</option>')+(etc?'<option>'+ETC+'</option>':'')};
 $('kMd').onchange=()=>clsPick('kMd','kMc',true);$('kKd').onchange=()=>clsPick('kKd','kKc');
 $('kSend').onclick=async()=>{const v=id=>$(id).value.trim(),msg=t=>{$('kDone').style.display='block';$('kDone').textContent=t;};
   const tel=v('kTel').replace(/\D/g,'');
