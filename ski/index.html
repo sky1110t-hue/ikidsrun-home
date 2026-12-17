@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>스키 바로 선</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0a6fd1"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="스키 바로 선">
+<meta name="description" content="폰에서 스키 영상을 고르면 바로 아이 몸 위에 관절 선과 각도가 그려지는 도구입니다. 아이를 손가락으로 누르면 그 아이를 크게 따라갑니다. 다리 벌림, 무릎 굽힘, 몸 중심을 보여 주고, 잘한 장면 후보를 골라 주며, 사진과 영상으로 저장합니다. 영상은 이 기기 안에서만 처리합니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1b2e);--ink:light-dark(#10243e,#f2f7ff);--soft:light-dark(#e6f1fb,#1b3150);--sky:#0a6fd1;--pink:#ff4f9a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:560px;margin:auto;padding:12px 14px 28px}
+h1{font-size:24px;line-height:1.1;margin:4px 0 10px}
+#stage{position:relative;background:#0b1626;border-radius:16px;overflow:hidden;aspect-ratio:9/16;max-height:72vh;margin:auto}
+canvas{width:100%;height:100%;display:block;object-fit:contain;touch-action:manipulation}
+#empty{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px;color:#fff;text-align:center;font-size:18px}
+#msg{min-height:48px;margin:10px 0 6px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button,label.b{flex:1 1 40%;min-height:50px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);font:700 16px/1.2 inherit;font-family:inherit;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:8px 10px;text-align:center}
+.main{background:var(--sky)!important;color:#fff!important}
+button[aria-pressed=true]{outline:3px solid var(--sky);outline-offset:-3px}
+button:disabled{opacity:.45}
+label.b:focus-within,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
+[hidden]{display:none!important}
+.note{font-size:14px}
+#best{margin-top:18px}h2{font-size:20px;margin:0 0 4px}
+#cand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+#cand button{display:block;position:relative;padding:0 0 8px;overflow:hidden;font-size:14px;line-height:1.35;min-height:0}
+#cand canvas{height:auto;aspect-ratio:9/14;object-fit:cover;margin-bottom:6px}
+#cand button[aria-pressed=true]{outline:4px solid var(--pink);outline-offset:-4px}
+#cand span{display:block;word-break:keep-all;padding:0 6px;font-weight:600}
+#cand i{position:absolute;left:6px;top:6px;background:var(--pink);color:#fff;font-style:normal;border-radius:8px;padding:2px 8px;display:none}
+#cand button[aria-pressed=true] i{display:block}
+#praise{width:100%;min-height:48px;font:16px/1.3 inherit;font-family:inherit;font-size:16px;border:2px solid var(--sky);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--ink);margin-top:4px}
+#out{position:fixed;inset:0;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;color:#fff;z-index:9;text-align:center}
+#out img,#out video{max-width:100%;max-height:66vh;border-radius:12px}#out button{flex:none;width:100%;max-width:360px}
+</style></head><body>
+<main>
+<h1>스키 바로 선</h1>
+<div id="stage"><canvas id="cv" width="720" height="1280"></canvas>
+<div id="empty"><b>스키 영상을 고르면<br>바로 선이 그려져요</b>
+<label class="b main" style="flex:none">영상 고르기<input type="file" id="pick" accept="video/*"></label>
+<label class="b" style="flex:none">지금 찍기<input type="file" id="shoot" accept="video/*" capture="environment"></label></div></div>
+<div id="msg" role="status">준비 중이에요…</div>
+<div id="app" hidden style="margin-bottom:8px"><button id="inst" class="main" style="width:100%" hidden>홈 화면에 앱으로 설치</button><p id="how" class="note" hidden></p></div>
+<div id="ctl" hidden>
+<button id="find" class="main" style="width:100%">잘한 장면 찾기</button>
+<input type="range" id="seek" min="0" max="1000" value="0" aria-label="영상 위치">
+<div class="row"><button id="play">멈추기</button><button id="slow" aria-pressed="false">천천히 보기</button></div>
+<div class="row"><button id="zoom" aria-pressed="true">아이 크게 보기</button><button id="face" aria-pressed="true">얼굴 가리기</button></div>
+<div class="row"><button id="shot">사진 저장</button><button id="rec">영상으로 저장</button></div>
+<div class="row"><label class="b">다른 영상 고르기<input type="file" id="pick2" accept="video/*"></label></div>
+</div>
+<section id="best" hidden><h2>잘한 장면 후보</h2><div>마음에 드는 장면을 1~2개 눌러 주세요.</div><div id="cand"></div>
+<div id="mk" hidden><label for="praise" style="display:block;margin-top:12px;font-weight:700">칭찬 한 줄 (고쳐 쓰셔도 돼요)</label><input id="praise" maxlength="40" autocomplete="off">
+<div class="row"><button id="bshot" class="main">사진 만들기</button><button id="bclip" class="main">짧은 영상 만들기</button></div></div></section>
+<p class="note" id="off"></p>
+<p class="note">다른 사람에게 선이 그려지면 화면에서 <b>우리 아이를 한 번 눌러</b> 주세요. 영상은 이 폰 안에서만 처리하고 밖으로 보내지 않아요. 숫자는 화면으로 잰 어림값이에요. 잘한 장면 후보는 자세만 보고 뽑은 것이니 마지막은 직접 골라 주세요. 얼굴 가리기는 멀리 있는 사람이나 겹쳐 지나가는 순간에는 빠질 수 있어요. 인스타에 올리기 전에는 꼭 확대해서 확인해 주세요.</p>
+</main>
+<video id="v" playsinline muted loop style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none"></video>
+<script type="module">
+const $=i=>document.getElementById(i), V=$("v"), cv=$("cv"), cx=cv.getContext("2d");
+const say=t=>{$("msg").textContent=t};
+const A=window.A={k:null,miss:0,tile:0,zoom:true,face:true,rec:null,lm:null,others:[],last:-1,vw:null,tap:false,ms:0,found:0,frames:0};
+/* 1. AI 준비 */
+let mk=null;
+async function ready(){
+  const {PoseLandmarker,FilesetResolver}=await import("./vision_bundle.mjs");
+  let s="";
+  try{ const r=await fetch("./model_full.js"); if(!r.ok)throw r.status; const rd=r.body.getReader(), bits=[]; let n=0;
+    for(;;){const {done,value}=await rd.read(); if(done)break; bits.push(value); n+=value.length; say(`AI 준비 중… ${(n/1e6).toFixed(0)}/13MB (처음 한 번만)`)}
+    s=await new Blob(bits).text() }
+  catch(e){ await new Promise((ok,no)=>{const c=document.createElement("script");c.src="./model_full.js";c.onload=ok;c.onerror=no;document.head.append(c)}); s='"'+window.IKR_MODEL_B64+'"' }
+  const b=atob(s.slice(s.indexOf('"')+1,s.lastIndexOf('"'))), u=new Uint8Array(b.length);
+  for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+  say("AI 준비 중… 거의 다 됐어요");
+  const fs=await FilesetResolver.forVisionTasks("./wasm");
+  const mkr=d=>PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetBuffer:u.slice(),delegate:d},runningMode:"IMAGE",numPoses:2,minPoseDetectionConfidence:.45,minPosePresenceConfidence:.45});
+  try{mk=await mkr("GPU")}catch(e){mk=await mkr("CPU")}
+  await new Promise(r=>setTimeout(r,30)); try{cg.fillStyle="#999";cg.fillRect(0,0,448,448);for(let i=0;i<2;i++)mk.detect(cc).close?.()}catch(e){console.warn(e)} // 미리 한 번 돌려 첫 선이 빨리 나오게
+  if(!V.src)say("준비됐어요. 영상을 골라 주세요.");
+}
+/* 2. 사람 찾기: 화면 전체 대신 아이 둘레만 잘라 크게 보고 찾는다(멀리 있는 아이용) */
+const cc=document.createElement("canvas"), cg=cc.getContext("2d",{willReadFrequently:false}); cc.width=cc.height=448;
+function look(x,y,s,c){ // 정사각형 (가운데 x,y 크기 s) 안의 사람들 → 원래 영상 좌표
+  const W=V.videoWidth,H=V.videoHeight; cg.fillStyle="#888";cg.fillRect(0,0,448,448); cg.drawImage(A.src||V,x-s/2,y-s/2,s,s,0,0,448,448);
+  const r=mk.detect(cc); const o=(r.landmarks||[]).map(l=>l.map(p=>({x:x-s/2+p.x*s,y:y-s/2+p.y*s,v:p.visibility??1}))); r.close?.();
+  const L=o.filter(l=>ok(l,W,H)).map(l=>({l,b:box(l)})); if(c||L.length>1)for(const q of L)q.c=cloth(q.l,x,y,s); return L;
+}
+// 옷 색 기억: 몸통 가운데와 허벅지의 평균 색 → 사람이 겹쳐 지나가도 우리 아이를 다시 찾는다
+const sc=document.createElement("canvas"),sg=sc.getContext("2d",{willReadFrequently:true});sc.width=8;sc.height=4;
+function cloth(l,x,y,s){const T=p=>({x:(p.x-x+s/2)/s*448,y:(p.y-y+s/2)/s*448}),a=M(T(l[11]),T(l[12])),b=M(T(l[23]),T(l[24])),k=M(T(l[25]),T(l[26])),d=Math.max(6,D(a,b)*.4);
+  const u={x:a.x*.5+b.x*.5,y:a.y*.5+b.y*.5},h={x:b.x*.6+T(l[25]).x*.4,y:b.y*.6+T(l[25]).y*.4}; sg.drawImage(cc,u.x-d/2,u.y-d/2,d,d,0,0,4,4);sg.drawImage(cc,h.x-d/4,h.y-d/4,d/2,d/2,4,0,4,4);
+  const e=sg.getImageData(0,0,8,4).data,o=[0,0,0,0,0,0];for(let i=0;i<32;i++){const z=i%8<4?0:3;for(let j=0;j<3;j++)o[z+j]+=e[i*4+j]/16}return o}
+const cd=(a,b)=>a&&b?Math.hypot(...a.map((v,i)=>(v-b[i])*(i<3?1:.6)))/100:0;
+const D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), M=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+function box(l){const hip=M(l[23],l[24]),sh=M(l[11],l[12]),an=M(l[27],l[28]);return{x:(hip.x+sh.x+an.x)/3,y:(Math.min(l[0].y,sh.y)+an.y)/2,h:Math.max(20,Math.abs(an.y-Math.min(l[0].y,sh.y))*1.12)}}
+function ok(l,W,H){ // 사람답지 않은 모양은 버린다
+  const sh=M(l[11],l[12]),hip=M(l[23],l[24]),kn=M(l[25],l[26]),an=M(l[27],l[28]); const t=D(sh,hip),th=D(hip,kn),sn=D(kn,an);
+  if([11,12,23,24].filter(i=>l[i].v>.5).length<3||[25,26,27,28].filter(i=>l[i].v>.4).length<2)return false;
+  if(!(sh.y<hip.y&&hip.y<an.y))return false; if(t<8||th<t*.2||sn<t*.2||th>t*2.2||sn>t*2.2)return false;
+  return hip.x>-5&&hip.x<W+5&&hip.y<H+5;
+}
+function tiles(){const W=V.videoWidth,H=V.videoHeight,m=Math.min(W,H),o=[]; for(const s of [m,m*.55,m*.34]){const nx=Math.max(1,Math.ceil((W-s)/(s*.7))+1),ny=Math.max(1,Math.ceil((H-s)/(s*.7))+1);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)o.push([s/2+(nx>1?(W-s)*i/(nx-1):(W-s)/2),s/2+(ny>1?(H-s)*j/(ny-1):(H-s)/2),s])} return o}
+function scan(near){ // 처음·놓쳤을 때: 큰 칸부터 작은 칸까지
+  const W=V.videoWidth,H=V.videoHeight; let best=null,bs=-1; const T=tiles(); let lvl=T[0][2];
+  for(const t of T){ if(t[2]!==lvl){if(best&&(!A.pick||bs>-.8))break;lvl=t[2]}
+    for(const q of look(...t,true)){const mid=1-Math.abs(q.b.x/W-.5), sc=A.pick?-cd(q.c,A.sig)-(near?D(q.b,near)/q.b.h*.15:0):near?-D(q.b,near)/q.b.h:q.b.h/H*mid; if(!best||sc>bs){best=q;bs=sc}}}
+  return best;
+}
+/* 3. 떨림 줄이기 */
+let f1=null; const al=(c,d)=>{const r=2*Math.PI*c*d;return r/(r+1)};
+function smooth(l,t){ const c=M(l[23],l[24]),u=box(l).h; const z=l.map(p=>({x:(p.x-c.x)/u,y:(p.y-c.y)/u}));
+  if(!f1||t<=f1.t||t-f1.t>.5){f1={t,z,d:z.map(()=>({x:0,y:0}))};return l}
+  const dt=t-f1.t,ad=al(1,dt); const o=l.map((p,i)=>{const q={v:p.v};for(const k of["x","y"]){const pr=f1.z[i][k],dx=(z[i][k]-pr)/dt;f1.d[i][k]+=ad*(dx-f1.d[i][k]);const a=al(2.2+2.5*Math.abs(f1.d[i][k]),dt);f1.z[i][k]=pr+a*(z[i][k]-pr);q[k]=c[k]+f1.z[i][k]*u}return q}); f1.t=t; return o }
+/* 4. 한 장면 처리 */
+function step(force){
+  if(!mk||V.readyState<2)return; const t0=performance.now(),t=V.currentTime,W=V.videoWidth,H=V.videoHeight; let hit=null;
+  if(A.k){ const s=Math.max(A.k.h*1.75,90), chk=A.frames%15===0, L=look(A.k.x+A.k.dx,A.k.y+A.k.dy,s,chk); let bd=1e9;
+    for(const q of L){const d=D(q.b,{x:A.k.x+A.k.dx,y:A.k.y+A.k.dy})/A.k.h+Math.abs(Math.log(q.b.h/A.k.h))+cd(q.c,A.sig)*.35; if(d<bd){bd=d;hit=q}} if(bd>1)hit=null; if(chk&&hit&&A.sig){ if(cd(hit.c,A.sig)>.95){ const N=look(A.k.x,A.k.y,A.k.h*3,true).filter(q=>cd(q.c,A.sig)<.7&&cd(q.c,A.sig)<cd(hit.c,A.sig)-.35).sort((a,b)=>cd(a.c,A.sig)-cd(b.c,A.sig)); if(N[0]){hit=N[0];f1=null;A.back=(A.back||0)+1} } else if(cd(hit.c,A.sig)<.5)A.sig=A.sig.map((v,i)=>v*.9+hit.c[i]*.1) } A.others=L.filter(q=>q!==hit).map(q=>q.l); }
+  if(hit){ const n=hit.b,o=A.k; A.k={x:n.x,y:n.y,h:o.h*.75+n.h*.25,dx:(n.x-o.x)*.5,dy:(n.y-o.y)*.5}; A.miss=0; A.lm=smooth(hit.l,t); A.found++ }
+  else { A.miss++; if(A.k){A.k.dx*=.5;A.k.dy*=.5}
+    if(A.miss>4)A.lm=null;
+    if(!A.k||A.miss%6===0||force){ let q=null; if(A.k&&!force&&A.miss%36){ // 놓치면 먼저 근처를 넓게, 가끔만 전체
+        for(const m of [2.6,4.2]){const L=look(A.k.x,A.k.y,A.k.h*m,true).sort((a,b)=>cd(a.c,A.sig)-cd(b.c,A.sig)+(D(a.b,A.k)-D(b.b,A.k))/A.k.h*.2); if(L[0]){q=L[0];break}} }
+      else q=scan(A.k&&A.miss<90?A.k:null); if(q&&A.k&&A.miss<90&&D(q.b,A.k)>A.k.h*4)q=null;
+      if(q&&A.pick&&A.miss<90&&cd(q.c,A.sig)>1.3)q=null;
+      if(q){if(!A.sig)A.sig=q.c||null;A.k={...q.b,dx:0,dy:0};A.lm=q.l;f1=null;A.miss=0;A.vw=A.vw||null} } }
+  A.frames++; A.ms=A.ms*.9+(performance.now()-t0)*.1;
+  draw();
+}
+function view(){const W=V.videoWidth,H=V.videoHeight; let w,h,x,y;
+  if(A.zoom&&A.k){ h=Math.min(H,Math.max(A.k.h*2.1,H*.16)); w=h*9/16; if(w>W){w=W;h=w*16/9} x=A.k.x;y=A.k.y-h*.02 }
+  else { if(W/H>9/16){w=W;h=W*16/9}else{h=H;w=H*9/16} x=W/2;y=H/2 }
+  const o=A.vw; if(o&&!A.snap){const a=.18;w=o.w+(w-o.w)*a*.5;h=w*16/9;x=o.x+(x-o.x)*a*1.6;y=o.y+(y-o.y)*a*1.6} A.snap=false;
+  if(A.zoom&&A.k){ if(w<=W)x=Math.min(W-w/2,Math.max(w/2,x)); if(h<=H)y=Math.min(H-h/2,Math.max(h/2,y)) }
+  return A.vw={x,y,w,h};
+}
+const ang=(a,b,c)=>{const p=Math.atan2(a.y-b.y,a.x-b.x)-Math.atan2(c.y-b.y,c.x-b.x);let d=Math.abs(p*180/Math.PI);return d>180?360-d:d};
+const ema={}; const E=(k,v)=>ema[k]=ema[k]==null||Math.abs(ema[k]-v)>60?v:ema[k]*.8+v*.2;
+function line(a,b,c,w){cx.strokeStyle="#0009";cx.lineWidth=w+5;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
+function dot(a,r,c){cx.fillStyle=c;cx.strokeStyle="#0009";cx.lineWidth=2;cx.beginPath();cx.arc(a.x,a.y,r,0,7);cx.fill();cx.stroke()}
+const FT=(n,b=700)=>`${b} ${n}px Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif`;
+function tag(x,y,s,c){cx.font=FT(34);const w=cx.measureText(s).width+24;x=Math.max(6,Math.min(714-w,x));cx.fillStyle="#0b1626d9";cx.beginPath();cx.roundRect(x,y-26,w,52,12);cx.fill();cx.fillStyle=c;cx.textBaseline="middle";cx.textAlign="left";cx.fillText(s,x+12,y+2)}
+function hide(l,P){ // 얼굴: 눈·귀·코를 덮는 칸
+  const q=l.slice(0,11).map(P),sh=D(P(l[11]),P(l[12])),c={x:q.reduce((a,p)=>a+p.x,0)/11,y:q.reduce((a,p)=>a+p.y,0)/11},bh=box(l).h*720/A.vw.w;
+  const s=Math.max(sh*.8,bh*.2),x=c.x-s/2,y=c.y-s*.62,w=s,h=s*1.15; const t=hide.c||(hide.c=document.createElement("canvas"));t.width=7;t.height=8;
+  t.getContext("2d").drawImage(cv,x,y,w,h,0,0,7,8);cx.imageSmoothingEnabled=false;cx.drawImage(t,x,y,w,h);cx.imageSmoothingEnabled=true }
+function hideAt(c,s){const t=hide.c||(hide.c=document.createElement("canvas"));t.width=7;t.height=8;t.getContext("2d").drawImage(cv,c.x-s/2,c.y-s*.55,s,s*1.1,0,0,7,8);cx.imageSmoothingEnabled=false;cx.drawImage(t,c.x-s/2,c.y-s*.55,s,s*1.1);cx.imageSmoothingEnabled=true}
+function draw(){
+  const w=view(),k=720/w.w; cx.fillStyle="#0b1626";cx.fillRect(0,0,720,1280);cx.drawImage(A.src||V,w.x-w.w/2,w.y-w.h/2,w.w,w.h,0,0,720,1280);
+  const P=p=>({x:(p.x-w.x)*k+360,y:(p.y-w.y)*k+640,v:p.v}); const l=A.lm;
+  if(A.face){for(const o of A.others)hide(o,P); if(l){hide(l,P);const q=l.slice(0,11);A.hd={x:q.reduce((a,p)=>a+p.x,0)/11-A.k.x,y:q.reduce((a,p)=>a+p.y,0)/11-A.k.y}} else if(A.k){const h=A.hd||{x:0,y:-A.k.h*.36};hideAt(P({x:A.k.x+h.x,y:A.k.y+h.y}),A.k.h*k*Math.min(.62,.36+A.miss*.02))}}
+  if(!l){if(A.clean)bar(null);else A.k||bar(null);return}
+  const p=l.map(P),bh=box(l).h*k,lw=Math.max(4,Math.min(11,bh*.011)); cx.lineCap="round";
+  const hip=M(p[23],p[24]),sh=M(p[11],p[12]),an=M(p[27],p[28]);
+  for(const [i,j] of [[11,13],[13,15],[12,14],[14,16]]) if(p[j].v>.4)line(p[i],p[j],"#8fd3ff",lw*.8);
+  line(p[11],p[12],"#fff",lw);line(p[11],p[23],"#fff",lw);line(p[12],p[24],"#fff",lw);line(p[23],p[24],"#fff",lw);
+  for(const [a,b,c] of [[23,25,27],[24,26,28]]){line(p[a],p[b],"#4be38a",lw);line(p[b],p[c],"#4be38a",lw)}
+  cx.setLineDash([12,12]);line(hip,{x:hip.x,y:Math.max(an.y,hip.y+20)},"#ff4f9a",lw*.6);cx.setLineDash([]);
+  for(const i of [11,12,23,24,25,26,27,28])dot(p[i],lw*1.15,"#fff"); dot(hip,lw*1.9,"#ff4f9a");
+  const kn=[[23,25,27],[24,26,28]].map(([a,b,c],i)=>p[b].v>.5&&p[c].v>.5?E("k"+i,180-ang(p[a],p[b],p[c])):null);
+  const wide=D(p[11],p[12])>D(sh,hip)*.42, side=p[25].x<p[26].x?[0,1]:[1,0];
+  if(!A.clean)[25,26].forEach((i,n)=>{if(kn[n]!=null)tag(n===side[0]?p[i].x-bh*.08-110:p[i].x+bh*.08,p[i].y,Math.round(kn[n])+"°","#7dffb0")});
+  const a=wide&&p[27].v>.5&&p[28].v>.5?E("a",ang(p[27],hip,p[28])):null;
+  const fw=Math.abs(p[27].x-p[28].x),mid=wide&&fw>bh*.1?E("m",Math.max(-1,Math.min(1,(hip.x-an.x)/(fw/2)))):null;
+  bar({a,kn,mid});
+}
+function bar(d){ if(A.clean){if(A.cap)capt(cx,A.cap,720,1280);return} cx.fillStyle="#0b1626cc";cx.beginPath();cx.roundRect(16,16,688,132,20);cx.fill();cx.textBaseline="middle";
+  if(!d){cx.textAlign="center";cx.fillStyle="#fff";cx.font=FT(32);cx.fillText("아이를 찾는 중…",360,82);return}
+  const c=(x,n,s,col)=>{cx.textAlign="center";cx.fillStyle="#fff";cx.font=FT(26,600);cx.fillText(n,x,48);cx.fillStyle=col;cx.font=FT(s==="재는 중"?30:46,800);cx.fillText(s,x,102)};
+  c(130,"다리 벌림",d.a==null?"재는 중":"약 "+Math.round(d.a)+"°","#ffb45e"); const K=d.kn.filter(x=>x!=null);
+  c(360,"무릎 굽힘",K.length?"약 "+Math.round(K.reduce((a,b)=>a+b)/K.length)+"°":"재는 중","#7dffb0");
+  cx.textAlign="center";cx.fillStyle="#fff";cx.font=FT(26,600);cx.fillText("몸 중심",588,48);cx.fillStyle="#ffffff40";cx.beginPath();cx.roundRect(498,94,180,14,7);cx.fill();cx.fillStyle="#fff";cx.fillRect(586,88,4,26);
+  if(d.mid!=null)dot({x:588+d.mid*86,y:101},14,"#ff4f9a") }
+function capt(g,s,W,H){ // 아래 칭찬 한 줄
+  g.font=FT(40,800);g.textAlign="center";g.textBaseline="middle";const L=[""];for(const w of s.split(" ")){const n=(L[L.length-1]+" "+w).trim();if(g.measureText(n).width>W-110&&L[L.length-1])L.push(w);else L[L.length-1]=n}
+  const h=L.length*54+36,y=H-h-34;g.fillStyle="#ffffffee";g.beginPath();g.roundRect(28,y,W-56,h,24);g.fill();g.fillStyle="#10243e";L.forEach((l,i)=>g.fillText(l,W/2,y+18+27+i*54)) }
+/* 4-1. 잘한 장면 후보: 자세만 보고 뽑는다. 마지막 선택은 원장님 */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const seek=t=>new Promise(r=>{const k=setTimeout(f,1500);function f(){clearTimeout(k);V.removeEventListener("seeked",f);r()}V.addEventListener("seeked",f);V.currentTime=t});
+function grade(l){ const b=box(l),hip=M(l[23],l[24]),sh=M(l[11],l[12]),an=M(l[27],l[28]); const tags=[]; let s=0;
+  const vis=[11,12,23,24,25,26,27,28].reduce((a,i)=>a+Math.min(1,l[i].v),0)/8; if(vis<.75)return null;
+  const front=D(l[11],l[12])>D(sh,hip)*.42, T=D(sh,hip), lean=Math.abs(Math.atan2(sh.x-hip.x,hip.y-sh.y)*180/Math.PI);
+  const kn=[[23,25,27],[24,26,28]].map(([a,b,c])=>180-ang(l[a],l[b],l[c])), km=(kn[0]+kn[1])/2, leg=ang(l[27],hip,l[28]), fw=Math.abs(l[27].x-l[28].x);
+  const w=[15,16].every((i,n)=>l[i].v>.4&&Math.abs(l[i].x-l[11+n].x)>T*.55&&Math.abs(l[i].y-l[11+n].y)<T*.6);
+  if(front&&w){tags.push(["arm","두 팔을 쭉 폈어요"]);s+=1.1}
+  if(front&&leg>=32&&leg<=75){tags.push(["leg","다리를 넓게 벌렸어요"]);s+=1-Math.abs(leg-52)/60}
+  if(front&&fw>b.h*.1){const m=Math.abs((hip.x-an.x)/(fw/2)); if(m<.22){tags.push(["mid","몸이 가운데 있어요"]);s+=.8-m}}
+  if(km>=14&&km<=55&&Math.abs(kn[0]-kn[1])<22){tags.push(["knee","무릎을 잘 굽혔어요"]);s+=.7}
+  const sl=Math.abs(Math.atan2(l[12].y-l[11].y,Math.abs(l[12].x-l[11].x))*180/Math.PI); if(front&&sl<5){tags.push(["sho","어깨가 반듯해요"]);s+=.4}
+  if(lean>28)s-=.8; if(!tags.length)return null;
+  return{s:s*vis+Math.min(.4,b.h/V.videoHeight*.6),tags} }
+const lock=on=>{A.busy=on;document.querySelectorAll("#ctl button,#ctl input,#best button,#best input").forEach(b=>{if(b.id!=="rec"||A.rec==null)b.disabled=on})};
+async function again(c){ // 그 장면으로 돌아가 다시 그리기
+  await seek(c.t);A.k={...c.k,dx:0,dy:0};A.lm=null;f1=null;A.miss=0;A.snap=true;step();A.last=V.currentTime }
+A.find=async()=>{ if(!mk||!V.duration||A.busy)return; V.pause();A.hold=true;lock(true);$("best").hidden=true;$("mk").hidden=true;A.sel=[];
+  const dur=V.duration,n=Math.min(240,Math.max(8,Math.floor(dur*4))),R=[];A.pick=!!A.sig;A.k=null;A.lm=null;f1=null;
+  try{ for(let i=0;i<n;i++){ await seek(Math.min(dur-.05,(i+.5)*dur/n)); step(i===0); if(i%4===0)say(`잘한 장면 찾는 중… ${Math.round(i/n*100)}%`);
+      const g=A.lm&&A.miss===0?grade(A.lm):null; R.push(g?{...g,t:V.currentTime,k:{...A.k}}:null) }
+    // 앞뒤 장면도 좋아야 진짜 잘한 장면(한 장만 튀는 것은 낮게)
+    const P=R.map((c,i)=>c&&{...c,s:c.s*.6+((R[i-1]?.s||0)+(R[i+1]?.s||0))*.2}).filter(Boolean), out=[], seen={};
+    while(out.length<5&&P.length){ let b=-1,bs=.55; P.forEach((c,i)=>{ if(out.some(o=>Math.abs(o.t-c.t)<Math.min(5,dur/7)))return; const same=c.tags.reduce((a,g)=>a+(seen[g[0]]||0),0)/c.tags.length, v=c.s-same*.15; if(v>bs){bs=v;b=i} }); if(b<0)break; const c=P.splice(b,1)[0]; c.tags.forEach(g=>seen[g[0]]=(seen[g[0]]||0)+1); out.push(c) }
+    A.clean=true;A.cap=""; $("cand").replaceChildren();
+    for(const c of out){ await again(c); const s=c.shot=document.createElement("canvas");s.width=720;s.height=1280;s.getContext("2d").drawImage(cv,0,0);
+      const b=document.createElement("button"),th=document.createElement("canvas"),m=document.createElement("i"),x=document.createElement("span");th.width=270;th.height=420;th.getContext("2d").drawImage(s,0,80,720,1120,0,0,270,420);m.textContent="골랐어요";
+      x.textContent=c.tags.slice(0,2).map(g=>g[1]).join(", ");b.setAttribute("aria-pressed",false);b.append(th,m,x);b.onclick=()=>choose(c,b);$("cand").append(b) }
+    A.cands=out; $("best").hidden=!out.length; say(out.length?`후보 ${out.length}개를 찾았어요. 아래에서 골라 주세요.`:"자세가 또렷하게 보이는 장면을 못 찾았어요. 우리 아이를 한 번 누르고 다시 해 보세요."); if(out.length)$("best").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
+  }catch(e){console.error(e);say("찾다가 멈췄어요. 다시 눌러 주세요.")} finally{A.clean=false;A.hold=false;lock(false);A.last=V.currentTime} };
+function choose(c,b){ if(A.busy)return; const on=b.getAttribute("aria-pressed")!=="true"; if(on&&A.sel.length>=2){say("두 개까지 고를 수 있어요. 하나를 다시 눌러 빼 주세요.");return}
+  b.setAttribute("aria-pressed",on);A.sel=on?[...A.sel,c]:A.sel.filter(x=>x!==c);$("mk").hidden=!A.sel.length;
+  if(!A.mine){const u=[...new Map(A.sel.flatMap(x=>x.tags)).values()].slice(0,2);$("praise").value=u.length>1?u[0].replace("폈어요","펴고").replace("벌렸어요","벌리고").replace("있어요","두고").replace("굽혔어요","굽히고").replace("반듯해요","반듯하고").replace("몸이 가운데","몸을 가운데")+" "+u[1]:(u[0]||"")} }
+/* 5. 재생 */
+const R=A.ready=ready().catch(e=>{console.error(e);say("AI를 불러오지 못했어요. 와이파이를 확인하고 페이지를 다시 열어 주세요.");throw e}); R.catch(()=>{});
+A.step=step;let run=false; function loop(){ if(V.readyState>=2&&mk&&V.currentTime!==A.last&&!A.hold){A.last=V.currentTime; try{step()}catch(e){console.error(e)} if(!A.drag)$("seek").value=V.currentTime/V.duration*1000||0} requestAnimationFrame(loop)}
+A.load=async f=>{ if(!f)return; $("empty").hidden=true;$("ctl").hidden=false; if(V.src)URL.revokeObjectURL(V.src);
+  $("best").hidden=true;A.mine=false;A.sel=[];Object.assign(A,{hd:null,sig:null,pick:false,k:null,lm:null,others:[],miss:0,vw:null,snap:true,last:-1,found:0,frames:0});f1=null;for(const k in ema)delete ema[k];
+  say(mk?"영상을 여는 중…":"AI 준비가 끝나면 바로 선이 나와요…"); V.src=URL.createObjectURL(f);V.onerror=()=>say("이 영상은 이 브라우저에서 열 수 없어요. 폰 크롬이나 사파리에서 열어 주세요.");
+  await new Promise(r=>V.onloadeddata=r); V.playbackRate=A.slow?.5:1; draw0(); await R; say("아이를 찾는 중…"); step(true);
+  say("다른 사람에게 선이 있으면 우리 아이를 눌러 주세요."); await V.play().catch(()=>{}); lab(); if(!run){run=true;loop()} };
+function draw0(){try{draw()}catch(e){}}
+const lab=()=>$("play").textContent=V.paused?"재생":"멈추기"; V.onplay=V.onpause=lab;
+for(const i of["pick","shoot","pick2"])$(i).onchange=e=>{const f=e.target.files[0];e.target.value="";A.load(f).catch(console.error)};
+$("play").onclick=()=>V.paused?V.play():V.pause();
+const tog=(id,fn)=>$(id).onclick=()=>{const on=$(id).getAttribute("aria-pressed")!=="true";$(id).setAttribute("aria-pressed",on);fn(on);if(V.paused&&V.src)draw()};
+tog("slow",o=>{A.slow=o;V.playbackRate=o?.5:1});tog("zoom",o=>{A.zoom=o;A.snap=true});tog("face",o=>A.face=o);
+$("seek").oninput=()=>{A.drag=true;V.pause();f1=null;V.currentTime=$("seek").value/1000*V.duration};$("seek").onchange=()=>A.drag=false;
+V.onseeked=()=>{if(!A.rec&&V.paused){A.last=-1}};
+cv.onclick=e=>{ if(!V.src||!mk||!A.vw||A.rec||A.busy)return; const r=cv.getBoundingClientRect(),s=Math.min(r.width/720,r.height/1280),x=(e.clientX-r.left-(r.width-720*s)/2)/s,y=(e.clientY-r.top-(r.height-1280*s)/2)/s,w=A.vw,k=720/w.w;
+  const q={x:(x-360)/k+w.x,y:(y-640)/k+w.y},H=V.videoHeight; let b=null,bd=1e9; for(const s of [H*.8,H*.5,H*.3,H*.18])for(const o of look(q.x,q.y,s,true)){const d=D(o.b,q)/o.b.h;if(d<bd&&d<.8){bd=d;b=o}}
+  if(b){A.sig=b.c;A.pick=true;A.k={...b.b,dx:0,dy:0};A.lm=b.l;A.miss=0;f1=null;A.others=[];for(const k in ema)delete ema[k];draw();say("이 아이를 따라가요.")}else say("여기서는 사람을 못 찾았어요. 아이 몸 가운데를 다시 눌러 주세요.")};
+/* 6. 저장 */
+const day=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+async function save(blob,name,vid){ $("out")?.remove(); const u=URL.createObjectURL(blob),o=document.createElement("div"),m=document.createElement(vid?"video":"img"),f=new File([blob],name,{type:blob.type}); o.id="out";m.src=u;if(vid){m.controls=true;m.playsInline=true;m.loop=true}o.append(m);
+  const B=(t,fn,c)=>{const b=document.createElement("button");b.textContent=t;if(c)b.className="main";b.onclick=fn;o.append(b)};
+  if(navigator.canShare?.({files:[f]}))B("카톡으로 보내기·저장",()=>navigator.share({files:[f]}).catch(e=>{if(e.name!=="AbortError")say("보내기 창이 열리지 않았어요. [폰에 저장]을 눌러 주세요.")}),true);
+  B("폰에 저장",()=>{const a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();say("저장했어요. 갤러리나 다운로드 폴더에서 볼 수 있어요.")}); B("닫기",()=>{o.remove();URL.revokeObjectURL(u)}); document.body.append(o) }
+$("shot").onclick=()=>{V.pause();cv.toBlob(b=>save(b,`스키_${day()}.jpg`),"image/jpeg",.92)};
+$("rec").onclick=async()=>{ if(A.rec){A.stop=true;return}
+  const mime=["video/mp4;codecs=avc1.42E01F","video/mp4","video/webm;codecs=vp9","video/webm"].find(t=>self.MediaRecorder&&MediaRecorder.isTypeSupported(t)); if(!mime){say("이 폰에서는 영상 저장이 안 돼요. 화면 녹화를 써 주세요.");return}
+  V.pause();V.loop=false;A.hold=true;f1=null;V.currentTime=0;for(let i=0;i<60&&(V.seeking||V.ended||V.currentTime>.3);i++)await new Promise(r=>setTimeout(r,50));A.pick=!!A.sig;A.k=null;A.lm=null;A.snap=true;step(true);
+  const out=[],rc=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:6e6});A.rec=rc;A.stop=false;rc.ondataavailable=e=>e.data.size&&out.push(e.data);
+  const bs=[...document.querySelectorAll("#ctl button,#ctl input")].filter(b=>b.id!=="rec");bs.forEach(b=>b.disabled=true);$("rec").textContent="그만하고 저장";
+  rc.start(500);A.hold=false;await V.play().catch(()=>{});
+  await new Promise(r=>{const i=setInterval(()=>{say(`영상 만드는 중… ${Math.round(V.currentTime/V.duration*100)}% (화면을 그대로 두세요)`);if(V.ended||A.stop){clearInterval(i);r()}},300)});
+  V.pause();const end=new Promise(r=>rc.onstop=r);rc.stop();await end;A.rec=null;V.loop=true;bs.forEach(b=>b.disabled=false);$("rec").textContent="영상으로 저장";
+  const b=new Blob(out,{type:mime.split(";")[0]});A.lastBlob=b;if(b.size<2e4){say("영상이 저장되지 않았어요. 화면을 켜 둔 채 다시 눌러 주세요.");return}say("다 만들었어요.");await save(b,`스키_${day()}.${mime.includes("mp4")?"mp4":"webm"}`,true) };
+/* 7. 고른 장면 → 사진·짧은 영상 (숫자는 넣지 않음) */
+$("find").onclick=()=>A.find(); $("praise").oninput=()=>{A.mine=true};
+$("bshot").onclick=()=>{ const n=A.sel.length; if(!n)return; const s=[...A.sel].sort((a,b)=>a.t-b.t),o=document.createElement("canvas"),g=o.getContext("2d"); o.width=1080;o.height=1350;g.fillStyle="#fff";g.fillRect(0,0,1080,1350);
+  const w=n>1?532:1080; s.forEach((c,i)=>{const sw=720,sh=Math.min(1280,720*1350/w),cw=sh<1350*720/w?1280*w/1350:720; g.drawImage(c.shot,(720-cw)/2,(1280-sh)/2,cw,sh,i*548,0,w,1350)});
+  if($("praise").value.trim())capt(g,$("praise").value.trim(),1080,1350); o.toBlob(b=>{A.lastShot=b;save(b,`잘한장면_${day()}.jpg`)},"image/jpeg",.92) };
+$("bclip").onclick=async()=>{ if(!A.sel.length||A.busy)return; const mime=["video/mp4;codecs=avc1.42E01F","video/mp4","video/webm;codecs=vp9","video/webm"].find(t=>self.MediaRecorder&&MediaRecorder.isTypeSupported(t)); if(!mime){say("이 폰에서는 영상 저장이 안 돼요. 사진으로 만들어 주세요.");return}
+  V.pause();A.hold=true;lock(true);A.clean=true;A.cap=$("praise").value.trim();A.pick=true;V.loop=false;const rate=V.playbackRate;V.playbackRate=1; const out=[],rc=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:6e6});rc.ondataavailable=e=>e.data.size&&out.push(e.data);A.rec=rc;
+  try{ let pz=0; const L=[...A.sel].sort((a,b)=>a.t-b.t); for(let i=0;i<L.length;i++){ const c=L[i],a=Math.min(c.t-.3,Math.max(0,pz,Math.min(c.t-2.5,V.duration-5))),z=Math.min(V.duration-.05,a+5);pz=z; say(`짧은 영상 만드는 중… ${i+1}/${L.length} (화면을 그대로 두세요)`);
+      await again(c); for(let t=c.t-.25;t>a;t-=.25){await seek(t);f1=null;step()} await seek(a);f1=null;step(); if(!A.lm){A.k={...c.k,dx:0,dy:0};step(true)} A.snap=true;draw(); // 아이를 놓치지 않게 잘한 장면에서 거꾸로 따라가며 시작점으로
+      if(i)rc.resume();else rc.start(300); A.hold=false;await V.play().catch(()=>{}); const t0=performance.now(); while(V.currentTime<z&&!V.ended&&performance.now()-t0<12000)await wait(40); V.pause();A.hold=true; if(rc.state==="recording"&&i<L.length-1)rc.pause() }
+    const end=new Promise(r=>rc.onstop=r);rc.stop();await end;A.rec=null; const b=new Blob(out,{type:mime.split(";")[0]});A.lastClip=b; if(b.size<2e4)say("영상이 저장되지 않았어요. 화면을 켜 둔 채 다시 눌러 주세요."); else{say("짧은 영상을 만들었어요.");await save(b,`잘한장면_${day()}.${mime.includes("mp4")?"mp4":"webm"}`,true)}
+  }catch(e){console.error(e);say("만들다가 멈췄어요. 다시 눌러 주세요.")} finally{A.rec=null;A.clean=false;A.cap="";A.hold=false;V.loop=true;V.playbackRate=rate;lock(false);A.last=V.currentTime} };
+/* 8. 웹앱: 설치·인터넷 없이 열기 */
+const alone=matchMedia("(display-mode:standalone)").matches||navigator.standalone; let ask=null;
+const tell=t=>{$("app").hidden=false;$("how").hidden=false;$("how").textContent=t};
+if(!alone){ addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("app").hidden=false;$("inst").hidden=false});
+  $("inst").onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$("inst").hidden=true}; addEventListener("appinstalled",()=>{$("app").hidden=true});
+  if(/KAKAOTALK|NAVER|Instagram|FBAN|FBAV/i.test(navigator.userAgent))tell("카톡·네이버 안에서는 설치가 안 돼요. 주소를 크롬(아이폰은 사파리)에서 열어 주세요.");
+  else if(/iPhone|iPad/.test(navigator.userAgent))tell("앱으로 쓰려면 사파리 아래 공유 버튼 → 홈 화면에 추가를 눌러 주세요."); }
+if("serviceWorker" in navigator){ const had=!!navigator.serviceWorker.controller; $("off").textContent=had?"인터넷이 없어도 열려요.":"인터넷 없이 쓸 준비를 하는 중이에요…";
+  navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{$("off").textContent="인터넷이 없어도 열려요."}).catch(()=>{$("off").textContent="지금은 인터넷이 있어야 열려요."});
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)$("off").textContent="새로 고친 판이 있어요. 앱을 껐다가 다시 켜 주세요."}) }
+</script></body></html>
