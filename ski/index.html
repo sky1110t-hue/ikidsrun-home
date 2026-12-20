@@ -41,12 +41,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 </style></head><body>
 <main>
 <h1>아이키즈런 스키 자세비교</h1>
+<div id="app" hidden style="margin-bottom:12px"><button id="inst" class="main" style="width:100%;min-height:60px;font-size:19px">폰에 앱으로 설치하기</button><p id="how" role="status" hidden style="margin:8px 0 0;padding:12px 14px;border:2px solid var(--sky);border-radius:12px;line-height:1.6;white-space:pre-line;font-size:17px"></p></div>
 <div id="stage"><canvas id="cv" width="720" height="1280"></canvas>
 <div id="empty"><b>스키 영상을 고르면<br>바로 선이 그려져요</b>
 <label class="b main" style="flex:none">영상 고르기<input type="file" id="pick" accept="video/*"></label>
 <label class="b" style="flex:none">지금 찍기<input type="file" id="shoot" accept="video/*" capture="environment"></label></div></div>
 <div id="msg" role="status">준비 중이에요…</div>
-<div id="app" hidden style="margin-bottom:8px"><button id="inst" class="main" style="width:100%" hidden>홈 화면에 앱으로 설치</button><p id="how" class="note" hidden></p></div>
 <div id="ctl" hidden>
 <button id="find" class="main" style="width:100%">잘한 장면 찾기</button>
 <input type="range" id="seek" min="0" max="1000" value="0" aria-label="영상 위치">
@@ -283,12 +283,16 @@ $("bclip").onclick=async()=>{ if(!A.sel.length||A.busy)return; const mime=["vide
     const end=new Promise(r=>rc.onstop=r);rc.stop();await end;A.rec=null; const b=new Blob(out,{type:mime.split(";")[0]});A.lastClip=b; if(b.size<2e4)say("영상이 저장되지 않았어요. 화면을 켜 둔 채 다시 눌러 주세요."); else{say("짧은 영상을 만들었어요.");await save(b,`잘한장면_${day()}.${mime.includes("mp4")?"mp4":"webm"}`,true)}
   }catch(e){console.error(e);say("만들다가 멈췄어요. 다시 눌러 주세요.")} finally{A.rec=null;A.clean=false;A.cap="";A.hold=false;V.loop=true;V.playbackRate=rate;lock(false);A.last=V.currentTime} };
 /* 8. 웹앱: 설치·인터넷 없이 열기 */
-const alone=matchMedia("(display-mode:standalone)").matches||navigator.standalone; let ask=null;
-const tell=t=>{$("app").hidden=false;$("how").hidden=false;$("how").textContent=t};
-if(!alone){ addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("app").hidden=false;$("inst").hidden=false});
-  $("inst").onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$("inst").hidden=true}; addEventListener("appinstalled",()=>{$("app").hidden=true});
-  if(/KAKAOTALK|NAVER|Instagram|FBAN|FBAV/i.test(navigator.userAgent))tell("카톡·네이버 안에서는 설치가 안 돼요. 주소를 크롬(아이폰은 사파리)에서 열어 주세요.");
-  else if(/iPhone|iPad/.test(navigator.userAgent))tell("앱으로 쓰려면 사파리 아래 공유 버튼 → 홈 화면에 추가를 눌러 주세요."); }
+const alone=matchMedia("(display-mode:standalone)").matches||navigator.standalone; let ask=null; const UA=navigator.userAgent,IOS=/iPhone|iPad/.test(UA),AND=/Android/.test(UA),INAPP=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|; wv\)/i.test(UA);
+const tell=t=>{$("how").hidden=false;$("how").textContent=t};
+// 설치 단추는 앱으로 열었을 때만 숨긴다. 바로 설치가 안 되는 곳에서는 크롬으로 보내거나 누를 순서를 보여 준다 (2026-12-20)
+if(!alone){ $("app").hidden=false; addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("how").hidden=true});
+  $("inst").onclick=async()=>{ if(ask){const q=ask;ask=null;q.prompt();const c=await q.userChoice;tell(c.outcome==="accepted"?"설치하고 있어요. 잠시 뒤 홈 화면에서 노란 아이콘을 눌러 여세요.":"설치를 멈췄어요. 다시 하려면 이 페이지를 새로 열어 주세요.");return}
+    if(IOS){tell(INAPP?"여기서는 설치가 안 돼요.\n사파리에서 ikidsrun.co.kr/ski 를 열어 주세요.":"아이폰은 이렇게 설치해요.\n① 화면의 공유 버튼(네모에 위 화살표)\n② 홈 화면에 추가\n③ 추가");return}
+    if(AND&&(INAPP||/SamsungBrowser/.test(UA))){tell("크롬으로 여는 중이에요. 크롬이 열리면 [폰에 앱으로 설치하기]를 한 번 더 눌러 주세요.\n안 열리면 크롬에서 ikidsrun.co.kr/ski 를 열어 주세요.");location.href="intent://ikidsrun.co.kr/ski/#Intent;scheme=https;package=com.android.chrome;end";return}
+    if(AND){tell("이미 설치했다면 홈 화면의 노란 아이콘을 눌러 여세요.\n아직이면 이렇게 해 주세요.\n① 오른쪽 위 점 세 개(⋮)\n② 'Chrome에서 열기'가 보이면 먼저 누르기\n③ 다시 점 세 개 → 홈 화면에 추가 → 설치");return}
+    tell("폰 크롬에서 ikidsrun.co.kr/ski 를 열고 이 단추를 눌러 주세요.") };
+  addEventListener("appinstalled",()=>{$("inst").hidden=true;tell("설치됐어요. 이제 홈 화면의 노란 아이콘을 눌러 여세요.")}); }
 if("serviceWorker" in navigator){ const had=!!navigator.serviceWorker.controller; $("off").textContent=had?"인터넷이 없어도 열려요.":"인터넷 없이 쓸 준비를 하는 중이에요…";
   navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{$("off").textContent="인터넷이 없어도 열려요."}).catch(()=>{$("off").textContent="지금은 인터넷이 있어야 열려요."});
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)$("off").textContent="새로 고친 판이 있어요. 앱을 껐다가 다시 켜 주세요."}) }
