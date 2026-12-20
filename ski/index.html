@@ -28,6 +28,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 [hidden]{display:none!important}
 .note{font-size:14px}
 #best{margin-top:18px}h2{font-size:20px;margin:0 0 4px}
+#vl{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px}#vl[hidden]{display:none}#vl button{flex:0 0 auto;min-width:76px;width:auto;padding:0 12px}#lvs .who{align-items:flex-start;flex-direction:column}#lvs .ps{display:flex;flex-wrap:wrap;gap:8px}#lvs .ps button{flex:0 0 auto;display:block;width:auto;border:0;outline:0;box-shadow:none;background:none;padding:4px 4px 4px;min-width:66px;color:#10243f;font:inherit;font-size:13px;text-align:center}#lvs .ps button:focus-visible{outline:2px solid #10243f}#lvs .ps canvas{display:block;margin:0 auto 4px;outline:3px solid #0b6fd3}#lvs .ps [aria-pressed=false] canvas{outline:0;opacity:.35}
 #cand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 #cand button{display:block;position:relative;padding:0 0 8px;overflow:hidden;font-size:14px;line-height:1.35;min-height:0}
 #cand canvas{height:auto;aspect-ratio:9/14;object-fit:cover;margin-bottom:6px}
@@ -40,24 +41,25 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 #out img,#out video{max-width:100%;max-height:66vh;border-radius:12px}#out button{flex:none;width:100%;max-width:360px}
 #lv{margin:0 0 12px}#lv h2{font-size:18px;margin:0 0 6px}#lvb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 #lvb button{min-height:48px;padding:4px 2px;font-size:18px;gap:6px}#lvb canvas{width:16px;height:16px;flex:none}#lvb button[aria-pressed=true]{background:var(--sky);color:#fff}
-#lvd{margin-top:6px;padding:4px 14px;border-radius:12px;background:#f1f6fc;color:#10243f;font-size:15px;line-height:1.45;word-break:keep-all}#lvd summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700}#lvd summary::after{content:"펼치기";font-size:14px;color:#0b5cad}#lvd[open]>summary::after,#lvx[open]>summary::after{content:"접기"}#lvi{margin:0 0 4px;display:grid;gap:2px}#lvi div{display:flex;gap:10px}#lvi dt{flex:0 0 44px;color:#4a5c74}#lvi dd{margin:0;font-weight:700}#lvd h3{margin:6px 0 2px;font-size:15px;display:flex;align-items:center;gap:8px;min-height:44px}#lvn{color:#0b5cad}#lvr{margin:0 0 0 auto;width:auto;flex:0 0 auto;min-height:44px;padding:0;border:0;background:none;color:#0b5cad;font:inherit;font-size:14px;font-weight:400}#lvr[hidden]{display:none}#lvp{margin:0 0 8px;padding:0;list-style:none}#lvp label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:9px 0;box-sizing:border-box;cursor:pointer}#lvp input{flex:0 0 22px;width:22px;height:22px;margin:0;accent-color:#0b6fd3}#lvx{border-top:1px solid #cfdcec}#lvm{margin:0 0 8px;padding-left:20px}#lvd p{margin:0 0 10px;font-size:14px}#lvt{margin:8px 0 0;min-height:24px;font-weight:600;word-break:keep-all}
+#lvd{margin-top:6px;padding:4px 14px;border-radius:12px;background:#f1f6fc;color:#10243f;font-size:15px;line-height:1.45;word-break:keep-all}#lvd summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700}#lvd summary::after{content:"펼치기";font-size:14px;color:#0b5cad}#lvd[open]>summary::after,#lvx[open]>summary::after{content:"접기"}#lvi{margin:0 0 4px;display:grid;gap:2px}#lvi div{display:flex;gap:10px}#lvi dt{flex:0 0 44px;color:#4a5c74}#lvi dd{margin:0;font-weight:700}#lvd h3{margin:6px 0 2px;font-size:15px;display:flex;align-items:center;gap:8px;min-height:44px}#lvn{color:#0b5cad}#lvr{margin:0 0 0 auto;width:auto;flex:0 0 auto;min-height:44px;padding:0;border:0;background:none;color:#0b5cad;font:inherit;font-size:14px;font-weight:400}#lvr[hidden]{display:none}#lvp{margin:0 0 8px;padding:0;list-style:none}#lvp label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:9px 0;box-sizing:border-box;cursor:pointer}#lvp input{flex:0 0 22px;width:22px;height:22px;margin:0;accent-color:#0b6fd3}#lva{width:100%;min-height:48px;border:0;border-radius:12px;background:#0b6fd3;color:#fff;font:inherit;font-weight:700}#lva:disabled{opacity:.6}#lva[hidden]{display:none}#lvd #lvs{margin:8px 0 4px}#lvs:empty{display:none}#lvs .who{display:flex;gap:10px;align-items:center;margin-top:8px}#lvs canvas{flex:0 0 54px;width:54px;height:72px;border-radius:8px}#lvp em{display:block;margin:-6px 0 8px 32px;font-style:normal;font-size:14px;color:#4a5c74}#lvp em b{color:#4a5c74}#lvp em.ok b{color:#0a7a3c}#lvp em.no b{color:#b4400a}#lvp em button{min-height:44px;margin-left:4px;padding:0 10px;border:0;background:none;color:#0b5cad;font:inherit;font-weight:700;text-decoration:underline}#lvx{border-top:1px solid #cfdcec}#lvm{margin:0 0 8px;padding-left:20px}#lvd p{margin:0 0 10px;font-size:14px}#lvt{margin:8px 0 0;min-height:24px;font-weight:600;word-break:keep-all}
 </style></head><body>
 <main>
 <h1>아이키즈런 스키 자세비교</h1>
-<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">버전 8.0 · 2026년 12월 20일</p>
-<section id="lv"><h2>주니어 기술등급</h2><div id="lvb" role="group" aria-label="주니어 기술등급 고르기"></div><p id="lvt" role="status"></p><details id="lvd" hidden><summary>심사 기준 체크리스트</summary><dl id="lvi"></dl><h3>체크리스트 <span id="lvn"></span><button id="lvr" type="button" hidden>표시 지우기</button></h3><ul id="lvp"></ul><p id="lvv" hidden><b>심사영상 내는 급:</b> 15~30초, 슬로프 아래에 서서 찍기(따라가며 찍으면 안 됨), 소리 그대로, 얼굴 확인 장면 넣기, 30MB 이하. 이번 시즌 신청은 2027년 3월 20일까지예요. 선을 그린 영상 말고 원본을 내세요.</p><details id="lvx"><summary>감점·주의 참고</summary><ul id="lvm"></ul><p>이 칸은 연맹 자료가 아니라 교본과 주니어 대회 심사기준을 참고했어요.</p></details><p>기준: 대한스키지도자연맹 26/27 주니어기술등급제 연수회 자료를 쉬운 말로 풀었어요. 체크는 영상을 보고 직접 해 주세요.</p></details></section>
+<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">버전 10.0 · 2026년 12월 20일</p>
+<section id="lv"><h2>주니어 기술등급</h2><div id="lvb" role="group" aria-label="주니어 기술등급 고르기"></div><p id="lvt" role="status"></p><details id="lvd" hidden><summary>심사 기준 체크리스트</summary><dl id="lvi"></dl><h3>체크리스트 <span id="lvn"></span><button id="lvr" type="button" hidden>표시 지우기</button></h3><button id="lva" type="button">영상 보고 자동 체크</button><p id="lvs" role="status"></p><ul id="lvp"></ul><p id="lvv" hidden><b>심사영상 내는 급:</b> 15~30초, 슬로프 아래에 서서 찍기(따라가며 찍으면 안 됨), 소리 그대로, 얼굴 확인 장면 넣기, 30MB 이하. 이번 시즌 신청은 2027년 3월 20일까지예요. 선을 그린 영상 말고 원본을 내세요.</p><details id="lvx"><summary>감점·주의 참고</summary><ul id="lvm"></ul><p>이 칸은 연맹 자료가 아니라 교본과 주니어 대회 심사기준을 참고했어요.</p></details><p>기준: 대한스키지도자연맹 26/27 주니어기술등급제 연수회 자료를 쉬운 말로 풀었어요. 자동 체크는 화면으로 짐작한 것이라 틀릴 수 있고, 급 심사가 아니에요.</p></details></section>
 <div id="stage"><canvas id="cv" width="720" height="1280"></canvas>
-<div id="empty"><b>스키 영상을 고르면<br>바로 선이 그려져요</b>
-<label class="b main" style="flex:none">영상 고르기<input type="file" id="pick" accept="video/*"></label>
+<div id="empty"><b>스키 영상을 고르면<br>바로 선이 그려져요</b><span style="font-size:15px">여러 개를 한 번에 골라도 돼요 (8개까지)</span>
+<label class="b main" style="flex:none">영상 고르기<input type="file" id="pick" accept="video/*" multiple></label>
 <label class="b" style="flex:none">지금 찍기<input type="file" id="shoot" accept="video/*" capture="environment"></label></div></div>
 <div id="msg" role="status">준비 중이에요…</div>
 <div id="ctl" hidden>
+<div id="vl" role="group" aria-label="영상 바꾸기" hidden></div>
 <button id="find" class="main" style="width:100%">잘한 장면 찾기</button>
 <input type="range" id="seek" min="0" max="1000" value="0" aria-label="영상 위치">
 <div class="row"><button id="play">멈추기</button><button id="slow" aria-pressed="false">천천히 보기</button></div>
 <div class="row"><button id="zoom" aria-pressed="true">아이 크게 보기</button><button id="face" aria-pressed="true">얼굴 가리기</button></div>
 <div class="row"><button id="shot">사진 저장</button><button id="rec">영상으로 저장</button></div>
-<div class="row"><button id="par" aria-pressed="true">중심·슬로프 선</button><label class="b">다른 영상 고르기<input type="file" id="pick2" accept="video/*"></label></div>
+<div class="row"><button id="par" aria-pressed="true">중심·슬로프 선</button><label class="b">다른 영상 고르기<input type="file" id="pick2" accept="video/*" multiple></label></div>
 </div>
 <section id="best" hidden><h2>잘한 장면 후보</h2><div>마음에 드는 장면을 1~2개 눌러 주세요. (✓ 맞아요, · 부족해요, ? 안 보여요)</div><div id="cand"></div>
 <div id="mk" hidden><label for="praise" style="display:block;margin-top:12px;font-weight:700">칭찬 한 줄 (고쳐 쓰셔도 돼요)</label><input id="praise" maxlength="60" autocomplete="off">
@@ -127,7 +129,7 @@ function smooth(l,t){ const c=M(l[23],l[24]),u=box(l).h; const z=l.map(p=>({x:(p
 function step(force){
   if(!mk||V.readyState<2)return; const t0=performance.now(),t=V.currentTime,W=V.videoWidth,H=V.videoHeight; let hit=null;
   if(A.k){ const s=Math.max(A.k.h*1.75,90), chk=A.frames%15===0, L=look(A.k.x+A.k.dx,A.k.y+A.k.dy,s,chk); let bd=1e9;
-    for(const q of L){const d=D(q.b,{x:A.k.x+A.k.dx,y:A.k.y+A.k.dy})/A.k.h+Math.abs(Math.log(q.b.h/A.k.h))+cd(q.c,A.sig)*.35; if(d<bd){bd=d;hit=q}} if(bd>1)hit=null; if(chk&&hit&&A.sig){ if(cd(hit.c,A.sig)>.95){ const N=look(A.k.x,A.k.y,A.k.h*3,true).filter(q=>cd(q.c,A.sig)<.7&&cd(q.c,A.sig)<cd(hit.c,A.sig)-.35).sort((a,b)=>cd(a.c,A.sig)-cd(b.c,A.sig)); if(N[0]){hit=N[0];f1=null;A.back=(A.back||0)+1} } else if(cd(hit.c,A.sig)<.5)A.sig=A.sig.map((v,i)=>v*.9+hit.c[i]*.1) } A.others=L.filter(q=>q!==hit).map(q=>q.l); }
+    for(const q of L){const d=D(q.b,{x:A.k.x+A.k.dx,y:A.k.y+A.k.dy})/A.k.h+Math.abs(Math.log(q.b.h/A.k.h))+cd(q.c,A.sig)*.35; if(d<bd){bd=d;hit=q}} if(bd>1)hit=null; if(chk&&hit&&A.sig){A.cds?.push(cd(hit.c,A.sig)); if(cd(hit.c,A.sig)>.95){ const N=look(A.k.x,A.k.y,A.k.h*3,true).filter(q=>cd(q.c,A.sig)<.7&&cd(q.c,A.sig)<cd(hit.c,A.sig)-.35).sort((a,b)=>cd(a.c,A.sig)-cd(b.c,A.sig)); if(N[0]){hit=N[0];f1=null;A.back=(A.back||0)+1} } else if(cd(hit.c,A.sig)<.5)A.sig=A.sig.map((v,i)=>v*.9+hit.c[i]*.1) } A.others=L.filter(q=>q!==hit).map(q=>q.l); }
   if(hit){ const n=hit.b,o=A.k; A.k={x:n.x,y:n.y,h:o.h*.75+n.h*.25,dx:(n.x-o.x)*.5,dy:(n.y-o.y)*.5}; A.miss=0; A.lm=smooth(hit.l,t); A.found++ }
   else { A.miss++; if(A.k){A.k.dx*=.5;A.k.dy*=.5}
     if(A.miss>4)A.lm=null;
@@ -232,11 +234,15 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const seek=t=>new Promise(r=>{const k=setTimeout(f,1500);function f(){clearTimeout(k);V.removeEventListener("seeked",f);r()}V.addEventListener("seeked",f);V.currentTime=t});
 // 12/20 원장님 기준 네 가지: ①어깨·골반·무릎이 슬로프와 나란 ②중심이 바깥발로 ③무릎 굽힘 ④정강이가 앞으로(부츠에 기대는 자세). 값은 화면으로 짐작한 것
 const deg3=(a,b)=>{const n=v=>Math.hypot(...v),d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2];return Math.acos(Math.max(-1,Math.min(1,d/(n(a)*n(b)||1))))*180/Math.PI}, sub=(a,b)=>a.map((v,i)=>v-b[i]);
+// 12/20: 몸이 향한 쪽(hd, +면 화면 오른쪽으로 가는 중)과 중심이 어느 발에 실렸는지(r, +왼발 -오른발, ±1이 발 위). 카메라에서 아래쪽 발이 바깥발. 실제 영상에서 아이가 누르는 무릎과 맞는지 확인함
+function pose3(l){ const w=l.w; if(!w)return null; const C=(i,a,b)=>(w[a][i]+w[b][i])/2; let x=w[23][0]-w[24][0]+w[11][0]-w[12][0],z=w[23][2]-w[24][2]+w[11][2]-w[12][2]; const q=Math.hypot(x,z)||1;x/=q;z/=q;
+  const P=(a,b)=>C(0,a,b)*x+C(2,a,b)*z,an=P(27,28),r=(P(11,12)*.36+P(23,24)*.4+P(25,26)*.17+an*.07-an)/Math.max(.1,Math.abs(P(27,27)-P(28,28))/2),T=Math.hypot(...[0,1,2].map(i=>C(i,11,12)-C(i,23,24)));
+  return{bk:x<0,hd:Math.asin(z)*180/Math.PI*(x<0?-1:1),out:z>0===x>0?-1:1,r:Math.max(-1.2,Math.min(1.2,r)),w3:Math.hypot(...[0,1,2].map(i=>w[27][i]-w[28][i]))/(T||1)} }
 function measure(l){ const b=box(l),hip=M(l[23],l[24]),sh=M(l[11],l[12]),an=M(l[27],l[28]),T=D(sh,hip); const vis=[11,12,23,24,25,26,27,28].reduce((a,i)=>a+Math.min(1,l[i].v),0)/8; if(vis<.75)return null;
   const front=D(l[11],l[12])>T*.42,par=front?slope(l):null,m={vis,front,par,h:b.h/V.videoHeight};
   const dg=(x,y)=>Math.atan2(x,y)*180/Math.PI,leg=dg(hip.x-an.x,an.y-hip.y),tor=dg(sh.x-hip.x,hip.y-sh.y); m.leg=leg;m.tor=tor;if(front)m.fa=D(l[27],l[28])/T;
-  if(front){ m.bend=tor-leg; const R=l[27].x>l[28].x?27:28; m.r27=isBack(l)?0:1; /* 화면 오른쪽 발이 왼발인지: 발이 겹쳐도 안 틀리게 어깨·골반으로 본다 */ m.low=(l[R].y-l[55-R].y)/T } // low: 화면 오른쪽 발이 얼마나 아래(골짜기 쪽)인지
-  if(!front)m.sd=side(l);
+  if(front){ m.bend=tor-leg; }
+  if(!front)m.sd=side(l); m.p3=pose3(l);
   if(l.w&&!(front&&isBack(l))){ const w=l.w,K=[[23,25,27,29,31],[24,26,28,30,32]]; m.kn=K.map(([h,k,a])=>180-deg3(sub(w[h],w[k]),sub(w[a],w[k]))); // 정강이: 발끝은 부츠 때문에 흔들려서 안 쓰고, 몸이 보는 쪽으로 무릎이 발목보다 얼마나 앞에 있는지로 본다
     const mid=(i,j)=>w[i].map((v,n)=>(v+w[j][n])/2),hx=sub(w[23],w[24]),sx=sub(w[11],w[12]),ax=hx.map((v,n)=>v+sx[n]); let f=[-ax[2],0,ax[0]],q=Math.hypot(...f)||1; f=f.map(v=>v/q); const no=sub(w[0],mid(11,12)); if(no[0]*f[0]+no[2]*f[2]<0)f=f.map(v=>-v);
     m.sn=K.map(([h,k,a])=>{const d=sub(w[k],w[a]);return dg(d[0]*f[0]+d[2]*f[2],-d[1])}); const u=sub(mid(11,12),mid(23,24)); m.fwd=(m.sn[0]+m.sn[1])/2-dg(u[0]*f[0]+u[2]*f[2],-u[1]) }
@@ -253,21 +259,27 @@ function gradeSide(Q,med){ const S=f=>med(m=>m.sd?f(m.sd):null),sn=S(o=>o.sn),to
   return{s:s*med(m=>m.vis)+Math.min(.4,med(m=>m.h)*.6),c,ok,out:"옆",side:true,tx:SX,tags:ok.map(x=>[x,SX[x][1],SX[x][2]]),v:{g,sn,tor,off,kn}} }
 function grade(Q){ const med=f=>{const v=Q.map(f).filter(x=>x!=null&&!isNaN(x)).sort((a,b)=>a-b);return v.length>=Math.min(2,Q.length)?v[v.length>>1]:null}, c={}; let s=0; if(Q.filter(m=>!m.front).length*2>Q.length)return gradeSide(Q,med);
   const P=["sh","hp","kn"].map(k=>med(m=>m.par?.[k])); if(P.every(x=>x!=null)){const z=P.map(Math.abs),a=(z[0]+z[1]+z[2])/3; c.par=z.filter(x=>x<=PO).length>=2&&Math.max(...z)<=PB; s+=c.par?1.3+(1-a/PB)*.5:-.6}
-  const bd=med(m=>m.front?m.bend:null),lo=med(m=>m.front?m.low:null); let out=null;
-  if(bd!=null&&lo!=null){const d=Math.abs(bd);const q=LQ(); if(q?.mid){c.load=d<=6;if(c.load)s+=1.5}else c.load=d>=6&&d<=32&&lo*Math.sign(bd)>-.1; if(c.load&&!q?.mid){s+=1.2+Math.min(1,d/16)*.6;out=(bd>0)===(med(m=>m.r27)>.5)?"왼발":"오른발"}}
+  const bd=med(m=>m.front?m.bend:null); let out=null;
+  const p3=f=>med(m=>m.p3?f(m.p3):null),hd=p3(o=>o.hd),r3=p3(o=>o.r),o3=p3(o=>o.out); if(r3!=null){ if(LQ()?.mid){c.load=Math.abs(r3)<=.3;if(c.load)s+=1.5}
+    else if(Math.abs(hd)>=12){c.load=r3*o3>=.12;if(c.load){s+=1.2+Math.min(1,r3*o3)*.6;out=o3>0?"왼발":"오른발"}} } // 바깥발은 몸이 향한 쪽으로 정한다(예전에는 윗몸 기울기로 봐서 발이 거꾸로 나왔음)
   const k=[0,1].map(i=>med(m=>m.kn?.[i])),fw=med(m=>m.fwd); if(k[0]!=null){const a=(k[0]+k[1])/2; c.knee=a>=22&&a<=95&&Math.min(...k)>=13; s+=c.knee?1+Math.min(1,a/50)*.3:0; if(fw!=null){c.shin=a>=18&&fw>=-8;s+=c.shin?.8:0}}
   const st=LQ()?.st,fa=med(m=>m.front?m.fa:null); if(st&&fa!=null){c.st=st==="A"?fa>=.85:fa<=.8;s+=c.st?.8:-.4}
   const X=txs(),ok=Object.keys(X).filter(x=>c[x]); if(!ok.length)return null;
-  return{s:s*med(m=>m.vis)+Math.min(.4,med(m=>m.h)*.6),c,ok,out,tx:X,tags:ok.map(x=>[x,X[x][1],X[x][2]]),v:{P,bd,lo,k,fw}} }
-const lock=on=>{A.busy=on;document.querySelectorAll("#ctl button,#ctl input,#best button,#best input").forEach(b=>{if(b.id!=="rec"||A.rec==null)b.disabled=on})};
+  return{s:s*med(m=>m.vis)+Math.min(.4,med(m=>m.h)*.6),c,ok,out,tx:X,tags:ok.map(x=>[x,X[x][1],X[x][2]]),v:{P,bd,hd,r3,k,fw}} }
+const lock=on=>{A.busy=on;if(on)navigator.wakeLock?.request("screen").then(w=>{if(A.busy)A.wl=w;else w.release()},()=>{});else{A.wl?.release();A.wl=null}document.querySelectorAll("#ctl button,#ctl input,#best button,#best input,#lvs button").forEach(b=>{if(b.id!=="rec"||A.rec==null)b.disabled=on})};
 async function again(c){ // 그 장면으로 돌아가 다시 그리기
+  if((c.i??A.cur)!==A.cur)await sw(c.i);
   await seek(c.t);A.k={...c.k,dx:0,dy:0};A.lm=null;A.wd=c.side?0:1;A.fix={t:V.currentTime,v:c.v};f1=null;A.miss=0;A.snap=true;step();A.last=V.currentTime } // 고른 값과 그림 속 글자가 같게
+A.measure=measure;A.pose3=pose3;
 A.find=async()=>{ if(!mk||!V.duration||A.busy)return; V.pause();A.hold=true;lock(true);$("best").hidden=true;$("mk").hidden=true;A.sel=[];
-  const dur=V.duration,n=Math.min(240,Math.max(8,Math.floor(dur*4))),R=[];A.pick=!!A.sig;A.k=null;A.lm=null;f1=null;
-  try{ for(let i=0;i<n;i++){ await seek(Math.min(dur-.05,(i+.5)*dur/n)); step(i===0); if(i%4===0)say(`잘한 장면 찾는 중… ${Math.round(i/n*100)}%`);
+  const back=A.cur,m1=A.list.length,P=[],bad=[];let span=0;
+  try{ for(let vi=0;vi<m1;vi++){ if(m1>1&&A.SE?.find(u=>u.i===vi)?.on===false)continue; if(m1>1||vi!==A.cur)try{await sw(vi)}catch(e){bad.push(vi+1);continue}
+    const dur=V.duration,n=Math.min(m1>1?120:240,Math.max(8,Math.floor(dur*4))),R=[];span=Math.max(span,dur);A.pick=!!A.sig;A.k=null;A.lm=null;f1=null;
+    for(let i=0;i<n;i++){ await seek(Math.min(dur-.05,(i+.5)*dur/n)); step(i===0); if(i%4===0)say(`잘한 장면 찾는 중… ${m1>1?`영상 ${vi+1}/${m1} · `:""}${Math.round(i/n*100)}%`);
       const g=A.lm&&A.miss===0?measure(A.lm):null; R.push(g?{...g,t:V.currentTime,k:{...A.k}}:null) }
-    const P=R.map((m,i)=>{ if(!m)return null; const Q=[R[i-1],m,R[i+1]].filter(Boolean),g=Q.length>1||n<9?grade(Q):null; return g&&{...g,t:m.t,k:m.k} }).filter(Boolean), out=[]; let sd={};
-    while(out.length<8&&P.length){ let b=-1,bs=1; P.forEach((c,i)=>{ if(out.some(o=>Math.abs(o.t-c.t)<Math.min(5,dur/7)))return; const v=c.s-(c.out?(sd[c.out]||0)*.35:0); if(v>bs){bs=v;b=i} }); if(b<0)break; const c=P.splice(b,1)[0]; if(c.out)sd[c.out]=(sd[c.out]||0)+1; out.push(c) } // 왼쪽·오른쪽 턴이 섞이게
+    P.push(...R.map((m,i)=>{ if(!m)return null; const Q=[R[i-1],m,R[i+1]].filter(Boolean),g=Q.length>1||n<9?grade(Q):null; return g&&{...g,t:m.t,k:m.k,i:vi} }).filter(Boolean)) }
+    const out=[]; let sd={};
+    while(out.length<8&&P.length){ let b=-1,bs=1; P.forEach((c,i)=>{ if(out.some(o=>o.i===c.i&&Math.abs(o.t-c.t)<Math.min(5,span/7)))return; const v=c.s-(c.out?(sd[c.out]||0)*.35:0); if(v>bs){bs=v;b=i} }); if(b<0)break; const c=P.splice(b,1)[0]; if(c.out)sd[c.out]=(sd[c.out]||0)+1; out.push(c) } // 왼쪽·오른쪽 턴이 섞이게
     for(const c of out){ await again(c); const q=A.lm&&slope(A.lm),z=q&&["sh","hp","kn"].map(k=>q[k]).filter(x=>x!=null).map(Math.abs); // 보여 줄 바로 그 장면에서도 나란한지 다시 확인
       if(!c.side&&c.c.par&&!(z&&z.length===3&&z.filter(x=>x<=PO).length>=2&&Math.max(...z)<=PB)){c.c.par=false;c.s-=1.6;c.ok=c.ok.filter(k=>k!=="par");c.tags=c.tags.filter(g=>g[0]!=="par")} }
     { const two=out.filter(c=>c.ok.length>1),g=(two.length?two:out.filter(c=>c.ok.length)).sort((a,b)=>b.ok.length-a.ok.length||b.s-a.s).slice(0,5); out.splice(0,out.length,...g) }
@@ -275,8 +287,8 @@ A.find=async()=>{ if(!mk||!V.duration||A.busy)return; V.pause();A.hold=true;lock
     for(const c of out){ A.clean=false;await again(c); const z=document.createElement("canvas");z.width=720;z.height=1280;z.getContext("2d").drawImage(cv,0,0); // 고를 때는 비교 선까지, 저장할 사진은 노란 선만
       A.clean=true;draw(); const s=c.shot=document.createElement("canvas");s.width=720;s.height=1280;s.getContext("2d").drawImage(cv,0,0);
       const b=document.createElement("button"),th=document.createElement("canvas"),m=document.createElement("i"),x=document.createElement("span");th.width=270;th.height=420;th.getContext("2d").drawImage(z,0,160,720,1120,0,0,270,420);m.textContent="골랐어요";
-      const hd=document.createElement("b");hd.style.display="block";const un=Object.keys(c.tx).filter(q=>c.c[q]==null).length;hd.textContent=`${c.side?"옆모습 · ":""}${Object.keys(c.tx).length}개 중 ${c.ok.length}개`+(un?` (${un}개는 안 보임)`:"");x.append(hd);for(const q in c.tx){const e=document.createElement("em");e.style.cssText=`display:block;font-style:normal;font-weight:${c.c[q]?600:400};opacity:${c.c[q]?1:.6}`;e.textContent=(c.c[q]?"✓ ":c.c[q]==null?"? ":"· ")+c.tx[q][0]+(q==="load"&&c.out?`(${c.out})`:"");x.append(e)}b.setAttribute("aria-pressed",false);b.append(th,m,x);b.onclick=()=>choose(c,b);$("cand").append(b) }
-    A.cands=out; $("best").hidden=!out.length; say(out.length?`후보 ${out.length}개를 찾았어요. 아래에서 골라 주세요.`:"기준에 맞는 장면을 못 찾았어요. 우리 아이를 한 번 누르고 다시 하거나, 더 가까이 찍은 영상으로 해 보세요."); if(out.length)$("best").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
+      const hd=document.createElement("b");hd.style.display="block";const un=Object.keys(c.tx).filter(q=>c.c[q]==null).length;hd.textContent=`${m1>1?`영상 ${c.i+1} · `:""}${c.side?"옆모습 · ":""}${Object.keys(c.tx).length}개 중 ${c.ok.length}개`+(un?` (${un}개는 안 보임)`:"");x.append(hd);for(const q in c.tx){const e=document.createElement("em");e.style.cssText=`display:block;font-style:normal;font-weight:${c.c[q]?600:400};opacity:${c.c[q]?1:.6}`;e.textContent=(c.c[q]?"✓ ":c.c[q]==null?"? ":"· ")+c.tx[q][0]+(q==="load"&&c.out?`(${c.out})`:"");x.append(e)}b.setAttribute("aria-pressed",false);b.append(th,m,x);b.onclick=()=>choose(c,b);$("cand").append(b) }
+    A.cands=out; $("best").hidden=!out.length; if(m1>1&&A.cur!==back)await sw(back).catch(()=>{}); say((bad.length?`영상 ${bad.join(", ")}은 열지 못했어요. `:"")+(out.length?`후보 ${out.length}개를 찾았어요. 아래에서 골라 주세요.`:"기준에 맞는 장면을 못 찾았어요. 우리 아이를 한 번 누르고 다시 하거나, 더 가까이 찍은 영상으로 해 보세요.")); if(out.length)$("best").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
   }catch(e){console.error(e);say("찾다가 멈췄어요. 다시 눌러 주세요.")} finally{A.clean=false;A.hold=false;lock(false);A.last=V.currentTime} };
 function choose(c,b){ if(A.busy)return; const on=b.getAttribute("aria-pressed")!=="true"; if(on&&A.sel.length>=2){say("두 개까지 고를 수 있어요. 하나를 다시 눌러 빼 주세요.");return}
   b.setAttribute("aria-pressed",on);A.sel=on?[...A.sel,c]:A.sel.filter(x=>x!==c);$("mk").hidden=!A.sel.length;
@@ -288,23 +300,69 @@ const LV=[["스노플라우", "흰색", "#ffffff", {"mid": 1, "st": "A"}, "초�
 ["스템턴", "초록", "#2e9e5b", {}, "초급~초중급", ["턴을 시작할 때 새 바깥 스키를 뚜렷하게 벌리기", "새 바깥 스키 쪽으로 중심 옮기기", "도는 동안 안쪽 스키가 자연스럽게 나란해지기", "스키 사이 너비를 자연스럽게", "윗몸을 지나치게 돌리지 않고 방향 바꾸기", "좌우 같은 크기의 둥근 턴 이어 가기"],
 ["스키 뒤쪽을 밀다가 중심이 뒤로 빠짐", "윗몸이 턴 안쪽으로 기댐", "아래쪽 스키가 밀려 흐름", "스키를 너무 높이 들어 옮김"], "완사면~낮은 중사면 약 8~12°", "약 6~10m", "6턴 이상"], ["베이직 롱턴", "파랑", "#2f6fdb", {"st": "P"}, "초급~초중급", ["턴 내내 두 스키 나란히", "턴이 바뀔 때 새 턴 쪽으로 중심 옮기기", "새 바깥 스키를 중심으로 균형 잡기", "처음·가운데·끝이 이어진 둥근 턴", "같은 크기와 속도로 롱턴 이어 가기"], ["폴 찍을 때 윗몸이 열리거나 뒤로 빠짐", "윗몸이 턴 안쪽으로 기댐", "몸을 기울여서 턴을 시작함", "좌우 턴 크기가 다름"], "중사면 약 10~15°", "약 8~16m", "6턴 이상"], ["베이직 숏턴", "주황", "#f28c28", {"st": "P"}, "중상급", ["두 스키를 안정되게 나란히", "다리를 써서 계속 방향 바꾸기", "윗몸이 지나치게 돌거나 흔들리지 않기", "좌우 턴의 크기와 리듬이 같게", "좁은 폭에서 속도를 조절하며 숏턴 이어 가기"], ["윗몸이 돌아가거나 흔들림", "리듬이 끊기거나 폴 찍는 때가 안 맞음", "좌우 턴 크기가 다름"], "중사면 약 10~15°", "약 3~4m", "12턴 이상"], ["다이나믹 롱턴", "빨강", "#d7263d", {"st": "P"}, "중상급", ["턴이 바뀔 때 새 턴 쪽으로 중심을 적극적으로 옮기기", "턴이 나아갈수록 날 각을 조금씩 세우고 바꾸기", "바깥 스키를 중심으로 안정되게 누르기", "턴에 맞춰 누르는 힘을 늘렸다 줄이기", "스키가 휘고 튀는 힘을 쓰며 턴 모양과 리듬 지키기"], ["지나치게 기울임", "턴이 작아져 롱턴으로 안 보임", "좌우 턴 크기가 다름", "바깥 스키가 밀려 턴 모양이 무너짐"], "중사면 약 15~20°", "약 15~17m", "6턴 이상"], ["다이나믹 숏턴", "검정", "#1e1e2a", {"st": "P"}, "상급", ["좁은 폭에서 턴 크기와 리듬이 같게", "다리는 빠르게, 윗몸은 안정되게", "턴이 바뀔 때 새 바깥 스키로 중심과 힘 옮기기", "날을 풀고 새 날을 세우는 동작을 빠르게 잇기", "턴마다 힘을 주고 풀며 같은 속도로 이어 가기"], ["몸의 움직임이 안 보임", "폴 찍는 때가 안 맞음", "너무 튀어서 균형을 잃음", "주저앉은 자세로 리듬이 어긋남"], "상급", "약 2.5~4m", "12턴 이상"], ["카빙 롱턴", "브론즈", "#b8734a", {"st": "P"}, "상급", ["턴이 바뀔 때 새 날로 자연스럽게 넘어가기", "턴 초반부터 날 각을 조금씩 세우기", "바깥 스키를 중심으로 누르는 힘과 균형 지키기", "턴에 맞춰 스키가 휘고 튀는 힘 쓰기", "옆으로 많이 밀리지 않고 뚜렷한 카빙 자국 잇기"],
 ["스키가 옆으로 밀림", "한쪽 무릎만 안으로 모인 K자 다리", "바깥팔이 위로 들림", "뒤로 앉은 자세", "한 턴이 두 번으로 나뉨"], "상급", "약 15~17m", "6턴 이상"], ["카빙 숏턴", "실버", "#a8b2bd", {"st": "P"}, "상급", ["짧은 턴에서도 빠르고 정확하게 날 바꾸기", "스키를 지나치게 돌리거나 밀지 않고 턴에 들어가기", "새 바깥 스키에 안정되게 중심과 힘 싣기", "턴에 맞춰 날 각과 힘을 계속 조절하기", "턴 폭과 리듬을 지키며 카빙 자국 잇기"], ["한쪽 무릎만 안으로 모인 K자 다리", "앞쪽 날을 못 쓰거나 누르는 때가 늦음", "좌우 턴 크기가 다름", "중심이 뒤로 빠져 리듬이 어긋남"], "상급", "약 3~5m", "12턴 이상"], ["종합활강", "골드", "#d4a82a", {"st": "P"}, "상급", ["롱턴, 숏턴, 미들턴을 한 번의 활강으로 잇기", "1~9급에서 배운 기술을 이어서 보여 주기"], ["리듬이 바뀔 때 어색함", "롱턴인지 숏턴인지 분명하지 않음", "폴이 안 보이거나 때가 안 맞음", "K자 다리", "흐름이 끊김"], "상급", "", "롱턴 → 숏턴 → 미들턴"]];
+/* 4-2. 자동 체크(1~5급): 영상 전체를 보고 확실한 줄만 먼저 표시한다. 애매하면 '직접 봐 주세요'. 마지막 판단은 원장님
+   줄 종류: A=A자 지키기, P=두 스키 나란히, D=좌우 방향 바꾸기, M=새 바깥발로 중심 옮기기, B=바깥 스키로 균형, H=좌우 시간만 알려 주기, ""=직접 */
+const AU=[["","A","","",""],["A","D","B","H",""],["","M","","","","H"],["P","M","B","","H"],["P","","","H",""]],MD=v=>{v=[...v].sort((a,b)=>a-b);return v[v.length>>1]},AV=v=>v.reduce((a,b)=>a+b,0)/v.length;
+function seg(R){ // 같은 아이가 끊기지 않고 이어진 가장 긴 구간
+  let b=[],c=[]; for(const m of R){ if(!m)continue; const o=c[c.length-1]; if(o&&(m.t-o.t>1||Math.max(m.k.h/o.k.h,o.k.h/m.k.h)>1.5||D(m.k,o.k)>o.k.h*(.3+1.2*(m.t-o.t)))){if(c.length>b.length)b=c;c=[]} c.push(m) } return c.length>b.length?c:b }
+function phases(G){ // 몸이 향한 쪽이 좌우로 바뀐 구간 = 턴
+  const bk=G.filter(m=>m.p3.bk).length>G.length/2,Q=G.filter(m=>m.p3.bk===bk); if(Q.length<G.length*.85||MD(G.map(m=>m.h))<.08)return null;
+  const S=Q.map(m=>({t:m.t,m,v:MD(Q.filter(o=>Math.abs(o.t-m.t)<=.45).map(o=>o.p3.hd))})),o=[]; let c=null; for(const q of S){const z=q.v>9?1:q.v<-9?-1:0; if(z&&(!c||z!==c.z)){c={z,q:[]};o.push(c)} if(z&&c)c.q.push(q)}
+  const F=o.filter(c=>Math.max(...c.q.map(q=>Math.abs(q.v)))>=14&&c.q[c.q.length-1].t-c.q[0].t>=.6),J=[]; for(const c of F){const l=J[J.length-1];if(l&&l.z===c.z)l.q.push(...c.q);else J.push(c)}
+  return J.map(c=>{const g=c.q.filter(q=>Math.abs(q.v)>=12),r=AV(g.map(q=>q.m.p3.r)),ot=(c.z>0)===!bk?-1:1; return{a:c.q[0].t,b:c.q[c.q.length-1].t,foot:ot>0?"왼발":"오른발",ld:r*ot,r,at:g[g.length>>1].t}}) }
+function judge(n,U){ // U=[{i,R}] 영상마다 잰 값. 같은 아이 영상이면 턴을 모두 모아서 본다
+  const Z=U.map(u=>({i:u.i,G:seg(u.R)})).filter(z=>z.G.length&&z.G[z.G.length-1].t-z.G[0].t>=4); if(!Z.length)return null; for(const z of Z){z.G.forEach(m=>m.vi=z.i);z.ph=phases(z.G);z.ph?.forEach(p=>p.vi=z.i)}
+  const K=AU[n-1],G=Z.flatMap(z=>z.G),W=G.map(m=>m.p3.w3),fr=f=>W.filter(f).length/W.length,PP=Z.filter(z=>z.ph),ph=PP.length?PP.flatMap(z=>z.ph):null,ex=f=>{const m=G.reduce((a,m)=>f(m)>f(a)?m:a);return{t:m.t,i:m.vi}},pt=p=>({t:p.at,i:p.vi}),x=(s,why,t)=>({s,why,t});
+  const few="턴이 적게 보여서 못 정했어요",small="몸이 향한 쪽이 또렷하지 않아서 못 정했어요"; return{Z:Z.map(z=>({i:z.i,a:z.G[0].t,b:z.G[z.G.length-1].t})),turns:ph&&ph.length,L:K.map(k=>{
+    if((k==="A"||k==="P")&&G.filter(m=>m.front).length<G.length*.6)return x(0,"옆모습이 많아서 못 정했어요. 앞에서 찍으면 볼 수 있어요");
+    if(k==="A"){const f=fr(w=>w>=.95),q=Math.round(f*100);return f>=.8?x(1,`A자가 ${q}% 유지됐어요`):f<=.4?x(-1,`A자가 좁아진 때가 많아요 (유지 ${q}%)`,ex(m=>-m.p3.w3)):x(0,`A자가 ${q}% 유지됐어요. 좁아진 장면을 봐 주세요`,ex(m=>-m.p3.w3))}
+    if(k==="P"){const f=fr(w=>w<=.75),a=fr(w=>w>=1);return f>=.8?x(1,"두 발 간격이 좁게 이어졌어요"):a>=.5?x(-1,"두 발이 넓게 벌어진 때가 많아요",ex(m=>m.p3.w3)):x(0,"두 발 간격이 들쭉날쭉해요",ex(m=>m.p3.w3))}
+    if(k==="")return x(0,""); if(!ph)return x(0,small); const l=ph.filter(p=>p.foot==="왼발"),r=ph.filter(p=>p.foot==="오른발");
+    if(k==="D")return ph.length>=3&&l.length&&r.length?x(1,`좌우로 ${ph.length}번 바꿨어요`):x(0,few);
+    if(k==="H"){const c=PP.flatMap(z=>z.ph.slice(1,-1)),d=f=>{const v=c.filter(p=>p.foot===f).map(p=>p.b-p.a);return v.length>1?AV(v):0},a=d("왼발"),b=d("오른발");return a&&b?x(0,`턴 시간: 바깥발이 왼발일 때 ${a.toFixed(1)}초, 오른발일 때 ${b.toFixed(1)}초`):x(0,few)}
+    if(ph.length<3||!l.length||!r.length)return x(0,few); const ok=ph.filter(p=>p.ld>=.12),bad=ph.filter(p=>p.ld<-.2); // '더 연습해요'는 같은 쪽 턴이 두 번 넘게 뚜렷할 때만
+    if(k==="M"){let y=0,q=0;for(const z of PP)for(let i=1;i<z.ph.length;i++){q++;y+=z.ph[i].ld>=.08&&z.ph[i-1].ld>=.08} return q>=2&&y===q?x(1,"턴마다 중심이 새 바깥발로 넘어갔어요"):bad.length>=2&&bad.length*2>=ph.length?x(-1,"중심이 안쪽발에 남는 턴이 있어요",pt(bad[0])):x(0,"넘어간 턴도 있고 애매한 턴도 있어요",pt(ph.reduce((a,p)=>p.ld<a.ld?p:a)))}
+    if(ok.length===ph.length)return x(1,"턴마다 바깥발에 중심이 실렸어요"); const side=[["왼발",l],["오른발",r]].find(([f,v])=>v.length>1&&v.every(p=>p.ld<-.2));
+    return side?x(-1,`바깥발이 ${side[0]}일 때 중심이 덜 실려요`,pt(side[1][0])):x(0,"잘 실린 턴도 있고 애매한 턴도 있어요",pt(ph.reduce((a,p)=>p.ld<a.ld?p:a))) })} }
+A.judge=judge;A.phases=phases;A.seg=seg;
+A.auto=async()=>{ const n=A.lv; if(!mk||!V.duration||A.busy||!(n>=1&&n<=5))return; V.pause();A.hold=true;lock(true);$("lva").disabled=true;const back=A.cur,c1=A.list.length,U=[],ng=[];
+  try{ for(let vi=0;vi<c1;vi++){ if(c1>1)try{await sw(vi)}catch(e){ng.push(vi+1);continue}
+      const R=[],end=Math.min(V.duration,c1>1?40:80),N=Math.max(8,Math.min(c1>1?120:200,Math.floor(end*5)));A.pick=!!A.sig;A.k=null;A.lm=null;f1=null;A.cds=[]; const own=!!(A.list[vi].sig||!A.tap);
+      for(let i=0;i<N;i++){await seek(Math.min(V.duration-.05,(i+.5)*end/N));step(i===0);if(i%5===0){const z=`${c1>1?`영상 ${vi+1}/${c1} `:"영상을 "}보는 중… ${Math.round(i/N*100)}%`;say(z);$("lvs").textContent=z} const m=A.lm&&A.miss===0?measure(A.lm):null;R.push(m&&m.p3?{...m,t:V.currentTime,k:{...A.k}}:null);if(i%5===2&&R[i]){const c=document.createElement('canvas'),g=R[i].k,h=g.h*1.3;c.width=108;c.height=144;c.getContext('2d').drawImage(V,g.x-h*.375,g.y-h*.5,h*.75,h,0,0,108,144);R[i].pic=c}}
+      const G=seg(R),pic=G.filter(m=>m.pic).sort((a,b)=>b.k.h-a.k.h)[0]?.pic,far=A.cds.length?MD(A.cds):0; U.push({i:vi,R,pic,far,on:own||far<.6,ok:G.length&&G[G.length-1].t-G[0].t>=4}) }
+    if(c1>1&&A.cur!==back)await sw(back).catch(()=>{}); if(A.lv!==n)return; A.SE=U;A.ng=ng; say("자동 체크를 마쳤어요. 위 체크리스트를 봐 주세요."); $("lvd").open=true;lvs();$("lvs").scrollIntoView({block:"center"});
+  }catch(e){console.error(e);say("보다가 멈췄어요. 다시 눌러 주세요.")} finally{A.cds=null;A.hold=false;lock(false);$("lva").disabled=false;A.last=V.currentTime} };
+function lvs(){ const S=$("lvs"),U=A.SE,c1=A.list.length,J=A.J=judge(A.lv,U.filter(u=>u.on&&u.ok)),none=U.filter(u=>!u.ok).map(u=>u.i+1);
+  S.textContent=J?(c1>1?`영상 ${J.Z.map(z=>z.i+1).join(", ")}번을 모아서 봤어요. `:`영상 ${Math.floor(J.Z[0].a)}~${Math.round(J.Z[0].b)}초를 봤어요. `)+(A.lv===1?"":J.turns==null?"턴은 못 셌어요. ":`또렷한 턴 ${c1>1?"모두 ":""}${J.turns}번 (기준 ${c1>1?"한 번에 ":""}${LV[A.lv-1][9]}). `)+"맞는지 보고 눌러서 고쳐 주세요.":"볼 수 있는 영상이 없어요. 아이를 한 번 누르고 다시 하거나, 가까이서 4초 넘게 찍은 영상으로 해 보세요.";
+  if(c1>1&&none.length)S.textContent+=` 영상 ${none.join(", ")}번은 아이가 짧게 나와서 뺐어요.`; if(A.ng?.length)S.textContent+=` 영상 ${A.ng.join(", ")}번은 열지 못했어요.`;
+  const P=U.filter(u=>u.ok&&u.pic); if(P.length){const f=document.createElement("span"),w=document.createElement("span"),q=document.createElement("span");f.className="who";q.className="ps";w.textContent=c1>1?"모두 같은 아이인지 봐 주세요. 사진을 누르면 빼거나 다시 넣을 수 있어요.":"이 사람을 봤어요. 다른 아이면 영상에서 우리 아이를 누르고 다시 해 주세요.";
+    for(const u of P){if(c1<2){u.pic.setAttribute("role","img");u.pic.setAttribute("aria-label","자동 체크에서 본 사람");q.append(u.pic);continue} const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",u.on);b.append(u.pic,`영상 ${u.i+1}${u.on?"":" 뺌"}`);b.onclick=()=>{u.on=!u.on;lvs()};q.append(b)} f.append(w,q);S.append(f)}
+  [...$("lvp").children].forEach((li,i)=>{const c=li.querySelector("input");if(!J){c.checked=false;li.querySelector("em")?.remove();return} const q=J.L[i],e=li.querySelector("em")||li.appendChild(document.createElement("em"));c.checked=q.s>0;e.className=q.s>0?"ok":q.s<0?"no":"";const b=document.createElement("b");b.textContent=q.s>0?"잘 보여요":q.s<0?"더 연습해요":"직접 봐 주세요";e.replaceChildren(b,q.why?" "+q.why:"");
+    if(q.t){const g=document.createElement("button");g.type="button";g.textContent=c1>1?`영상 ${q.t.i+1} 장면 보기`:"장면 보기";g.onclick=async()=>{if(A.busy||A.rec)return;V.pause();A.hold=true;try{if(q.t.i!==A.cur)await sw(q.t.i);const m=A.SE.find(u=>u.i===q.t.i).R.find(m=>m&&Math.abs(m.t-q.t.t)<.01);await seek(q.t.t);if(m){A.k={...m.k,dx:0,dy:0};A.lm=null;f1=null;A.miss=0;A.snap=true}step();A.last=V.currentTime;lab()}finally{A.hold=false}cv.scrollIntoView({block:"center"})};e.append(g)}}); lvc() }
+$("lva").onclick=()=>{ if(!V.src||!V.duration){say("먼저 영상을 골라 주세요.");$("lvs").textContent="먼저 아래에서 영상을 골라 주세요.";return} A.auto() };
 function lvc(){const c=[...$("lvp").querySelectorAll("input")],k=c.filter(x=>x.checked).length; $("lvn").textContent=`${c.length}개 중 ${k}개`; $("lvr").hidden=!k }
-$("lvp").onchange=lvc; $("lvr").onclick=()=>{$("lvp").querySelectorAll("input").forEach(x=>x.checked=false);lvc()};
-function level(n,tell){ A.lv=n; document.querySelectorAll("#lvb button").forEach((b,i)=>b.setAttribute("aria-pressed",i+1===n)); const L=LV[n-1]; $("lvt").textContent=L?`${n}급 ${L[0]} (${L[1]} 뱃지) · ${L[4]} 슬로프`:"연습하는 등급을 눌러 주세요."; const li=a=>a.map(x=>`<li>${x}</li>`).join(""); $("lvd").hidden=!L; if(L){$("lvi").innerHTML=[["경사",L[7]],["턴 폭",L[8]],[n===1?"정지":n===10?"구성":"턴 수",L[9]]].filter(x=>x[1]&&x[1]!=="해당 없음").map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("");$("lvp").innerHTML=L[5].map(x=>`<li><label><input type="checkbox"><span>${x}</span></label></li>`).join("");$("lvm").innerHTML=li(L[6]);$("lvv").hidden=n!==7&&n!==10;lvc();if(tell)$("lvd").open=true} try{localStorage.setItem("ikr_ski_lv",n||"")}catch(e){}
+$("lvp").onchange=lvc; $("lvr").onclick=()=>{$("lvp").querySelectorAll("input").forEach(x=>x.checked=false);$("lvp").querySelectorAll("em").forEach(x=>x.remove());$("lvs").textContent="";lvc()};
+function level(n,tell){ A.lv=n; document.querySelectorAll("#lvb button").forEach((b,i)=>b.setAttribute("aria-pressed",i+1===n)); const L=LV[n-1]; $("lvt").textContent=L?`${n}급 ${L[0]} (${L[1]} 뱃지) · ${L[4]} 슬로프`:"연습하는 등급을 눌러 주세요."; const li=a=>a.map(x=>`<li>${x}</li>`).join(""); $("lvd").hidden=!L; if(L){$("lvi").innerHTML=[["경사",L[7]],["턴 폭",L[8]],[n===1?"정지":n===10?"구성":"턴 수",L[9]]].filter(x=>x[1]&&x[1]!=="해당 없음").map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("");$("lvp").innerHTML=L[5].map(x=>`<li><label><input type="checkbox"><span>${x}</span></label></li>`).join("");$("lvm").innerHTML=li(L[6]);$("lvv").hidden=n!==7&&n!==10;$("lva").hidden=n>5;$("lvs").textContent=n>5?"이 급은 스키 날과 누르는 힘을 봐야 해서 자동 체크가 없어요. 직접 체크해 주세요.":"";lvc();if(tell)$("lvd").open=true;if(A.SE&&n<=5)lvs()} try{localStorage.setItem("ikr_ski_lv",n||"")}catch(e){}
   if(tell&&!$("best").hidden)say("등급을 바꿨어요. [잘한 장면 찾기]를 다시 누르면 이 등급에 맞춰 찾아요.") }
 LV.forEach((L,i)=>{const b=document.createElement("button"),d=document.createElement("canvas"),g=d.getContext("2d");d.width=d.height=44;g.fillStyle=L[2];g.strokeStyle="#8a98a8";g.lineWidth=3;g.beginPath();g.arc(22,22,19,0,7);g.fill();g.stroke(); /* 그림으로 그려야 폰의 어두운 화면 기능이 색을 안 바꾼다 */ b.append(d,String(i+1));b.setAttribute("aria-label",`${i+1}급 ${L[0]}`);b.onclick=()=>{if(!A.busy)level(A.lv===i+1?0:i+1,true)};$("lvb").append(b)});
 {let n=0;try{n=+localStorage.getItem("ikr_ski_lv")||0}catch(e){} level(n>=1&&n<=10?n:0)}
 /* 5. 재생 */
 const R=A.ready=ready().catch(e=>{console.error(e);say("AI를 불러오지 못했어요. 와이파이를 확인하고 페이지를 다시 열어 주세요.");throw e}); R.catch(()=>{});
 A.step=step;let run=false; function loop(){ if(V.readyState>=2&&mk&&V.currentTime!==A.last&&!A.hold){A.last=V.currentTime; try{step()}catch(e){console.error(e)} if(!A.drag)$("seek").value=V.currentTime/V.duration*1000||0} requestAnimationFrame(loop)}
-A.load=async f=>{ if(!f)return; A.fix=null;A.wd=null;qh=[];qt=null; $("empty").hidden=true;$("ctl").hidden=false; if(V.src)URL.revokeObjectURL(V.src);
-  $("best").hidden=true;A.mine=false;A.sel=[];Object.assign(A,{hd:null,sig:null,pick:false,k:null,lm:null,others:[],miss:0,vw:null,snap:true,last:-1,found:0,frames:0});f1=null;for(const k in ema)delete ema[k];
-  say(mk?"영상을 여는 중…":"AI 준비가 끝나면 바로 선이 나와요…"); V.src=URL.createObjectURL(f);V.onerror=()=>say("이 영상은 이 브라우저에서 열 수 없어요. 폰 크롬이나 사파리에서 열어 주세요.");
-  await new Promise(r=>V.onloadeddata=r); V.playbackRate=A.slow?.5:1; draw0(); await R; say("아이를 찾는 중…"); step(true);
-  say("다른 사람에게 선이 있으면 우리 아이를 눌러 주세요."); await V.play().catch(()=>{}); lab(); if(!run){run=true;loop()} };
+A.list=[];A.cur=0;
+const chips=()=>{ $("vl").hidden=A.list.length<2; $("vl").replaceChildren(...A.list.map((o,i)=>{const b=document.createElement("button");b.type="button";b.textContent=`영상 ${i+1}`;b.setAttribute("aria-pressed",i===A.cur);b.onclick=async()=>{if(A.busy||A.rec||i===A.cur)return;try{await sw(i);say(`영상 ${i+1}이에요.`);step(true);await V.play().catch(()=>{});lab()}catch(e){say("이 영상은 열 수 없어요.")}};return b})) };
+async function sw(i){ // 다른 영상으로 바꾸기. 한 영상에서 누른 아이는 옷 색으로 다른 영상에서도 찾는다
+  const o=A.list[i],rate=A.slow?.5:1; V.pause(); A.cur=i; if(V.src)URL.revokeObjectURL(V.src); A.fix=null;A.wd=null;qh=[];qt=null;f1=null;for(const k in ema)delete ema[k];
+  const g=o.sig||A.tap||null; Object.assign(A,{hd:null,sig:g,pick:!!g,k:null,lm:null,others:[],miss:0,vw:null,snap:true,last:-1,found:0,frames:0}); chips();
+  const p=new Promise((y,n)=>{const z=setTimeout(()=>n(new Error("영상 열기")),15000);V.onloadeddata=()=>{clearTimeout(z);y()};V.onerror=()=>{clearTimeout(z);n(new Error("영상 열기"))}}); V.src=URL.createObjectURL(o.f);V.load(); await p; V.playbackRate=rate }
+A.load=f=>A.open(f?[f]:[]);
+A.open=async F=>{ F=[...F]; if(!F.length||A.busy||A.rec)return; const more=F.length>8; F=F.slice(0,8); if($("lvp").querySelector("em"))$("lvr").onclick(); A.SE=null; $("empty").hidden=true;$("ctl").hidden=false; $("best").hidden=true;A.mine=false;A.sel=[];A.tap=null;A.list=F.map(f=>({f}));
+  say(mk?"영상을 여는 중…":"AI 준비가 끝나면 바로 선이 나와요…"); try{await sw(0)}catch(e){if(F.length<2){say("이 영상은 이 브라우저에서 열 수 없어요. 폰 크롬이나 사파리에서 열어 주세요.");return} A.open(F.slice(1));return}
+  draw0(); await R; say("아이를 찾는 중…"); step(true);
+  say((more?"8개까지만 골랐어요. ":"")+(F.length>1?`영상 ${F.length}개를 골랐어요. 우리 아이를 한 번 눌러 주시면 다른 영상에서도 옷 색으로 찾아요.`:"다른 사람에게 선이 있으면 우리 아이를 눌러 주세요.")); await V.play().catch(()=>{}); lab(); if(!run){run=true;loop()} };
 function draw0(){try{draw()}catch(e){}}
 const lab=()=>$("play").textContent=V.paused?"재생":"멈추기"; V.onplay=V.onpause=lab;
-for(const i of["pick","shoot","pick2"])$(i).onchange=e=>{const f=e.target.files[0];e.target.value="";A.load(f).catch(console.error)};
+for(const i of["pick","shoot","pick2"])$(i).onchange=e=>{const f=[...e.target.files];e.target.value="";A.open(f).catch(console.error)};
 $("play").onclick=()=>V.paused?V.play():V.pause();
 const tog=(id,fn)=>$(id).onclick=()=>{const on=$(id).getAttribute("aria-pressed")!=="true";$(id).setAttribute("aria-pressed",on);fn(on);if(V.paused&&V.src)draw()};
 tog("slow",o=>{A.slow=o;V.playbackRate=o?.5:1});tog("zoom",o=>{A.zoom=o;A.snap=true});tog("face",o=>A.face=o);tog("par",o=>A.par=o);
@@ -312,7 +370,7 @@ $("seek").oninput=()=>{A.drag=true;V.pause();f1=null;V.currentTime=$("seek").val
 V.onseeked=()=>{if(!A.rec&&V.paused){A.last=-1}};
 cv.onclick=e=>{ if(!V.src||!mk||!A.vw||A.rec||A.busy)return; const r=cv.getBoundingClientRect(),s=Math.min(r.width/720,r.height/1280),x=(e.clientX-r.left-(r.width-720*s)/2)/s,y=(e.clientY-r.top-(r.height-1280*s)/2)/s,w=A.vw,k=720/w.w;
   const q={x:(x-360)/k+w.x,y:(y-640)/k+w.y},H=V.videoHeight; let b=null,bd=1e9; for(const s of [H*.8,H*.5,H*.3,H*.18])for(const o of look(q.x,q.y,s,true)){const d=D(o.b,q)/o.b.h;if(d<bd&&d<.8){bd=d;b=o}}
-  if(b){A.sig=b.c;A.pick=true;A.k={...b.b,dx:0,dy:0};A.lm=b.l;A.miss=0;f1=null;A.others=[];for(const k in ema)delete ema[k];draw();say("이 아이를 따라가요.")}else say("여기서는 사람을 못 찾았어요. 아이 몸 가운데를 다시 눌러 주세요.")};
+  if(b){A.sig=A.tap=b.c;if(A.list[A.cur])A.list[A.cur].sig=b.c;A.pick=true;A.k={...b.b,dx:0,dy:0};A.lm=b.l;A.miss=0;f1=null;A.others=[];for(const k in ema)delete ema[k];draw();say("이 아이를 따라가요.")}else say("여기서는 사람을 못 찾았어요. 아이 몸 가운데를 다시 눌러 주세요.")};
 /* 6. 저장 */
 const day=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 async function save(blob,name,vid){ $("out")?.remove(); const u=URL.createObjectURL(blob),o=document.createElement("div"),m=document.createElement(vid?"video":"img"),f=new File([blob],name,{type:blob.type}); o.id="out";m.src=u;if(vid){m.controls=true;m.playsInline=true;m.loop=true}o.append(m);
@@ -331,12 +389,12 @@ $("rec").onclick=async()=>{ if(A.rec){A.stop=true;return}
   const b=new Blob(out,{type:mime.split(";")[0]});A.lastBlob=b;if(b.size<2e4){say("영상이 저장되지 않았어요. 화면을 켜 둔 채 다시 눌러 주세요.");return}say("다 만들었어요.");await save(b,`스키_${day()}.${mime.includes("mp4")?"mp4":"webm"}`,true) };
 /* 7. 고른 장면 → 사진·짧은 영상 (숫자는 넣지 않음) */
 $("find").onclick=()=>A.find(); $("praise").oninput=()=>{A.mine=true};
-$("bshot").onclick=()=>{ const n=A.sel.length; if(!n)return; const s=[...A.sel].sort((a,b)=>a.t-b.t),o=document.createElement("canvas"),g=o.getContext("2d"); o.width=1080;o.height=1350;g.fillStyle="#fff";g.fillRect(0,0,1080,1350);
+$("bshot").onclick=()=>{ const n=A.sel.length; if(!n)return; const s=[...A.sel].sort((a,b)=>a.i-b.i||a.t-b.t),o=document.createElement("canvas"),g=o.getContext("2d"); o.width=1080;o.height=1350;g.fillStyle="#fff";g.fillRect(0,0,1080,1350);
   const w=n>1?532:1080; s.forEach((c,i)=>{const sw=720,sh=Math.min(1280,720*1350/w),cw=sh<1350*720/w?1280*w/1350:720; g.drawImage(c.shot,(720-cw)/2,(1280-sh)/2,cw,sh,i*548,0,w,1350)});
   if($("praise").value.trim())capt(g,$("praise").value.trim(),1080,1350); o.toBlob(b=>{A.lastShot=b;save(b,`잘한장면_${day()}.jpg`)},"image/jpeg",.92) };
 $("bclip").onclick=async()=>{ if(!A.sel.length||A.busy)return; const mime=["video/mp4;codecs=avc1.42E01F","video/mp4","video/webm;codecs=vp9","video/webm"].find(t=>self.MediaRecorder&&MediaRecorder.isTypeSupported(t)); if(!mime){say("이 폰에서는 영상 저장이 안 돼요. 사진으로 만들어 주세요.");return}
   V.pause();A.hold=true;lock(true);A.clean=true;A.cap=$("praise").value.trim();A.pick=true;V.loop=false;const rate=V.playbackRate;V.playbackRate=1; const out=[],rc=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:6e6});rc.ondataavailable=e=>e.data.size&&out.push(e.data);A.rec=rc;
-  try{ let pz=0; const L=[...A.sel].sort((a,b)=>a.t-b.t); for(let i=0;i<L.length;i++){ const c=L[i],a=Math.min(c.t-.3,Math.max(0,pz,Math.min(c.t-2.5,V.duration-5))),z=Math.min(V.duration-.05,a+5);pz=z; say(`짧은 영상 만드는 중… ${i+1}/${L.length} (화면을 그대로 두세요)`);
+  try{ let pz=0; const L=[...A.sel].sort((a,b)=>a.i-b.i||a.t-b.t); for(let i=0;i<L.length;i++){ const c=L[i];if(c.i!==A.cur)await sw(c.i);V.playbackRate=1;if(i&&L[i-1].i!==c.i)pz=0; const a=Math.min(c.t-.3,Math.max(0,pz,Math.min(c.t-2.5,V.duration-5))),z=Math.min(V.duration-.05,a+5);pz=z; say(`짧은 영상 만드는 중… ${i+1}/${L.length} (화면을 그대로 두세요)`);
       await again(c); for(let t=c.t-.25;t>a;t-=.25){await seek(t);f1=null;step()} await seek(a);f1=null;step(); if(!A.lm){A.k={...c.k,dx:0,dy:0};step(true)} A.snap=true;draw(); // 아이를 놓치지 않게 잘한 장면에서 거꾸로 따라가며 시작점으로
       if(i)rc.resume();else rc.start(300); A.hold=false;await V.play().catch(()=>{}); const t0=performance.now(); while(V.currentTime<z&&!V.ended&&performance.now()-t0<12000)await wait(40); V.pause();A.hold=true; if(rc.state==="recording"&&i<L.length-1)rc.pause() }
     const end=new Promise(r=>rc.onstop=r);rc.stop();await end;A.rec=null; const b=new Blob(out,{type:mime.split(";")[0]});A.lastClip=b; if(b.size<2e4)say("영상이 저장되지 않았어요. 화면을 켜 둔 채 다시 눌러 주세요."); else{say("짧은 영상을 만들었어요.");await save(b,`잘한장면_${day()}.${mime.includes("mp4")?"mp4":"webm"}`,true)}
