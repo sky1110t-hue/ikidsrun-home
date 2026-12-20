@@ -38,11 +38,14 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 #praise{width:100%;min-height:48px;font:16px/1.3 inherit;font-family:inherit;font-size:16px;border:2px solid var(--sky);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--ink);margin-top:4px}
 #out{position:fixed;inset:0;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;color:#fff;z-index:9;text-align:center}
 #out img,#out video{max-width:100%;max-height:66vh;border-radius:12px}#out button{flex:none;width:100%;max-width:360px}
+#lv{margin:0 0 12px}#lv h2{font-size:18px;margin:0 0 6px}#lvb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#lvb button{min-height:48px;padding:4px 2px;font-size:18px;gap:6px}#lvb i{width:14px;height:14px;border-radius:50%;border:1px solid #7a8899;flex:none}
+#lvt{margin:8px 0 0;min-height:24px;font-weight:600;word-break:keep-all}
 </style></head><body>
 <main>
 <h1>아이키즈런 스키 자세비교</h1>
-<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">버전 5.0 · 2026년 12월 20일</p>
-<div id="app" hidden style="margin-bottom:12px"><button id="inst" class="main" style="width:100%;min-height:60px;font-size:19px">폰에 앱으로 설치하기</button><p id="how" role="status" hidden style="margin:8px 0 0;padding:12px 14px;border:2px solid var(--sky);border-radius:12px;line-height:1.6;white-space:pre-line;font-size:17px"></p></div>
+<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">버전 6.0 · 2026년 12월 20일</p>
+<section id="lv"><h2>주니어 기술등급</h2><div id="lvb" role="group" aria-label="주니어 기술등급 고르기"></div><p id="lvt" role="status"></p></section>
 <div id="stage"><canvas id="cv" width="720" height="1280"></canvas>
 <div id="empty"><b>스키 영상을 고르면<br>바로 선이 그려져요</b>
 <label class="b main" style="flex:none">영상 고르기<input type="file" id="pick" accept="video/*"></label>
@@ -59,8 +62,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 <section id="best" hidden><h2>잘한 장면 후보</h2><div>마음에 드는 장면을 1~2개 눌러 주세요. (✓ 맞아요, · 부족해요, ? 안 보여요)</div><div id="cand"></div>
 <div id="mk" hidden><label for="praise" style="display:block;margin-top:12px;font-weight:700">칭찬 한 줄 (고쳐 쓰셔도 돼요)</label><input id="praise" maxlength="60" autocomplete="off">
 <div class="row"><button id="bshot" class="main">사진 만들기</button><button id="bclip" class="main">짧은 영상 만들기</button></div></div></section>
+<div id="app" hidden style="margin:20px 0 12px"><button id="inst" class="main" style="width:100%;min-height:60px;font-size:19px">폰에 앱으로 설치하기</button><p id="how" role="status" hidden style="margin:8px 0 0;padding:12px 14px;border:2px solid var(--sky);border-radius:12px;line-height:1.6;white-space:pre-line;font-size:17px"></p></div>
 <p class="note" id="off"></p>
-<p class="note">다른 사람에게 선이 그려지면 화면에서 <b>우리 아이를 한 번 눌러</b> 주세요. 영상은 이 폰 안에서만 처리하고 밖으로 보내지 않아요. 숫자는 화면으로 잰 어림값이에요. 파란 선은 두 발을 이은 선이라 슬로프를 짐작한 것이고, 어깨·골반·무릎 선이 초록이면 나란한 거예요(앞·뒤에서 찍은 장면). <b>전경각과 센터포지션은 옆에서 찍은 장면</b>에서 나와요. 폰을 똑바로 들고, 아이 바로 옆에서 온몸이 보이게 찍어 주세요. 파란 칸 위에 중심이 떨어지면 가운데예요. 잘한 장면은 슬로프와 나란한지, 중심이 바깥발로 갔는지, 무릎 굽힘, 정강이가 앞으로 기울었는지 보고 뽑아요. 발에 실린 힘과 부츠 속 정강이는 영상에 안 보여서 자세로 짐작한 것이니 마지막은 직접 골라 주세요. 얼굴 가리기는 멀리 있는 사람이나 겹쳐 지나가는 순간에는 빠질 수 있어요. 인스타에 올리기 전에는 꼭 확대해서 확인해 주세요.</p>
+<p class="note">다른 사람에게 선이 그려지면 화면에서 <b>우리 아이를 한 번 눌러</b> 주세요. 영상은 이 폰 안에서만 처리하고 밖으로 보내지 않아요. 숫자는 화면으로 잰 어림값이에요. 파란 선은 두 발을 이은 선이라 슬로프를 짐작한 것이고, 어깨·골반·무릎 선이 초록이면 나란한 거예요(앞·뒤에서 찍은 장면). <b>전경각과 센터포지션은 옆에서 찍은 장면</b>에서 나와요. 폰을 똑바로 들고, 아이 바로 옆에서 온몸이 보이게 찍어 주세요. 파란 칸 위에 중심이 떨어지면 가운데예요. 맨 위 등급은 연습하는 기술을 고르는 칸이에요(대한스키지도자연맹 주니어 기술등급 종목). 이 앱이 등급을 심사하거나 인증하는 것은 아니에요. 잘한 장면은 슬로프와 나란한지, 중심이 바깥발로 갔는지, 무릎 굽힘, 정강이가 앞으로 기울었는지 보고 뽑아요. 발에 실린 힘과 부츠 속 정강이는 영상에 안 보여서 자세로 짐작한 것이니 마지막은 직접 골라 주세요. 얼굴 가리기는 멀리 있는 사람이나 겹쳐 지나가는 순간에는 빠질 수 있어요. 인스타에 올리기 전에는 꼭 확대해서 확인해 주세요.</p>
 </main>
 <video id="v" playsinline muted loop style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none"></video>
 <script type="module">
@@ -217,6 +221,7 @@ function bar(d){ if(A.clean){if(A.cap)capt(cx,A.cap,720,1280);return} cx.fillSty
   cx.textAlign="center";cx.fillStyle="#fff";cx.font=FT(26,600);cx.fillText(d.sv?"중심  뒤 ↔ 앞":d.lean==null?"몸 중심":"몸 중심 "+Math.round(Math.abs(E("ln",d.lean)))+"°",588,48);cx.fillStyle="#ffffff40";cx.beginPath();cx.roundRect(498,94,180,14,7);cx.fill();cx.fillStyle="#fff";cx.fillRect(586,88,4,26);
   if(d.sv){if(d.so)dot({x:588+Math.max(-1,Math.min(1,(d.so.off-(CB+CF)/2)/12))*86,y:101},14,sC(d.so.off)[1])}else if(d.mid!=null)dot({x:588+d.mid*86,y:101},14,"#ff4f9a") }
 function capt(g,s,W,H){ // 아래 칭찬 한 줄
+  if(A.lv){const t=`${A.lv}등급 ${LV[A.lv-1][0]} 연습`;g.font=FT(32,800);g.textAlign="center";g.textBaseline="middle";const w=g.measureText(t).width+84;g.fillStyle="#ffffffee";g.beginPath();g.roundRect(28,28,w,60,20);g.fill();g.fillStyle=LV[A.lv-1][2];g.beginPath();g.arc(60,58,13,0,7);g.fill();g.strokeStyle="#7a8899";g.lineWidth=2;g.stroke();g.fillStyle="#10243e";g.fillText(t,28+w/2+18,60)}
   g.font=FT(40,800);g.textAlign="center";g.textBaseline="middle";const L=[""];for(const w of s.split(" ")){const n=(L[L.length-1]+" "+w).trim();if(g.measureText(n).width>W-110&&L[L.length-1])L.push(w);else L[L.length-1]=n}
   const h=L.length*54+36,y=H-h-34;g.fillStyle="#ffffffee";g.beginPath();g.roundRect(28,y,W-56,h,24);g.fill();g.fillStyle="#10243e";L.forEach((l,i)=>g.fillText(l,W/2,y+18+27+i*54)) }
 /* 4-1. 잘한 장면 후보: 자세만 보고 뽑는다. 마지막 선택은 원장님 */
@@ -235,6 +240,7 @@ function measure(l){ const b=box(l),hip=M(l[23],l[24]),sh=M(l[11],l[12]),an=M(l[
   return m }
 // 앞뒤 장면까지 3장의 가운데 값으로 네 가지를 확인한다
 const TX={par:["슬로프와 나란","어깨·골반·무릎이 슬로프와 나란해요","어깨·골반·무릎이 슬로프와 나란하고"],load:["중심이 바깥발로","중심이 바깥발로 잘 넘어갔어요","중심이 바깥발로 잘 넘어가고"],knee:["무릎 굽힘","무릎을 잘 굽혔어요","무릎을 잘 굽히고"],shin:["정강이 앞으로","정강이를 앞으로 잘 기댔어요","정강이를 앞으로 잘 기대고"]};
+const T1={...TX,load:["중심이 두 발 가운데","중심이 두 발 가운데 잘 있어요","중심을 두 발 가운데 잘 두고"]}; // 1등급(스노우플라우)은 턴이 아니라 두 발에 고르게
 const SX={lean:["전경각","정강이를 앞으로 잘 기댔어요","정강이를 앞으로 잘 기대고"],cen:["센터포지션","몸 중심이 앞뒤로 가운데 있어요","몸 중심을 가운데 잘 두고"],knee:TX.knee,para:["정강이와 윗몸 나란","정강이와 윗몸이 나란해요","정강이와 윗몸이 나란하고"]};
 function gradeSide(Q,med){ const S=f=>med(m=>m.sd?f(m.sd):null),sn=S(o=>o.sn),tor=S(o=>o.tor),off=S(o=>o.off),kn=S(o=>o.kn),g=S(o=>o.g); if(sn==null)return null; const c={lean:sn>=LO&&sn<=HI,cen:off>=CB&&off<=CF,knee:kn>=20&&kn<=90,para:Math.abs(sn-tor)<=PD};
   const ok=Object.keys(SX).filter(x=>c[x]); if(!ok.length)return null; const s=(c.lean?1.5:0)+(c.cen?1.5+(1-Math.abs(off-5)/5)*.3:0)+(c.knee?1:0)+(c.para?.8:0);
@@ -242,10 +248,10 @@ function gradeSide(Q,med){ const S=f=>med(m=>m.sd?f(m.sd):null),sn=S(o=>o.sn),to
 function grade(Q){ const med=f=>{const v=Q.map(f).filter(x=>x!=null&&!isNaN(x)).sort((a,b)=>a-b);return v.length>=Math.min(2,Q.length)?v[v.length>>1]:null}, c={}; let s=0; if(Q.filter(m=>!m.front).length*2>Q.length)return gradeSide(Q,med);
   const P=["sh","hp","kn"].map(k=>med(m=>m.par?.[k])); if(P.every(x=>x!=null)){const z=P.map(Math.abs),a=(z[0]+z[1]+z[2])/3; c.par=z.filter(x=>x<=PO).length>=2&&Math.max(...z)<=PB; s+=c.par?1.3+(1-a/PB)*.5:-.6}
   const bd=med(m=>m.front?m.bend:null),lo=med(m=>m.front?m.low:null); let out=null;
-  if(bd!=null&&lo!=null){const d=Math.abs(bd);c.load=d>=6&&d<=32&&lo*Math.sign(bd)>-.1; if(c.load){s+=1.2+Math.min(1,d/16)*.6;out=(bd>0)===(med(m=>m.r27)>.5)?"왼발":"오른발"}}
+  if(bd!=null&&lo!=null){const d=Math.abs(bd);const need=A.lv?LV[A.lv-1][3]:6; if(A.lv===1){c.load=d<=6;if(c.load)s+=1.5}else c.load=d>=need&&d<=32&&lo*Math.sign(bd)>-.1; if(c.load&&A.lv!==1){s+=1.2+Math.min(1,d/16)*.6;out=(bd>0)===(med(m=>m.r27)>.5)?"왼발":"오른발"}}
   const k=[0,1].map(i=>med(m=>m.kn?.[i])),fw=med(m=>m.fwd); if(k[0]!=null){const a=(k[0]+k[1])/2; c.knee=a>=22&&a<=95&&Math.min(...k)>=13; s+=c.knee?1+Math.min(1,a/50)*.3:0; if(fw!=null){c.shin=a>=18&&fw>=-8;s+=c.shin?.8:0}}
   const ok=Object.keys(TX).filter(x=>c[x]); if(!ok.length)return null;
-  return{s:s*med(m=>m.vis)+Math.min(.4,med(m=>m.h)*.6),c,ok,out,tx:TX,tags:ok.map(x=>[x,TX[x][1],TX[x][2]]),v:{P,bd,lo,k,fw}} }
+  return{s:s*med(m=>m.vis)+Math.min(.4,med(m=>m.h)*.6),c,ok,out,tx:A.lv===1?T1:TX,tags:ok.map(x=>[x,(A.lv===1?T1:TX)[x][1],(A.lv===1?T1:TX)[x][2]]),v:{P,bd,lo,k,fw}} }
 const lock=on=>{A.busy=on;document.querySelectorAll("#ctl button,#ctl input,#best button,#best input").forEach(b=>{if(b.id!=="rec"||A.rec==null)b.disabled=on})};
 async function again(c){ // 그 장면으로 돌아가 다시 그리기
   await seek(c.t);A.k={...c.k,dx:0,dy:0};A.lm=null;A.wd=c.side?0:1;A.fix={t:V.currentTime,v:c.v};f1=null;A.miss=0;A.snap=true;step();A.last=V.currentTime } // 고른 값과 그림 속 글자가 같게
@@ -268,6 +274,12 @@ A.find=async()=>{ if(!mk||!V.duration||A.busy)return; V.pause();A.hold=true;lock
 function choose(c,b){ if(A.busy)return; const on=b.getAttribute("aria-pressed")!=="true"; if(on&&A.sel.length>=2){say("두 개까지 고를 수 있어요. 하나를 다시 눌러 빼 주세요.");return}
   b.setAttribute("aria-pressed",on);A.sel=on?[...A.sel,c]:A.sel.filter(x=>x!==c);$("mk").hidden=!A.sel.length;
   if(!A.mine){const u=[...new Map(A.sel.flatMap(x=>x.tags).map(g=>[g[0],g])).values()].slice(0,2);$("praise").value=u.length>1?u[0][2]+" "+u[1][1]:(u[0]?.[1]||"")} }
+/* 주니어 기술등급 1~10: 종목·색·사면은 대한스키지도자연맹 표(12/20 확인). 넷째 값은 중심을 바깥발로 얼마나 보내야 하는지(처음 만든 자세비교의 시험값) */
+const LV=[["스노우플라우","흰색","#fff",0,"초급~초중급"],["스노우플라우턴","노랑","#ffd21f",3,"초급~초중급"],["스템턴","초록","#28b95e",4,"초급~초중급"],["베이직 롱턴","파랑","#2878f0",6,"초급~초중급"],["베이직 숏턴","주황","#ff9628",6,"중상급"],["다이나믹 롱턴","빨강","#e8362b",10,"중상급"],["다이나믹 숏턴","검정","#111",10,"상급"],["카빙성 롱턴","브론즈","#b5763a",12,"상급"],["카빙성 숏턴","실버","#b9c2cc",12,"상급"],["종합활강","골드","#d9a520",6,"상급"]];
+function level(n,tell){ A.lv=n; document.querySelectorAll("#lvb button").forEach((b,i)=>b.setAttribute("aria-pressed",i+1===n)); const L=LV[n-1]; $("lvt").textContent=L?`${n}등급 ${L[0]} (${L[1]}) · ${L[4]} 슬로프`:"연습하는 등급을 눌러 주세요."; try{localStorage.setItem("ikr_ski_lv",n||"")}catch(e){}
+  if(tell&&!$("best").hidden)say("등급을 바꿨어요. [잘한 장면 찾기]를 다시 누르면 이 등급에 맞춰 찾아요.") }
+LV.forEach((L,i)=>{const b=document.createElement("button"),d=document.createElement("i");d.style.background=L[2];b.append(d,String(i+1));b.setAttribute("aria-label",`${i+1}등급 ${L[0]}`);b.onclick=()=>{if(!A.busy)level(A.lv===i+1?0:i+1,true)};$("lvb").append(b)});
+{let n=0;try{n=+localStorage.getItem("ikr_ski_lv")||0}catch(e){} level(n>=1&&n<=10?n:0)}
 /* 5. 재생 */
 const R=A.ready=ready().catch(e=>{console.error(e);say("AI를 불러오지 못했어요. 와이파이를 확인하고 페이지를 다시 열어 주세요.");throw e}); R.catch(()=>{});
 A.step=step;let run=false; function loop(){ if(V.readyState>=2&&mk&&V.currentTime!==A.last&&!A.hold){A.last=V.currentTime; try{step()}catch(e){console.error(e)} if(!A.drag)$("seek").value=V.currentTime/V.duration*1000||0} requestAnimationFrame(loop)}
