@@ -41,7 +41,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 </style></head><body>
 <main>
 <h1>아이키즈런 스키 자세비교</h1>
-<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">버전 4.0 · 2026년 12월 20일</p>
+<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">버전 5.0 · 2026년 12월 20일</p>
 <div id="app" hidden style="margin-bottom:12px"><button id="inst" class="main" style="width:100%;min-height:60px;font-size:19px">폰에 앱으로 설치하기</button><p id="how" role="status" hidden style="margin:8px 0 0;padding:12px 14px;border:2px solid var(--sky);border-radius:12px;line-height:1.6;white-space:pre-line;font-size:17px"></p></div>
 <div id="stage"><canvas id="cv" width="720" height="1280"></canvas>
 <div id="empty"><b>스키 영상을 고르면<br>바로 선이 그려져요</b>
@@ -60,7 +60,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 <div id="mk" hidden><label for="praise" style="display:block;margin-top:12px;font-weight:700">칭찬 한 줄 (고쳐 쓰셔도 돼요)</label><input id="praise" maxlength="60" autocomplete="off">
 <div class="row"><button id="bshot" class="main">사진 만들기</button><button id="bclip" class="main">짧은 영상 만들기</button></div></div></section>
 <p class="note" id="off"></p>
-<p class="note">다른 사람에게 선이 그려지면 화면에서 <b>우리 아이를 한 번 눌러</b> 주세요. 영상은 이 폰 안에서만 처리하고 밖으로 보내지 않아요. 숫자는 화면으로 잰 어림값이에요. 파란 선은 두 발을 이은 선이라 슬로프를 짐작한 것이고, 어깨·골반·무릎 선이 초록이면 나란한 거예요(앞·뒤에서 찍은 영상만). 잘한 장면은 슬로프와 나란한지, 중심이 바깥발로 갔는지, 무릎 굽힘, 정강이가 앞으로 기울었는지 보고 뽑아요. 발에 실린 힘과 부츠 속 정강이는 영상에 안 보여서 자세로 짐작한 것이니 마지막은 직접 골라 주세요. 얼굴 가리기는 멀리 있는 사람이나 겹쳐 지나가는 순간에는 빠질 수 있어요. 인스타에 올리기 전에는 꼭 확대해서 확인해 주세요.</p>
+<p class="note">다른 사람에게 선이 그려지면 화면에서 <b>우리 아이를 한 번 눌러</b> 주세요. 영상은 이 폰 안에서만 처리하고 밖으로 보내지 않아요. 숫자는 화면으로 잰 어림값이에요. 파란 선은 두 발을 이은 선이라 슬로프를 짐작한 것이고, 어깨·골반·무릎 선이 초록이면 나란한 거예요(앞·뒤에서 찍은 장면). <b>전경각과 센터포지션은 옆에서 찍은 장면</b>에서 나와요. 폰을 똑바로 들고, 아이 바로 옆에서 온몸이 보이게 찍어 주세요. 파란 칸 위에 중심이 떨어지면 가운데예요. 잘한 장면은 슬로프와 나란한지, 중심이 바깥발로 갔는지, 무릎 굽힘, 정강이가 앞으로 기울었는지 보고 뽑아요. 발에 실린 힘과 부츠 속 정강이는 영상에 안 보여서 자세로 짐작한 것이니 마지막은 직접 골라 주세요. 얼굴 가리기는 멀리 있는 사람이나 겹쳐 지나가는 순간에는 빠질 수 있어요. 인스타에 올리기 전에는 꼭 확대해서 확인해 주세요.</p>
 </main>
 <video id="v" playsinline muted loop style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none"></video>
 <script type="module">
@@ -162,6 +162,23 @@ function body(p,w,side){ const n=M(p[11],p[12]),h=M(p[23],p[24]),c=M(n,h),G=[[p[
 // 12/20 원장님: 노란 선 + 중심 이동 + 슬로프(두 발을 이은 선)와 어깨·골반·무릎이 나란한지. 22번 도구 parallelOf와 같은 계산
 A.par=true; const PO=7,PB=14,pc=v=>Math.abs(v)<=PO?"#28D76E":Math.abs(v)>PB?"#FF4632":"#FF9628",pw=v=>Math.abs(v)<=PO?"나란해요":Math.abs(v)>PB?"맞춰 봐요":"조금 달라요";
 const fold=(a,b)=>{const t=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;return t>90?t-180:t<-90?t+180:t};
+// 옆모습(12/20 피드백: 전경각·센터포지션은 옆에서 봐야 정확). 세로 기준은 화면의 세로(폰을 똑바로 들었을 때). 발끝 선은 부츠 때문에 15~30° 틀어져서 안 쓴다
+const LO=8,HI=30,CB=1,CF=10,PD=12; // 전경각 좋은 범위 8~30°, 몸 중심 가운데 1~10°, 정강이와 윗몸 차이 12° 이내
+function side(l){ const w=l.w; if(!w||!(l[27].v>.4||l[28].v>.4))return null; const ax=[0,2].map(i=>w[23][i]-w[24][i]+w[11][i]-w[12][i]); if(Math.abs(ax[1])<Math.abs(ax[0]))return null; // 45°보다 덜 돌면 안 잼
+  const ear=M(l[7],l[8]),g=Math.sign((l[31].x-l[29].x)+(l[32].x-l[30].x)+(l[0].x-ear.x)*2)||1,n=M(l[11],l[12]),h=M(l[23],l[24]),a=M(l[27],l[28]),k=M(l[25],l[26]);
+  const L=(x,y)=>Math.atan2((x.x-y.x)*g,y.y-x.y)*180/Math.PI,q=z=>n[z]*.36+h[z]*.40+k[z]*.17+a[z]*.07,com={x:q("x"),y:q("y")};
+  const u=l[27].v+1e-6,y=l[28].v+1e-6; // 가려진 다리는 덜 믿는다
+  return{g,sn:(L(l[25],l[27])*u+L(l[26],l[28])*y)/(u+y),tor:L(n,h),off:L(com,a),kn:(ang(l[23],l[25],l[27])+ang(l[24],l[26],l[28]))/-2+180} }
+const sN=v=>v<LO?["더 앞으로","#FF9628"]:v>HI?["많이 숙임","#FF9628"]:["좋아요","#28D76E"],sC=v=>v<CB?["뒤로 빠짐","#FF4632"]:v>CF?["앞으로 쏠림","#FF9628"]:["가운데","#28D76E"],sP=v=>Math.abs(v)<=PD?["나란해요","#28D76E"]:["조금 달라요","#FF9628"];
+let qh=[],qt=null,qv=null; const md=v=>v.sort((x,y)=>x-y)[v.length>>1];
+function steadySide(l,t){ if(A.fix?.v.g&&Math.abs(A.fix.t-t)<.01)return A.fix.v; if(t===qt)return qv; if(qt!=null&&(t<qt||t>qt+1))qh=[]; qt=t; qh.push({t,q:side(l)}); while(qh[0].t<t-.4)qh.shift(); const g=qh.map(z=>z.q).filter(Boolean); if(g.length<Math.max(1,qh.length/2))return qv=null;
+  const o={};for(const k of["g","sn","tor","off","kn"])o[k]=md(g.map(z=>z[k]));return qv=o }
+function sideLines(p,u,o){ const n=M(p[11],p[12]),h=M(p[23],p[24]),a=M(p[27],p[28]),k=M(p[25],p[26]),w=Math.max(2.5,u*.005),R=x=>x*Math.PI/180,e=(c,d,len,col)=>line({x:c.x-Math.sin(R(d))*o.g*len*.35,y:c.y+Math.cos(R(d))*len*.35},{x:c.x+Math.sin(R(d))*o.g*len,y:c.y-Math.cos(R(d))*len},col,w*1.3);
+  const c={x:n.x*.36+h.x*.40+k.x*.17+a.x*.07,y:n.y*.36+h.y*.40+k.y*.17+a.y*.07},y=a.y+u*.035,f=d=>a.x+Math.tan(R(d))*o.g*(a.y-c.y),C=sC(o.off)[1];
+  line({x:f(CB),y},{x:f(CF),y},"#2882FF",w*2.2); cx.setLineDash([u*.03,u*.03]);line(c,{x:c.x,y},"#fff",w);cx.setLineDash([]); // 파란 칸 = 중심이 떨어져야 할 자리
+  e(a,o.sn,u*.36,sN(o.sn)[1]);e(h,o.tor,u*.42,sP(o.sn-o.tor)[1]);dot(c,u*.022+2,"#fff");dot(c,u*.022,C);dot({x:c.x,y},u*.014,C) }
+function sideBar(o){ cx.fillStyle="#0b1626cc";cx.beginPath();cx.roundRect(16,156,688,112,20);cx.fill();cx.textAlign="center";cx.textBaseline="middle"; const d=o&&o.sn-o.tor;
+  [["전경각(정강이)",o&&sN(o.sn),130],["정강이와 윗몸",o&&sP(d),360],["센터포지션",o&&sC(o.off),588]].forEach(([n,v,x],i)=>{cx.fillStyle="#fff";cx.font=FT(26,600);cx.fillText(n,x,186);cx.fillStyle=v?v[1]:"#aaa";cx.font=FT(v?32:30,800);cx.fillText(v?(i===1?Math.round(Math.abs(d))+"° ":"")+v[0]:"재는 중",x,234)}) }
 function feet(p){ if(!(p[27].v>.4&&p[28].v>.4))return null; return [[27,29,31],[28,30,32]].map(q=>{const g=q.filter(i=>p[i]&&p[i].v>.4);return{x:g.reduce((a,i)=>a+p[i].x,0)/g.length,y:g.reduce((a,i)=>a+p[i].y,0)/g.length}}) }
 function slope(p){ const f=feet(p),n=M(p[11],p[12]),h=M(p[23],p[24]),u=D(n,h); if(!f||u<8||Math.abs(f[0].x-f[1].x)<u*.35||Math.abs(p[11].x-p[12].x)<u*.42)return null;
   const b=fold(f[0],f[1]),o={b}; for(const [k,i,j] of PR)if(p[i].v>.4&&p[j].v>.4&&Math.abs(p[i].x-p[j].x)>u*.2)o[k]=((fold(p[i],p[j])-b+90)%180+180)%180-90; return o }
@@ -186,19 +203,19 @@ function draw(){
   if(!l){if(A.clean)bar(null);else A.k||bar(null);return}
   const p=l.map(P),bh=box(l).h*k,lw=Math.max(4,Math.min(11,bh*.011)); cx.lineCap="round";
   const hip=M(p[23],p[24]),sh=M(p[11],p[12]),an=M(p[27],p[28]);
-  const wide=D(sh,p[11])*2>D(sh,hip)*.42; A.wd=(A.wd==null?(wide?1:0):A.wd*.9+(wide?.1:0)); const on=A.par&&!A.clean&&p[27].v>.4&&p[28].v>.4,sv=A.wd<.5; let lean=null,pr=null; if(on){pr=steady(p,V.currentTime);if(sv)pr=null;lean=balance(p,bh,pr)} body(p,Math.max(1.5,Math.min(7,bh*.0075)),sv);
+  const wide=D(sh,p[11])*2>D(sh,hip)*.42; A.wd=(A.wd==null?(wide?1:0):A.wd*.9+(wide?.1:0)); const sv=A.wd<.5,on=A.par&&!A.clean&&(sv?p[27].v>.4||p[28].v>.4:p[27].v>.4&&p[28].v>.4); let lean=null,pr=null; let so=null; if(on){pr=steady(p,V.currentTime);if(sv){so=steadySide(l,V.currentTime);if(so)sideLines(p,bh,so)}else lean=balance(p,bh,pr)} body(p,Math.max(1.5,Math.min(7,bh*.0075)),sv);
   const kn=[[23,25,27],[24,26,28]].map(([a,b,c],i)=>p[b].v>.5&&p[c].v>.5?E("k"+i,180-ang(p[a],p[b],p[c])):null);
   const a=wide&&p[27].v>.5&&p[28].v>.5?E("a",ang(p[27],hip,p[28])):null;
   const fw=Math.abs(p[27].x-p[28].x),mid=wide&&fw>bh*.1?E("m",Math.max(-1,Math.min(1,(hip.x-an.x)/(fw/2)))):null;
-  bar({a,kn,mid,lean}); if(A.par&&!A.clean&&!sv)slopeBar(pr,box(l).h>V.videoHeight*.5);
+  bar({a,kn:so?[so.kn]:kn,mid,lean,so,sv:sv&&A.par}); if(A.par&&!A.clean){if(sv)sideBar(so);else slopeBar(pr,box(l).h>V.videoHeight*.5)}
 }
 function bar(d){ if(A.clean){if(A.cap)capt(cx,A.cap,720,1280);return} cx.fillStyle="#0b1626cc";cx.beginPath();cx.roundRect(16,16,688,132,20);cx.fill();cx.textBaseline="middle";
   if(!d){cx.textAlign="center";cx.fillStyle="#fff";cx.font=FT(32);cx.fillText("아이를 찾는 중…",360,82);return}
   const c=(x,n,s,col)=>{cx.textAlign="center";cx.fillStyle="#fff";cx.font=FT(26,600);cx.fillText(n,x,48);cx.fillStyle=col;cx.font=FT(s==="재는 중"?30:46,800);cx.fillText(s,x,102)};
-  c(130,"다리 벌림",d.a==null?"재는 중":"약 "+Math.round(d.a)+"°","#ffb45e"); const K=d.kn.filter(x=>x!=null);
+  if(d.sv)c(130,"전경각",d.so?"약 "+Math.round(d.so.sn)+"°":"재는 중","#ffb45e");else c(130,"다리 벌림",d.a==null?"재는 중":"약 "+Math.round(d.a)+"°","#ffb45e"); const K=d.kn.filter(x=>x!=null);
   c(360,"무릎 굽힘",K.length?"약 "+Math.round(K.reduce((a,b)=>a+b)/K.length)+"°":"재는 중","#7dffb0");
-  cx.textAlign="center";cx.fillStyle="#fff";cx.font=FT(26,600);cx.fillText(d.lean==null?"몸 중심":"몸 중심 "+Math.round(Math.abs(E("ln",d.lean)))+"°",588,48);cx.fillStyle="#ffffff40";cx.beginPath();cx.roundRect(498,94,180,14,7);cx.fill();cx.fillStyle="#fff";cx.fillRect(586,88,4,26);
-  if(d.mid!=null)dot({x:588+d.mid*86,y:101},14,"#ff4f9a") }
+  cx.textAlign="center";cx.fillStyle="#fff";cx.font=FT(26,600);cx.fillText(d.sv?"중심  뒤 ↔ 앞":d.lean==null?"몸 중심":"몸 중심 "+Math.round(Math.abs(E("ln",d.lean)))+"°",588,48);cx.fillStyle="#ffffff40";cx.beginPath();cx.roundRect(498,94,180,14,7);cx.fill();cx.fillStyle="#fff";cx.fillRect(586,88,4,26);
+  if(d.sv){if(d.so)dot({x:588+Math.max(-1,Math.min(1,(d.so.off-(CB+CF)/2)/12))*86,y:101},14,sC(d.so.off)[1])}else if(d.mid!=null)dot({x:588+d.mid*86,y:101},14,"#ff4f9a") }
 function capt(g,s,W,H){ // 아래 칭찬 한 줄
   g.font=FT(40,800);g.textAlign="center";g.textBaseline="middle";const L=[""];for(const w of s.split(" ")){const n=(L[L.length-1]+" "+w).trim();if(g.measureText(n).width>W-110&&L[L.length-1])L.push(w);else L[L.length-1]=n}
   const h=L.length*54+36,y=H-h-34;g.fillStyle="#ffffffee";g.beginPath();g.roundRect(28,y,W-56,h,24);g.fill();g.fillStyle="#10243e";L.forEach((l,i)=>g.fillText(l,W/2,y+18+27+i*54)) }
@@ -211,22 +228,27 @@ function measure(l){ const b=box(l),hip=M(l[23],l[24]),sh=M(l[11],l[12]),an=M(l[
   const front=D(l[11],l[12])>T*.42,par=front?slope(l):null,m={vis,front,par,h:b.h/V.videoHeight};
   const dg=(x,y)=>Math.atan2(x,y)*180/Math.PI,leg=dg(hip.x-an.x,an.y-hip.y),tor=dg(sh.x-hip.x,hip.y-sh.y); m.leg=leg;m.tor=tor;
   if(front){ m.bend=tor-leg; const R=l[27].x>l[28].x?27:28; m.r27=R===27?1:0; m.low=(l[R].y-l[55-R].y)/T } // low: 화면 오른쪽 발이 얼마나 아래(골짜기 쪽)인지
+  if(!front)m.sd=side(l);
   if(l.w){ const w=l.w,K=[[23,25,27,29,31],[24,26,28,30,32]]; m.kn=K.map(([h,k,a])=>180-deg3(sub(w[h],w[k]),sub(w[a],w[k]))); // 정강이: 발끝은 부츠 때문에 흔들려서 안 쓰고, 몸이 보는 쪽으로 무릎이 발목보다 얼마나 앞에 있는지로 본다
     const mid=(i,j)=>w[i].map((v,n)=>(v+w[j][n])/2),hx=sub(w[23],w[24]),sx=sub(w[11],w[12]),ax=hx.map((v,n)=>v+sx[n]); let f=[-ax[2],0,ax[0]],q=Math.hypot(...f)||1; f=f.map(v=>v/q); const no=sub(w[0],mid(11,12)); if(no[0]*f[0]+no[2]*f[2]<0)f=f.map(v=>-v);
     m.sn=K.map(([h,k,a])=>{const d=sub(w[k],w[a]);return dg(d[0]*f[0]+d[2]*f[2],-d[1])}); const u=sub(mid(11,12),mid(23,24)); m.fwd=(m.sn[0]+m.sn[1])/2-dg(u[0]*f[0]+u[2]*f[2],-u[1]) }
   return m }
 // 앞뒤 장면까지 3장의 가운데 값으로 네 가지를 확인한다
 const TX={par:["슬로프와 나란","어깨·골반·무릎이 슬로프와 나란해요","어깨·골반·무릎이 슬로프와 나란하고"],load:["중심이 바깥발로","중심이 바깥발로 잘 넘어갔어요","중심이 바깥발로 잘 넘어가고"],knee:["무릎 굽힘","무릎을 잘 굽혔어요","무릎을 잘 굽히고"],shin:["정강이 앞으로","정강이를 앞으로 잘 기댔어요","정강이를 앞으로 잘 기대고"]};
-function grade(Q){ const med=f=>{const v=Q.map(f).filter(x=>x!=null&&!isNaN(x)).sort((a,b)=>a-b);return v.length>=Math.min(2,Q.length)?v[v.length>>1]:null}, c={}; let s=0;
+const SX={lean:["전경각","정강이를 앞으로 잘 기댔어요","정강이를 앞으로 잘 기대고"],cen:["센터포지션","몸 중심이 앞뒤로 가운데 있어요","몸 중심을 가운데 잘 두고"],knee:TX.knee,para:["정강이와 윗몸 나란","정강이와 윗몸이 나란해요","정강이와 윗몸이 나란하고"]};
+function gradeSide(Q,med){ const S=f=>med(m=>m.sd?f(m.sd):null),sn=S(o=>o.sn),tor=S(o=>o.tor),off=S(o=>o.off),kn=S(o=>o.kn),g=S(o=>o.g); if(sn==null)return null; const c={lean:sn>=LO&&sn<=HI,cen:off>=CB&&off<=CF,knee:kn>=20&&kn<=90,para:Math.abs(sn-tor)<=PD};
+  const ok=Object.keys(SX).filter(x=>c[x]); if(!ok.length)return null; const s=(c.lean?1.5:0)+(c.cen?1.5+(1-Math.abs(off-5)/5)*.3:0)+(c.knee?1:0)+(c.para?.8:0);
+  return{s:s*med(m=>m.vis)+Math.min(.4,med(m=>m.h)*.6),c,ok,out:"옆",side:true,tx:SX,tags:ok.map(x=>[x,SX[x][1],SX[x][2]]),v:{g,sn,tor,off,kn}} }
+function grade(Q){ const med=f=>{const v=Q.map(f).filter(x=>x!=null&&!isNaN(x)).sort((a,b)=>a-b);return v.length>=Math.min(2,Q.length)?v[v.length>>1]:null}, c={}; let s=0; if(Q.filter(m=>!m.front).length*2>Q.length)return gradeSide(Q,med);
   const P=["sh","hp","kn"].map(k=>med(m=>m.par?.[k])); if(P.every(x=>x!=null)){const z=P.map(Math.abs),a=(z[0]+z[1]+z[2])/3; c.par=z.filter(x=>x<=PO).length>=2&&Math.max(...z)<=PB; s+=c.par?1.3+(1-a/PB)*.5:-.6}
   const bd=med(m=>m.front?m.bend:null),lo=med(m=>m.front?m.low:null); let out=null;
   if(bd!=null&&lo!=null){const d=Math.abs(bd);c.load=d>=6&&d<=32&&lo*Math.sign(bd)>-.1; if(c.load){s+=1.2+Math.min(1,d/16)*.6;out=(bd>0)===(med(m=>m.r27)>.5)?"왼발":"오른발"}}
   const k=[0,1].map(i=>med(m=>m.kn?.[i])),fw=med(m=>m.fwd); if(k[0]!=null){const a=(k[0]+k[1])/2; c.knee=a>=22&&a<=95&&Math.min(...k)>=13; s+=c.knee?1+Math.min(1,a/50)*.3:0; if(fw!=null){c.shin=a>=18&&fw>=-8;s+=c.shin?.8:0}}
   const ok=Object.keys(TX).filter(x=>c[x]); if(!ok.length)return null;
-  return{s:s*med(m=>m.vis)+Math.min(.4,med(m=>m.h)*.6),c,ok,out,tags:ok.map(x=>[x,TX[x][1],TX[x][2]]),v:{P,bd,lo,k,fw}} }
+  return{s:s*med(m=>m.vis)+Math.min(.4,med(m=>m.h)*.6),c,ok,out,tx:TX,tags:ok.map(x=>[x,TX[x][1],TX[x][2]]),v:{P,bd,lo,k,fw}} }
 const lock=on=>{A.busy=on;document.querySelectorAll("#ctl button,#ctl input,#best button,#best input").forEach(b=>{if(b.id!=="rec"||A.rec==null)b.disabled=on})};
 async function again(c){ // 그 장면으로 돌아가 다시 그리기
-  await seek(c.t);A.k={...c.k,dx:0,dy:0};A.lm=null;A.wd=null;f1=null;A.miss=0;A.snap=true;step();A.last=V.currentTime }
+  await seek(c.t);A.k={...c.k,dx:0,dy:0};A.lm=null;A.wd=c.side?0:1;A.fix={t:V.currentTime,v:c.v};f1=null;A.miss=0;A.snap=true;step();A.last=V.currentTime } // 고른 값과 그림 속 글자가 같게
 A.find=async()=>{ if(!mk||!V.duration||A.busy)return; V.pause();A.hold=true;lock(true);$("best").hidden=true;$("mk").hidden=true;A.sel=[];
   const dur=V.duration,n=Math.min(240,Math.max(8,Math.floor(dur*4))),R=[];A.pick=!!A.sig;A.k=null;A.lm=null;f1=null;
   try{ for(let i=0;i<n;i++){ await seek(Math.min(dur-.05,(i+.5)*dur/n)); step(i===0); if(i%4===0)say(`잘한 장면 찾는 중… ${Math.round(i/n*100)}%`);
@@ -234,14 +256,14 @@ A.find=async()=>{ if(!mk||!V.duration||A.busy)return; V.pause();A.hold=true;lock
     const P=R.map((m,i)=>{ if(!m)return null; const Q=[R[i-1],m,R[i+1]].filter(Boolean),g=Q.length>1||n<9?grade(Q):null; return g&&{...g,t:m.t,k:m.k} }).filter(Boolean), out=[]; let sd={};
     while(out.length<8&&P.length){ let b=-1,bs=1; P.forEach((c,i)=>{ if(out.some(o=>Math.abs(o.t-c.t)<Math.min(5,dur/7)))return; const v=c.s-(c.out?(sd[c.out]||0)*.35:0); if(v>bs){bs=v;b=i} }); if(b<0)break; const c=P.splice(b,1)[0]; if(c.out)sd[c.out]=(sd[c.out]||0)+1; out.push(c) } // 왼쪽·오른쪽 턴이 섞이게
     for(const c of out){ await again(c); const q=A.lm&&slope(A.lm),z=q&&["sh","hp","kn"].map(k=>q[k]).filter(x=>x!=null).map(Math.abs); // 보여 줄 바로 그 장면에서도 나란한지 다시 확인
-      if(c.c.par&&!(z&&z.length===3&&z.filter(x=>x<=PO).length>=2&&Math.max(...z)<=PB)){c.c.par=false;c.s-=1.6;c.ok=c.ok.filter(k=>k!=="par");c.tags=c.tags.filter(g=>g[0]!=="par")} }
+      if(!c.side&&c.c.par&&!(z&&z.length===3&&z.filter(x=>x<=PO).length>=2&&Math.max(...z)<=PB)){c.c.par=false;c.s-=1.6;c.ok=c.ok.filter(k=>k!=="par");c.tags=c.tags.filter(g=>g[0]!=="par")} }
     { const two=out.filter(c=>c.ok.length>1),g=(two.length?two:out.filter(c=>c.ok.length)).sort((a,b)=>b.ok.length-a.ok.length||b.s-a.s).slice(0,5); out.splice(0,out.length,...g) }
     A.cap=""; $("cand").replaceChildren();
     for(const c of out){ A.clean=false;await again(c); const z=document.createElement("canvas");z.width=720;z.height=1280;z.getContext("2d").drawImage(cv,0,0); // 고를 때는 비교 선까지, 저장할 사진은 노란 선만
       A.clean=true;draw(); const s=c.shot=document.createElement("canvas");s.width=720;s.height=1280;s.getContext("2d").drawImage(cv,0,0);
       const b=document.createElement("button"),th=document.createElement("canvas"),m=document.createElement("i"),x=document.createElement("span");th.width=270;th.height=420;th.getContext("2d").drawImage(z,0,160,720,1120,0,0,270,420);m.textContent="골랐어요";
-      const hd=document.createElement("b");hd.style.display="block";hd.textContent=`4개 중 ${c.ok.length}개`;x.append(hd);for(const q in TX){const e=document.createElement("em");e.style.cssText=`display:block;font-style:normal;font-weight:${c.c[q]?600:400};opacity:${c.c[q]?1:.6}`;e.textContent=(c.c[q]?"✓ ":c.c[q]==null?"? ":"· ")+TX[q][0]+(q==="load"&&c.out?`(${c.out})`:"");x.append(e)}b.setAttribute("aria-pressed",false);b.append(th,m,x);b.onclick=()=>choose(c,b);$("cand").append(b) }
-    A.cands=out; $("best").hidden=!out.length; say(out.length?`후보 ${out.length}개를 찾았어요. 아래에서 골라 주세요.`:"기준에 맞는 장면을 못 찾았어요. 우리 아이를 한 번 누르고 다시 하거나, 앞·뒤에서 가까이 찍은 영상으로 해 보세요."); if(out.length)$("best").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
+      const hd=document.createElement("b");hd.style.display="block";hd.textContent=`${c.side?"옆모습 · ":""}4개 중 ${c.ok.length}개`;x.append(hd);for(const q in c.tx){const e=document.createElement("em");e.style.cssText=`display:block;font-style:normal;font-weight:${c.c[q]?600:400};opacity:${c.c[q]?1:.6}`;e.textContent=(c.c[q]?"✓ ":c.c[q]==null?"? ":"· ")+c.tx[q][0]+(q==="load"&&c.out?`(${c.out})`:"");x.append(e)}b.setAttribute("aria-pressed",false);b.append(th,m,x);b.onclick=()=>choose(c,b);$("cand").append(b) }
+    A.cands=out; $("best").hidden=!out.length; say(out.length?`후보 ${out.length}개를 찾았어요. 아래에서 골라 주세요.`:"기준에 맞는 장면을 못 찾았어요. 우리 아이를 한 번 누르고 다시 하거나, 더 가까이 찍은 영상으로 해 보세요."); if(out.length)$("best").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
   }catch(e){console.error(e);say("찾다가 멈췄어요. 다시 눌러 주세요.")} finally{A.clean=false;A.hold=false;lock(false);A.last=V.currentTime} };
 function choose(c,b){ if(A.busy)return; const on=b.getAttribute("aria-pressed")!=="true"; if(on&&A.sel.length>=2){say("두 개까지 고를 수 있어요. 하나를 다시 눌러 빼 주세요.");return}
   b.setAttribute("aria-pressed",on);A.sel=on?[...A.sel,c]:A.sel.filter(x=>x!==c);$("mk").hidden=!A.sel.length;
@@ -249,7 +271,7 @@ function choose(c,b){ if(A.busy)return; const on=b.getAttribute("aria-pressed")!
 /* 5. 재생 */
 const R=A.ready=ready().catch(e=>{console.error(e);say("AI를 불러오지 못했어요. 와이파이를 확인하고 페이지를 다시 열어 주세요.");throw e}); R.catch(()=>{});
 A.step=step;let run=false; function loop(){ if(V.readyState>=2&&mk&&V.currentTime!==A.last&&!A.hold){A.last=V.currentTime; try{step()}catch(e){console.error(e)} if(!A.drag)$("seek").value=V.currentTime/V.duration*1000||0} requestAnimationFrame(loop)}
-A.load=async f=>{ if(!f)return; $("empty").hidden=true;$("ctl").hidden=false; if(V.src)URL.revokeObjectURL(V.src);
+A.load=async f=>{ if(!f)return; A.fix=null;A.wd=null;qh=[];qt=null; $("empty").hidden=true;$("ctl").hidden=false; if(V.src)URL.revokeObjectURL(V.src);
   $("best").hidden=true;A.mine=false;A.sel=[];Object.assign(A,{hd:null,sig:null,pick:false,k:null,lm:null,others:[],miss:0,vw:null,snap:true,last:-1,found:0,frames:0});f1=null;for(const k in ema)delete ema[k];
   say(mk?"영상을 여는 중…":"AI 준비가 끝나면 바로 선이 나와요…"); V.src=URL.createObjectURL(f);V.onerror=()=>say("이 영상은 이 브라우저에서 열 수 없어요. 폰 크롬이나 사파리에서 열어 주세요.");
   await new Promise(r=>V.onloadeddata=r); V.playbackRate=A.slow?.5:1; draw0(); await R; say("아이를 찾는 중…"); step(true);
