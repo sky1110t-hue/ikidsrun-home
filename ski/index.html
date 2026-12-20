@@ -152,6 +152,12 @@ function hide(l,P){ // 얼굴: 눈·귀·코를 덮는 칸
   const s=Math.max(sh*.8,bh*.2),x=c.x-s/2,y=c.y-s*.62,w=s,h=s*1.15; const t=hide.c||(hide.c=document.createElement("canvas"));t.width=7;t.height=8;
   t.getContext("2d").drawImage(cv,x,y,w,h,0,0,7,8);cx.imageSmoothingEnabled=false;cx.drawImage(t,x,y,w,h);cx.imageSmoothingEnabled=true }
 function hideAt(c,s){const t=hide.c||(hide.c=document.createElement("canvas"));t.width=7;t.height=8;t.getContext("2d").drawImage(cv,c.x-s/2,c.y-s*.55,s,s*1.1,0,0,7,8);cx.imageSmoothingEnabled=false;cx.drawImage(t,c.x-s/2,c.y-s*.55,s,s*1.1);cx.imageSmoothingEnabled=true}
+// 12/19 원장님 "몸 전체 노란 선": 노란색 하나, 등뼈 하나, 팔까지. 옆모습은 카메라 쪽 팔만. 숫자는 위 칸에만
+function body(p,w,side){ const n=M(p[11],p[12]),h=M(p[23],p[24]),c=M(n,h),G=[[p[11],p[12]],[n,c],[c,h],[p[23],p[24]],[p[23],p[25]],[p[25],p[27]],[p[24],p[26]],[p[26],p[28]]];
+  let R=[[11,13,15],[12,14,16]]; if(side)R=[R.sort((a,b)=>p[b[1]].v+p[b[2]].v-p[a[1]].v-p[a[2]].v)[0]];
+  for(const [s,e,q] of R)if(p[e].v>.45){G.push([p[s],p[e]]);if(p[q].v>.45)G.push([p[e],p[q]])}
+  for(const [col,lw,r] of [["#3c3200",w*1.5+.8,w*2.1+.6],["#ffde28",w,w*1.75]]){cx.strokeStyle=cx.fillStyle=col;cx.lineWidth=lw;
+    for(const [a,b] of G){cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()} for(const a of G.flat()){cx.beginPath();cx.arc(a.x,a.y,r,0,7);cx.fill()}} }
 function draw(){
   const w=view(),k=720/w.w; cx.fillStyle="#0b1626";cx.fillRect(0,0,720,1280);cx.drawImage(A.src||V,w.x-w.w/2,w.y-w.h/2,w.w,w.h,0,0,720,1280);
   const P=p=>({x:(p.x-w.x)*k+360,y:(p.y-w.y)*k+640,v:p.v}); const l=A.lm;
@@ -159,14 +165,8 @@ function draw(){
   if(!l){if(A.clean)bar(null);else A.k||bar(null);return}
   const p=l.map(P),bh=box(l).h*k,lw=Math.max(4,Math.min(11,bh*.011)); cx.lineCap="round";
   const hip=M(p[23],p[24]),sh=M(p[11],p[12]),an=M(p[27],p[28]);
-  for(const [i,j] of [[11,13],[13,15],[12,14],[14,16]]) if(p[j].v>.4)line(p[i],p[j],"#8fd3ff",lw*.8);
-  line(p[11],p[12],"#fff",lw);line(p[11],p[23],"#fff",lw);line(p[12],p[24],"#fff",lw);line(p[23],p[24],"#fff",lw);
-  for(const [a,b,c] of [[23,25,27],[24,26,28]]){line(p[a],p[b],"#4be38a",lw);line(p[b],p[c],"#4be38a",lw)}
-  cx.setLineDash([12,12]);line(hip,{x:hip.x,y:Math.max(an.y,hip.y+20)},"#ff4f9a",lw*.6);cx.setLineDash([]);
-  for(const i of [11,12,23,24,25,26,27,28])dot(p[i],lw*1.15,"#fff"); dot(hip,lw*1.9,"#ff4f9a");
+  const wide=D(sh,p[11])*2>D(sh,hip)*.42; A.wd=(A.wd==null?(wide?1:0):A.wd*.9+(wide?.1:0)); body(p,Math.max(1.5,Math.min(7,bh*.0075)),A.wd<.5);
   const kn=[[23,25,27],[24,26,28]].map(([a,b,c],i)=>p[b].v>.5&&p[c].v>.5?E("k"+i,180-ang(p[a],p[b],p[c])):null);
-  const wide=D(p[11],p[12])>D(sh,hip)*.42, side=p[25].x<p[26].x?[0,1]:[1,0];
-  if(!A.clean)[25,26].forEach((i,n)=>{if(kn[n]!=null)tag(n===side[0]?p[i].x-bh*.08-110:p[i].x+bh*.08,p[i].y,Math.round(kn[n])+"°","#7dffb0")});
   const a=wide&&p[27].v>.5&&p[28].v>.5?E("a",ang(p[27],hip,p[28])):null;
   const fw=Math.abs(p[27].x-p[28].x),mid=wide&&fw>bh*.1?E("m",Math.max(-1,Math.min(1,(hip.x-an.x)/(fw/2)))):null;
   bar({a,kn,mid});
