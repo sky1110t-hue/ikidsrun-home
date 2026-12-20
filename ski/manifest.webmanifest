@@ -1,7 +1,7 @@
 {
  "id": "/ski/",
- "name": "아이키즈런 스키 바로 선",
- "short_name": "스키 바로 선",
+ "name": "아이키즈런 스키 자세비교",
+ "short_name": "아이키즈런 스키 자세비교",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
