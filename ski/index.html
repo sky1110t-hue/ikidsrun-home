@@ -45,7 +45,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 </style></head><body>
 <main>
 <h1>아이키즈런 스키 자세비교</h1>
-<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">버전 10.0 · 2026년 12월 20일</p>
+<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">버전 11.0 · 2026년 12월 22일</p>
 <section id="lv"><h2>주니어 기술등급</h2><div id="lvb" role="group" aria-label="주니어 기술등급 고르기"></div><p id="lvt" role="status"></p><details id="lvd" hidden><summary>심사 기준 체크리스트</summary><dl id="lvi"></dl><h3>체크리스트 <span id="lvn"></span><button id="lvr" type="button" hidden>표시 지우기</button></h3><button id="lva" type="button">영상 보고 자동 체크</button><p id="lvs" role="status"></p><ul id="lvp"></ul><p id="lvv" hidden><b>심사영상 내는 급:</b> 15~30초, 슬로프 아래에 서서 찍기(따라가며 찍으면 안 됨), 소리 그대로, 얼굴 확인 장면 넣기, 30MB 이하. 이번 시즌 신청은 2027년 3월 20일까지예요. 선을 그린 영상 말고 원본을 내세요.</p><details id="lvx"><summary>감점·주의 참고</summary><ul id="lvm"></ul><p>이 칸은 연맹 자료가 아니라 교본과 주니어 대회 심사기준을 참고했어요.</p></details><p>기준: 대한스키지도자연맹 26/27 주니어기술등급제 연수회 자료를 쉬운 말로 풀었어요. 자동 체크는 화면으로 짐작한 것이라 틀릴 수 있고, 급 심사가 아니에요.</p></details></section>
 <div id="stage"><canvas id="cv" width="720" height="1280"></canvas>
 <div id="empty"><b>스키 영상을 고르면<br>바로 선이 그려져요</b><span style="font-size:15px">여러 개를 한 번에 골라도 돼요 (8개까지)</span>
@@ -54,6 +54,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 <div id="msg" role="status">준비 중이에요…</div>
 <div id="ctl" hidden>
 <div id="vl" role="group" aria-label="영상 바꾸기" hidden></div>
+<div class="row" id="jr" style="margin-bottom:8px" hidden><button id="chain" aria-pressed="true">차례로 이어 보기</button><button id="join" class="main">하나로 이어서 저장</button></div>
 <button id="find" class="main" style="width:100%">잘한 장면 찾기</button>
 <input type="range" id="seek" min="0" max="1000" value="0" aria-label="영상 위치">
 <div class="row"><button id="play">멈추기</button><button id="slow" aria-pressed="false">천천히 보기</button></div>
@@ -139,7 +140,7 @@ function step(force){
       if(q&&A.pick&&A.miss<90&&cd(q.c,A.sig)>1.3)q=null;
       if(q){if(!A.sig)A.sig=q.c||null;A.k={...q.b,dx:0,dy:0};A.lm=q.l;f1=null;A.miss=0;A.vw=A.vw||null} } }
   A.frames++; A.ms=A.ms*.9+(performance.now()-t0)*.1;
-  draw();
+  draw();num();
 }
 function view(){const W=V.videoWidth,H=V.videoHeight; let w,h,x,y;
   if(A.zoom&&A.k){ h=Math.min(H,Math.max(A.k.h*2.1,H*.16)); w=h*9/16; if(w>W){w=W;h=w*16/9} x=A.k.x;y=A.k.y-h*.02 }
@@ -229,6 +230,7 @@ function capt(g,s,W,H){ // 아래 칭찬 한 줄
   if(A.lv){const t=`${A.lv}급 ${LV[A.lv-1][0]} 연습`;g.font=FT(32,800);g.textAlign="center";g.textBaseline="middle";const w=g.measureText(t).width+84;g.fillStyle="#ffffffee";g.beginPath();g.roundRect(28,28,w,60,20);g.fill();g.fillStyle=LV[A.lv-1][2];g.beginPath();g.arc(60,58,13,0,7);g.fill();g.strokeStyle="#7a8899";g.lineWidth=2;g.stroke();g.fillStyle="#10243e";g.fillText(t,28+w/2+18,60)}
   g.font=FT(40,800);g.textAlign="center";g.textBaseline="middle";const L=[""];for(const w of s.split(" ")){const n=(L[L.length-1]+" "+w).trim();if(g.measureText(n).width>W-110&&L[L.length-1])L.push(w);else L[L.length-1]=n}
   const h=L.length*54+36,y=H-h-34;g.fillStyle="#ffffffee";g.beginPath();g.roundRect(28,y,W-56,h,24);g.fill();g.fillStyle="#10243e";L.forEach((l,i)=>g.fillText(l,W/2,y+18+27+i*54)) }
+const num=()=>{ if(A.no)tag(24,1240,A.no,"#fff") };
 /* 4-1. 잘한 장면 후보: 자세만 보고 뽑는다. 마지막 선택은 원장님 */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const seek=t=>new Promise(r=>{const k=setTimeout(f,1500);function f(){clearTimeout(k);V.removeEventListener("seeked",f);r()}V.addEventListener("seeked",f);V.currentTime=t});
@@ -350,7 +352,10 @@ LV.forEach((L,i)=>{const b=document.createElement("button"),d=document.createEle
 const R=A.ready=ready().catch(e=>{console.error(e);say("AI를 불러오지 못했어요. 와이파이를 확인하고 페이지를 다시 열어 주세요.");throw e}); R.catch(()=>{});
 A.step=step;let run=false; function loop(){ if(V.readyState>=2&&mk&&V.currentTime!==A.last&&!A.hold){A.last=V.currentTime; try{step()}catch(e){console.error(e)} if(!A.drag)$("seek").value=V.currentTime/V.duration*1000||0} requestAnimationFrame(loop)}
 A.list=[];A.cur=0;
-const chips=()=>{ $("vl").hidden=A.list.length<2; $("vl").replaceChildren(...A.list.map((o,i)=>{const b=document.createElement("button");b.type="button";b.textContent=`영상 ${i+1}`;b.setAttribute("aria-pressed",i===A.cur);b.onclick=async()=>{if(A.busy||A.rec||i===A.cur)return;try{await sw(i);say(`영상 ${i+1}이에요.`);step(true);await V.play().catch(()=>{});lab()}catch(e){say("이 영상은 열 수 없어요.")}};return b})) };
+A.chain=true; const lp=()=>{V.loop=!(A.chain&&A.list.length>1)}; // 여러 개면 끝난 뒤 다음 영상으로(12/22 원장님)
+const mine=i=>A.SE?.find(u=>u.i===i)?.on!==false; // 자동 체크에서 뺀 다른 아이 영상은 건너뛴다
+V.onended=async()=>{ if(A.rec||A.busy||A.hold||A.drag||!A.chain||A.list.length<2)return; const n=A.list.length,c=A.cur; for(let k=1;k<=n;k++){const i=(c+k)%n; if(!mine(i))continue; try{A.hold=true;await sw(i);A.hold=false;say(`영상 ${i+1}이에요. (${n}개 이어 보기)`);step(true);await V.play().catch(()=>{});lab();return}catch(e){A.hold=false}} };
+const chips=()=>{ $("jr").hidden=$("vl").hidden=A.list.length<2; lp(); $("vl").replaceChildren(...A.list.map((o,i)=>{const b=document.createElement("button");b.type="button";b.textContent=`영상 ${i+1}`;b.setAttribute("aria-pressed",i===A.cur);b.onclick=async()=>{if(A.busy||A.rec||i===A.cur)return;try{await sw(i);say(`영상 ${i+1}이에요.`);step(true);await V.play().catch(()=>{});lab()}catch(e){say("이 영상은 열 수 없어요.")}};return b})) };
 async function sw(i){ // 다른 영상으로 바꾸기. 한 영상에서 누른 아이는 옷 색으로 다른 영상에서도 찾는다
   const o=A.list[i],rate=A.slow?.5:1; V.pause(); A.cur=i; if(V.src)URL.revokeObjectURL(V.src); A.fix=null;A.wd=null;qh=[];qt=null;f1=null;for(const k in ema)delete ema[k];
   const g=o.sig||A.tap||null; Object.assign(A,{hd:null,sig:g,pick:!!g,k:null,lm:null,others:[],miss:0,vw:null,snap:true,last:-1,found:0,frames:0}); chips();
@@ -365,7 +370,7 @@ const lab=()=>$("play").textContent=V.paused?"재생":"멈추기"; V.onplay=V.on
 for(const i of["pick","shoot","pick2"])$(i).onchange=e=>{const f=[...e.target.files];e.target.value="";A.open(f).catch(console.error)};
 $("play").onclick=()=>V.paused?V.play():V.pause();
 const tog=(id,fn)=>$(id).onclick=()=>{const on=$(id).getAttribute("aria-pressed")!=="true";$(id).setAttribute("aria-pressed",on);fn(on);if(V.paused&&V.src)draw()};
-tog("slow",o=>{A.slow=o;V.playbackRate=o?.5:1});tog("zoom",o=>{A.zoom=o;A.snap=true});tog("face",o=>A.face=o);tog("par",o=>A.par=o);
+tog("chain",o=>{A.chain=o;lp()});tog("slow",o=>{A.slow=o;V.playbackRate=o?.5:1});tog("zoom",o=>{A.zoom=o;A.snap=true});tog("face",o=>A.face=o);tog("par",o=>A.par=o);
 $("seek").oninput=()=>{A.drag=true;V.pause();f1=null;V.currentTime=$("seek").value/1000*V.duration};$("seek").onchange=()=>A.drag=false;
 V.onseeked=()=>{if(!A.rec&&V.paused){A.last=-1}};
 cv.onclick=e=>{ if(!V.src||!mk||!A.vw||A.rec||A.busy)return; const r=cv.getBoundingClientRect(),s=Math.min(r.width/720,r.height/1280),x=(e.clientX-r.left-(r.width-720*s)/2)/s,y=(e.clientY-r.top-(r.height-1280*s)/2)/s,w=A.vw,k=720/w.w;
@@ -385,8 +390,24 @@ $("rec").onclick=async()=>{ if(A.rec){A.stop=true;return}
   const bs=[...document.querySelectorAll("#ctl button,#ctl input")].filter(b=>b.id!=="rec");bs.forEach(b=>b.disabled=true);$("rec").textContent="그만하고 저장";
   rc.start(500);A.hold=false;await V.play().catch(()=>{});
   await new Promise(r=>{const i=setInterval(()=>{say(`영상 만드는 중… ${Math.round(V.currentTime/V.duration*100)}% (화면을 그대로 두세요)`);if(V.ended||A.stop){clearInterval(i);r()}},300)});
-  V.pause();const end=new Promise(r=>rc.onstop=r);rc.stop();await end;A.rec=null;V.loop=true;bs.forEach(b=>b.disabled=false);$("rec").textContent="영상으로 저장";
+  V.pause();const end=new Promise(r=>rc.onstop=r);rc.stop();await end;A.rec=null;lp();bs.forEach(b=>b.disabled=false);$("rec").textContent="영상으로 저장";
   const b=new Blob(out,{type:mime.split(";")[0]});A.lastBlob=b;if(b.size<2e4){say("영상이 저장되지 않았어요. 화면을 켜 둔 채 다시 눌러 주세요.");return}say("다 만들었어요.");await save(b,`스키_${day()}.${mime.includes("mp4")?"mp4":"webm"}`,true) };
+/* 6-1. 고른 영상을 모두 이어서 영상 하나로 (2026-12-22 원장님). 선을 그리며 녹화하므로 영상 길이만큼 걸린다 */
+$("join").onclick=async()=>{ if(A.rec){A.stop=true;return} if(A.busy||A.list.length<2)return;
+  const mime=["video/mp4;codecs=avc1.42E01F","video/mp4","video/webm;codecs=vp9","video/webm"].find(t=>self.MediaRecorder&&MediaRecorder.isTypeSupported(t)); if(!mime){say("이 폰에서는 영상 저장이 안 돼요. 화면 녹화를 써 주세요.");return}
+  const L=A.list.map((o,i)=>i).filter(mine),back=A.cur,bad=[]; if(!L.length)return; V.pause();A.hold=true;lock(true); let done=0;
+  const out=[],rc=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:4e6}); rc.ondataavailable=e=>e.data.size&&out.push(e.data); A.rec=rc;A.stop=false; $("join").disabled=false;$("join").textContent="그만하고 저장";
+  try{ for(const [n,i] of L.entries()){ if(A.stop)break; A.hold=true; try{await sw(i)}catch(e){bad.push(i+1);continue}
+      V.loop=false;V.playbackRate=1;A.no=`영상 ${n+1}/${L.length}`;f1=null;step(true); A.last=V.currentTime;
+      if(rc.state==="inactive")rc.start(500);else rc.resume(); A.hold=false;await V.play().catch(()=>{}); let lt=-1,ls=performance.now();
+      while(!V.ended&&!A.stop){ await wait(100); const now=performance.now();
+        if(document.hidden){if(rc.state==="recording")rc.pause();V.pause();ls=now;continue} if(rc.state==="paused")rc.resume(); if(V.paused&&!V.ended)V.play().catch(()=>{});
+        if(V.currentTime!==lt){lt=V.currentTime;ls=now}else if(now-ls>12000)break; // 12초 멈추면 다음 영상으로
+        say(`영상 하나로 만드는 중… ${n+1}/${L.length}번째 ${Math.round(V.currentTime/V.duration*100)||0}% (화면을 그대로 두세요)`) }
+      done++; V.pause();A.hold=true; if(rc.state==="recording")rc.pause() }
+    if(rc.state!=="inactive"){const end=new Promise(r=>rc.onstop=r);rc.stop();await end} A.rec=null;
+    const b=new Blob(out,{type:mime.split(";")[0]});A.lastJoin=b; if(b.size<2e4)say("영상이 저장되지 않았어요. 화면을 켜 둔 채 다시 눌러 주세요."); else{say(`영상 ${done}개를 하나로 만들었어요.${bad.length?` ${bad.join(", ")}번 영상은 열 수 없어 뺐어요.`:""}`);await save(b,`스키_이어보기_${day()}.${mime.includes("mp4")?"mp4":"webm"}`,true)}
+  }catch(e){console.error(e);say("만들다가 멈췄어요. 다시 눌러 주세요.")} finally{ A.rec=null;A.no="";$("join").textContent="하나로 이어서 저장";lock(false);if(A.cur!==back)await sw(back).catch(()=>{});V.playbackRate=A.slow?.5:1;lp();try{await seek(.05);await wait(150);f1=null;A.snap=true;step(true);$("seek").value=0}catch(e){} A.hold=false;A.last=V.currentTime;lab() } };
 /* 7. 고른 장면 → 사진·짧은 영상 (숫자는 넣지 않음) */
 $("find").onclick=()=>A.find(); $("praise").oninput=()=>{A.mine=true};
 $("bshot").onclick=()=>{ const n=A.sel.length; if(!n)return; const s=[...A.sel].sort((a,b)=>a.i-b.i||a.t-b.t),o=document.createElement("canvas"),g=o.getContext("2d"); o.width=1080;o.height=1350;g.fillStyle="#fff";g.fillRect(0,0,1080,1350);
@@ -398,7 +419,7 @@ $("bclip").onclick=async()=>{ if(!A.sel.length||A.busy)return; const mime=["vide
       await again(c); for(let t=c.t-.25;t>a;t-=.25){await seek(t);f1=null;step()} await seek(a);f1=null;step(); if(!A.lm){A.k={...c.k,dx:0,dy:0};step(true)} A.snap=true;draw(); // 아이를 놓치지 않게 잘한 장면에서 거꾸로 따라가며 시작점으로
       if(i)rc.resume();else rc.start(300); A.hold=false;await V.play().catch(()=>{}); const t0=performance.now(); while(V.currentTime<z&&!V.ended&&performance.now()-t0<12000)await wait(40); V.pause();A.hold=true; if(rc.state==="recording"&&i<L.length-1)rc.pause() }
     const end=new Promise(r=>rc.onstop=r);rc.stop();await end;A.rec=null; const b=new Blob(out,{type:mime.split(";")[0]});A.lastClip=b; if(b.size<2e4)say("영상이 저장되지 않았어요. 화면을 켜 둔 채 다시 눌러 주세요."); else{say("짧은 영상을 만들었어요.");await save(b,`잘한장면_${day()}.${mime.includes("mp4")?"mp4":"webm"}`,true)}
-  }catch(e){console.error(e);say("만들다가 멈췄어요. 다시 눌러 주세요.")} finally{A.rec=null;A.clean=false;A.cap="";A.hold=false;V.loop=true;V.playbackRate=rate;lock(false);A.last=V.currentTime} };
+  }catch(e){console.error(e);say("만들다가 멈췄어요. 다시 눌러 주세요.")} finally{A.rec=null;A.clean=false;A.cap="";A.hold=false;lp();V.playbackRate=rate;lock(false);A.last=V.currentTime} };
 /* 8. 웹앱: 설치·인터넷 없이 열기 */
 const alone=matchMedia("(display-mode:standalone)").matches||navigator.standalone; let ask=null; const UA=navigator.userAgent,IOS=/iPhone|iPad/.test(UA),AND=/Android/.test(UA),INAPP=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|; wv\)/i.test(UA);
 const tell=t=>{$("how").hidden=false;$("how").textContent=t};
