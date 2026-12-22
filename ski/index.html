@@ -45,7 +45,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 </style></head><body>
 <main>
 <h1>아이키즈런 스키 자세비교</h1>
-<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">버전 12.0 · 2026년 12월 22일</p>
+<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">버전 13.0 · 2026년 12월 22일</p>
 <section id="lv"><h2>주니어 기술등급</h2><div id="lvb" role="group" aria-label="주니어 기술등급 고르기"></div><p id="lvt" role="status"></p><details id="lvd" hidden><summary>심사 기준 체크리스트</summary><dl id="lvi"></dl><h3>체크리스트 <span id="lvn"></span><button id="lvr" type="button" hidden>표시 지우기</button></h3><button id="lva" type="button">영상 보고 자동 체크</button><p id="lvs" role="status"></p><ul id="lvp"></ul><p id="lvv" hidden><b>심사영상 내는 급:</b> 15~30초, 슬로프 아래에 서서 찍기(따라가며 찍으면 안 됨), 소리 그대로, 얼굴 확인 장면 넣기, 30MB 이하. 이번 시즌 신청은 2027년 3월 20일까지예요. 선을 그린 영상 말고 원본을 내세요.</p><details id="lvx"><summary>감점·주의 참고</summary><ul id="lvm"></ul><p>이 칸은 연맹 자료가 아니라 교본과 주니어 대회 심사기준을 참고했어요.</p></details><p>기준: 대한스키지도자연맹 26/27 주니어기술등급제 연수회 자료를 쉬운 말로 풀었어요. 자동 체크는 화면으로 짐작한 것이라 틀릴 수 있고, 급 심사가 아니에요.</p></details></section>
 <div id="stage"><canvas id="cv" width="720" height="1280"></canvas>
 <div id="empty"><b>스키 영상을 고르면<br>바로 선이 그려져요</b><span style="font-size:15px">여러 개를 한 번에 골라도 돼요 (8개까지)</span>
@@ -172,7 +172,7 @@ function body(p,w,side){ const n=M(p[11],p[12]),h=M(p[23],p[24]),c=M(n,h),G=[[p[
 A.par=true; const PO=7,PB=14,pc=v=>Math.abs(v)<=PO?"#28D76E":Math.abs(v)>PB?"#FF4632":"#FF9628",pw=v=>Math.abs(v)<=PO?"나란해요":Math.abs(v)>PB?"맞춰 봐요":"조금 달라요";
 const fold=(a,b)=>{const t=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;return t>90?t-180:t<-90?t+180:t};
 // 옆모습(12/20 피드백: 전경각·센터포지션은 옆에서 봐야 정확). 세로 기준은 화면의 세로(폰을 똑바로 들었을 때). 발끝 선은 부츠 때문에 15~30° 틀어져서 안 쓴다
-const LO=8,HI=30,CB=1,CF=10,PD=12; // 전경각 좋은 범위 8~30°, 몸 중심 가운데 1~10°, 정강이와 윗몸 차이 12° 이내
+const LO=8,HI=30,CB=0,CF=10,PD=12; // 전경각 좋은 범위 8~30°, 몸 중심 가운데 0~10°(12/22 1→0: 교본 자세 그림을 넣으면 0.5~1.1°), 정강이와 윗몸 차이 12° 이내
 function side(l){ const w=l.w; if(!w||!(l[27].v>.4||l[28].v>.4))return null; const ax=[0,2].map(i=>w[23][i]-w[24][i]+w[11][i]-w[12][i]); if(Math.abs(ax[1])<Math.abs(ax[0]))return null; // 45°보다 덜 돌면 안 잼
   const ear=M(l[7],l[8]),g=Math.sign((l[31].x-l[29].x)+(l[32].x-l[30].x)+(l[0].x-ear.x)*2)||1,n=M(l[11],l[12]),h=M(l[23],l[24]),a=M(l[27],l[28]),k=M(l[25],l[26]);
   const L=(x,y)=>Math.atan2((x.x-y.x)*g,y.y-x.y)*180/Math.PI,q=z=>n[z]*.36+h[z]*.40+k[z]*.17+a[z]*.07,com={x:q("x"),y:q("y")};
@@ -186,8 +186,15 @@ function sideLines(p,u,o){ const n=M(p[11],p[12]),h=M(p[23],p[24]),a=M(p[27],p[2
   const c={x:n.x*.36+h.x*.40+k.x*.17+a.x*.07,y:n.y*.36+h.y*.40+k.y*.17+a.y*.07},y=a.y+u*.035,f=d=>a.x+Math.tan(R(d))*o.g*(a.y-c.y),C=sC(o.off)[1];
   line({x:f(CB),y},{x:f(CF),y},"#2882FF",w*2.2); cx.setLineDash([u*.03,u*.03]);line(c,{x:c.x,y},"#fff",w);cx.setLineDash([]); // 파란 칸 = 중심이 떨어져야 할 자리
   e(a,o.sn,u*.36,sN(o.sn)[1]);e(h,o.tor,u*.42,sP(o.sn-o.tor)[1]);dot(c,u*.022+2,"#fff");dot(c,u*.022,C);dot({x:c.x,y},u*.014,C) }
-function sideBar(o){ cx.fillStyle="#0b1626cc";cx.beginPath();cx.roundRect(16,156,688,112,20);cx.fill();cx.textAlign="center";cx.textBaseline="middle"; const d=o&&o.sn-o.tor;
-  [["전경각(정강이)",o&&sN(o.sn),130],["정강이와 윗몸",o&&sP(d),360],["센터포지션",o&&sC(o.off),588]].forEach(([n,v,x],i)=>{cx.fillStyle="#fff";cx.font=FT(26,600);cx.fillText(n,x,186);cx.fillStyle=v?v[1]:"#aaa";cx.font=FT(v?32:30,800);cx.fillText(v?(i===1?Math.round(Math.abs(d))+"° ":"")+v[0]:"재는 중",x,234)}) }
+// 중심이 앞뒤로 빠진 까닭(12/22 원장님). 발목·무릎·엉덩이를 같이 굽히면 중심이 발 위에 남는다. 화면 세로 기준이라 경사에서는 참고만
+function cause(o){ const {sn,tor,off,kn}=o,G="#28D76E",Y="#FF9628",R="#FF4632";
+  if(off<CB)return sn<LO&&tor>=LO?["정강이가 서 있어요 → 정강이를 부츠 앞에 기대요",R]:tor<LO||tor<sn-PD?["윗몸이 서 있어요 → 윗몸도 같이 숙여요",R]:kn>75?["너무 깊이 앉았어요 → 조금 일어나요",R]:["엉덩이가 뒤에 있어요 → 엉덩이를 발 위로 옮겨요",R];
+  if(off>CF)return kn<20?["무릎이 펴져 있어요 → 무릎도 같이 굽혀요",Y]:tor>sn+PD?["윗몸만 많이 숙였어요 → 무릎도 같이 굽혀요",Y]:["몸이 앞으로 쏠렸어요 → 발 가운데로 서요",Y];
+  return kn<20?["조금 서 있어요 → 발목·무릎·엉덩이를 같이 굽혀요",Y]:sn>=LO&&Math.abs(sn-tor)<=PD?["발목·무릎·엉덩이를 같이 잘 굽혔어요",G]:tor<sn-PD?["윗몸이 조금 서 있어요 → 윗몸도 같이 숙여요",Y]:null }
+let ct=null,cw=null,cv0=null; // 글자가 깜빡이지 않게: 같은 까닭이 0.4초 이어질 때만 바꾼다(멈춘 장면은 바로)
+function steadyCause(o,t){ const n=o?cause(o):null,k=n?n[0]:""; if(V.paused||ct==null||t<ct||t>ct+1){cw={k,t};cv0=n} else if(k!==cw.k)cw={k,t}; else if(t-cw.t>=.4)cv0=n; ct=t; return cv0 }
+function sideBar(o){ const w=steadyCause(o,V.currentTime); cx.fillStyle="#0b1626cc";cx.beginPath();cx.roundRect(16,156,688,w?168:112,20);cx.fill();cx.textAlign="center";cx.textBaseline="middle"; const d=o&&o.sn-o.tor;
+  [["전경각(정강이)",o&&sN(o.sn),130],["정강이와 윗몸",o&&sP(d),360],["센터포지션",o&&sC(o.off),588]].forEach(([n,v,x],i)=>{cx.fillStyle="#fff";cx.font=FT(26,600);cx.fillText(n,x,186);cx.fillStyle=v?v[1]:"#aaa";cx.font=FT(v?32:30,800);cx.fillText(v?(i===1?Math.round(Math.abs(d))+"° ":"")+v[0]:"재는 중",x,234)}); if(w){cx.fillStyle=w[1];cx.font=FT(29,800);cx.fillText(w[0],360,292,656)} }
 function feet(p){ if(!(p[27].v>.4&&p[28].v>.4))return null; return [[27,29,31],[28,30,32]].map(q=>{const g=q.filter(i=>p[i]&&p[i].v>.4);return{x:g.reduce((a,i)=>a+p[i].x,0)/g.length,y:g.reduce((a,i)=>a+p[i].y,0)/g.length}}) }
 function slope(p){ const f=feet(p),n=M(p[11],p[12]),h=M(p[23],p[24]),u=D(n,h); if(!f||u<8||Math.abs(f[0].x-f[1].x)<u*.35||Math.abs(p[11].x-p[12].x)<u*.42)return null;
   const b=fold(f[0],f[1]),o={b}; for(const [k,i,j] of PR)if(p[i].v>.4&&p[j].v>.4&&Math.abs(p[i].x-p[j].x)>u*.2)o[k]=((fold(p[i],p[j])-b+90)%180+180)%180-90; return o }
@@ -273,7 +280,7 @@ const lock=on=>{A.busy=on;if(on)navigator.wakeLock?.request("screen").then(w=>{i
 async function again(c){ // 그 장면으로 돌아가 다시 그리기
   if((c.i??A.cur)!==A.cur)await sw(c.i);
   await seek(c.t);A.k={...c.k,dx:0,dy:0};A.lm=null;A.wd=c.side?0:1;A.fix={t:V.currentTime,v:c.v};f1=null;A.miss=0;A.snap=true;step();A.last=V.currentTime } // 고른 값과 그림 속 글자가 같게
-A.measure=measure;A.pose3=pose3;
+A.measure=measure;A.pose3=pose3;A.cause=cause;
 // auto(12/22 원장님 '잘한 장면을 2~3개 찾아서 영상을'): 영상마다 3개까지 저절로 골라 순서대로 잇는다. 기준에 두 가지 넘게 맞는 장면 먼저, 모자라면 두 개까지 채운다
 const pick3=(P,vi,gap)=>{ const o=[],sd={},Q=P.filter(c=>c.i===vi); while(o.length<5){ let b=null,bs=1; for(const c of Q){ if(o.some(x=>Math.abs(x.t-c.t)<gap))continue; const v=c.s-(c.out?(sd[c.out]||0)*.35:0); if(v>bs){bs=v;b=c} } if(!b)break; if(b.out)sd[b.out]=(sd[b.out]||0)+1; o.push(b) } return o };
 A.find=async auto=>{ if(!mk||!V.duration||A.busy)return; A.many=!!auto;A.mine=false;$("praise").value="";$("praise").placeholder=auto?"비워 두면 장면마다 칭찬이 들어가요":""; V.pause();A.hold=true;lock(true);$("best").hidden=true;$("mk").hidden=true;A.sel=[];
