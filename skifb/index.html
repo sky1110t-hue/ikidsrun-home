@@ -50,12 +50,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 .past{background:var(--soft);border-radius:12px;padding:12px 14px}
 #fr .c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid light-dark(#d5e0ec,#2a4365)}#fr b{display:block}#fr small{display:block;font-size:14px;line-height:1.4}#fr .g{display:flex;gap:4px}#fr button{flex:none;min-height:44px;padding:6px 11px;font-size:15px}#fr button[aria-pressed=true]{outline:0;color:#10243e;background:#ffc928}#fr button.ok[aria-pressed=true]{background:#1b9a55;color:#fff}
 #fx{padding-left:20px;margin:8px 0;font-size:15px}#ff,.old pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font:16px/1.6 inherit;font-family:inherit;background:var(--soft);border-radius:12px;padding:14px;margin:0}#fi{display:block;width:100%;border-radius:12px;margin:12px 0}
-.btn{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:10px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:700;text-decoration:none}#fa{margin-top:10px}.old{border-bottom:1px solid light-dark(#d5e0ec,#2a4365);padding:6px 0}.old summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:700;text-decoration:none;text-align:center;padding:6px 10px}#fo2,#fa,#oa{margin-top:10px}.row .btn{flex:1 1 130px}.old{border-bottom:1px solid light-dark(#d5e0ec,#2a4365);padding:6px 0}.old summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 #fw,#fd{margin-top:14px}
 </style></head><body>
 <main>
 <h1>스키 피드백창</h1>
-<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">나눠 쓰는 판 1.1 · 분석 14.0</p>
+<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">나눠 쓰는 판 1.2 · 분석 14.0</p>
 <div id="tabs" role="group" aria-label="화면 바꾸기"><button data-t="0" aria-pressed="true">영상 분석</button><button data-t="1" aria-pressed="false">피드백 쓰기</button><button data-t="2" aria-pressed="false">지난 피드백</button></div>
 <div id="t0">
 <section id="lv"><h2>주니어 기술등급</h2><div id="lvb" role="group" aria-label="주니어 기술등급 고르기"></div><p id="lvt" role="status"></p><details id="lvd" hidden><summary>심사 기준 체크리스트</summary><dl id="lvi"></dl><h3>체크리스트 <span id="lvn"></span><button id="lvr" type="button" hidden>표시 지우기</button></h3><button id="lva" type="button">영상 보고 자동 체크</button><p id="lvs" role="status"></p><ul id="lvp"></ul><p id="lvv" hidden><b>심사영상 내는 급:</b> 15~30초, 슬로프 아래에 서서 찍기(따라가며 찍으면 안 됨), 소리 그대로, 얼굴 확인 장면 넣기, 30MB 이하. 이번 시즌 신청은 2027년 3월 20일까지예요. 선을 그린 영상 말고 원본을 내세요.</p><details id="lvx"><summary>감점·주의 참고</summary><ul id="lvm"></ul><p>이 칸은 연맹 자료가 아니라 교본과 주니어 대회 심사기준을 참고했어요.</p></details><p>기준: 대한스키지도자연맹 26/27 주니어기술등급제 연수회 자료를 쉬운 말로 풀었어요. 자동 체크는 화면으로 짐작한 것이라 틀릴 수 있고, 급 심사가 아니에요.</p></details></section>
@@ -96,7 +96,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 <h2>오늘 연습한 것</h2>
 <textarea id="fo" rows="6" placeholder="연습한 동작, 잘한 것, 고칠 것을 편하게 적어 주세요"></textarea>
 <div class="two"><label>오늘 한 동작<input id="fv" autocomplete="off" placeholder="예: 베이직숏턴"></label><label>몇 번째 강습<input id="fc" autocomplete="off" placeholder="모르면 비워 두세요"></label></div>
-<button id="fw" class="main wide">① 부탁 글 복사하기</button><a id="fo2" class="btn wide" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">② 클로드 열어서 붙여 넣기</a><p id="fe" role="status"></p><button id="fa" class="wide">③ 클로드가 쓴 글 가져오기</button>
+<button id="fw" class="main wide">① 부탁 글 복사하기</button><a id="fo2" class="btn wide" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">② 클로드 열어서 붙여 넣기</a><p id="fe" role="status"></p><button id="fa" class="wide">③ 클로드가 쓴 글 가져오기</button><details id="oa" class="old"><summary>클로드를 못 쓸 때: 챗지피티·제미나이로 쓰기</summary>
+<p>누르면 부탁 글이 복사되고 새 창이 열려요. 거기에 붙여 넣고 보내세요.</p>
+<div class="row"><a id="og" class="btn" role="button" tabindex="0" data-u="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">챗지피티 열기</a><a id="om" class="btn" role="button" tabindex="0" data-u="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">제미나이 열기</a></div>
+<p>나온 글을 복사하고 돌아와서 눌러 주세요.</p><button id="op" class="main wide">쓴 글 가져오기</button>
+<p id="oe" role="status"></p><button id="oc" class="wide">부탁 글만 다시 복사하기</button>
+<p>아이 이름은 ○○로 바뀌어 나가고, 영상과 다른 아이들 글은 나가지 않아요.</p></details>
 <h2>피드백 글</h2>
 <textarea id="fb" rows="16" placeholder="여기에 글이 나와요. 마음대로 고치셔도 돼요."></textarea>
 <h2>다음 강습은 뭐 하지?</h2>
@@ -527,7 +532,7 @@ const names=()=>{try{return JSON.parse(LS("names")||"{}")}catch(e){return{}}}, t
 const tab=n=>{document.querySelectorAll("#tabs button").forEach((b,i)=>b.setAttribute("aria-pressed",i===n));[0,1,2].forEach(i=>$("t"+i).hidden=i!==n);if(n)V.pause();if(n===1){fin();if(A.list.length&&!F.done)$("fm").textContent=`영상 ${A.list.length}개를 골랐어요. 단추를 누르면 여덟 가지를 봐요.`}scrollTo(0,0)};
 document.querySelectorAll("#tabs button").forEach((b,i)=>b.onclick=()=>{if(A.busy||A.rec){say("지금 하는 일이 끝나면 바꿀 수 있어요.");return}tab(i)});
 // 이름: 받침이 없으면 '○○이는'을 '지우는'으로. 클로드와 저장소에는 늘 ○○만 간다
-const put=(t,n)=>{n=n.trim();if(!n)return t;const c=n.charCodeAt(n.length-1)-44032,jong=c>=0&&c<11172&&c%28>0;return t.replace(jong?/○○/g:/○○이(?!였|에|네|라)|○○/g,n)}, cut=t=>{const L=[$("fn").value,...Object.values(names())].map(x=>(x||"").trim()).filter(x=>x.length>1).sort((a,b)=>b.length-a.length);for(const n of L)t=t.split(n).join("○○");return t};
+const put=(t,n)=>{n=n.trim();if(!n)return t;const c=n.charCodeAt(n.length-1)-44032,jong=c>=0&&c<11172&&c%28>0;return t.replace(jong?/○○/g:/○○이(?!였|에|네|라)|○○/g,n)}, cut=t=>{const L=[$("fn").value,...Object.values(names())].map(x=>(x||"").trim()).flatMap(x=>/^[가-힣]{3}$/.test(x)?[x,x.slice(1)]:[x]).filter(x=>x.length>1).sort((a,b)=>b.length-a.length);for(const n of L)t=t.split(n).join("○○");return t};
 function rows(){ $("fr").replaceChildren(...BR.map((r,i)=>{const d=document.createElement("div"),t=document.createElement("div"),b=document.createElement("b"),s=document.createElement("small"),g=document.createElement("div");d.className="c";g.className="g";b.textContent=r[0];s.textContent=F.note[i]||r[1];t.append(b,s);
   for(const [v,n] of[[1,"잘함"],[2,"연습"]]){const q=document.createElement("button");q.type="button";q.textContent=n;q.className=v===1?"ok":"";q.setAttribute("aria-label",`${r[0]} ${n}`);q.setAttribute("aria-pressed",F.mk[i]===v);q.onclick=()=>{F.mk[i]=F.mk[i]===v?0:v;[...g.children].forEach((x,j)=>x.setAttribute("aria-pressed",F.mk[i]===j+1));table()};g.append(q)} d.append(t,g);return d}));
   $("fx").replaceChildren(...F.why.map(w=>{const l=document.createElement("li");l.textContent=w;return l})) }
@@ -573,7 +578,7 @@ $("mt").oninput=()=>{LS("team",$("mt").value.trim());F.team=$("mt").value.trim()
 const LD=()=>{try{return JSON.parse(LS("docs")||"{}")}catch(e){return{}}};let lcb=null;const lsn=()=>({docs:Object.entries(LD()).map(([k,v])=>({id:k,data:()=>v})),metadata:{fromCache:false}});
 const LDB={doc:p=>({get:async()=>({data:()=>null}),set:async d=>{const a=LD();a[p.split("/")[1]]=d;localStorage.setItem("ikr_fbs_docs",JSON.stringify(a));lcb?.(lsn())}}),collection:()=>({onSnapshot:f=>{lcb=f;f(lsn())}})};
 const HI0="오늘도 ○○이를 믿고 맡겨주셔서 감사합니다! 편안한 밤 보내세요~";
-A.ask=()=>{ const k=$("fk").value,me=F.docs.filter(d=>String(d.child)===k).slice(0,2),ot=F.docs.filter(d=>String(d.child)!==k).slice(0,3),L=v=>BR.filter((r,i)=>F.mk[i]===v).map(r=>`${r[0]}(${r[1]}. ${r[2]})`).join(" / ")||"없음";
+A.ask=ext=>{ const k=$("fk").value,me=F.docs.filter(d=>String(d.child)===k).slice(0,2),ot=ext?[]:F.docs.filter(d=>String(d.child)!==k).slice(0,3),L=v=>BR.filter((r,i)=>F.mk[i]===v).map(r=>`${r[0]}(${r[1]}. ${r[2]})`).join(" / ")||"없음";
   return `${RULE}\n\n[자료]\n오늘 한 동작: ${cut($("fv").value)||"메모를 볼 것"}\n몇 번째 강습: ${cut($("fc").value)||"모름(쓰지 않기)"}\n원장님 메모:\n${cut($("fo").value).trim()||"없음"}\n\n기준 '잘함': ${L(1)}\n기준 '연습': ${L(2)}\n${F.why.length?"영상에서 짐작한 것(참고만): "+F.why.join(" / ")+"\n":""}\n[이 아이의 지난 글]\n${me.map(d=>d.date+"\n"+d.text).join("\n---\n")||"없음"}\n\n[원장님 말투 자료]\n${cut(F.my)||"없음"}
 (말투 자료가 있으면 위의 말투 규칙보다 이 자료의 말투를 따른다)\n\n[다른 아이 글. 말투만 참고하고 문장은 겹치지 않기]\n${ot.map(d=>d.date+"\n"+d.text).join("\n---\n")||"없음"}` };
 let ab=null; $("fw").onclick=async()=>{ if(ab){ab.abort();return} if(!$("fo").value.trim()&&!F.mk.some(Boolean)){$("fe").textContent="오늘 연습한 것을 한 줄이라도 적거나, 위에서 잘함·연습을 골라 주세요.";return}
@@ -581,8 +586,18 @@ let ab=null; $("fw").onclick=async()=>{ if(ab){ab.abort();return} if(!$("fo").va
   const old=$("fb").value,b=$("fw");ab=new AbortController();b.textContent="그만 쓰기";$("fe").textContent="글을 쓰는 중이에요…";
   const who=F.kid,show=t=>{if(F.kid!==who)return;const[p,z]=t.split("===끝인사===");$("fb").value=p.replace(/\*\*/g,"").trim();if(z&&z.trim())$("fz").value=z.trim();fin()};
   try{ const s=await Promise.race([window.claude?.use("sample"),new Promise(r=>setTimeout(r,20000,null))]); if(!s)throw{code:"none"}; const r=await s(A.ask(),{signal:ab.signal,cache:false,modelTier:"complex",onText:({text})=>show(text)}); show(r.text); $("fe").textContent=r.truncated?"글이 끝까지 나오지 않았어요. 한 번 더 눌러 주세요.":"다 썼어요. 읽어 보시고 고칠 곳은 바로 고쳐 주세요."; draft() }
-  catch(e){ console.warn(e); const c=e?.code; if(!$("fb").value.trim())$("fb").value=old; $("fe").textContent=ab.signal.aborted?"멈췄어요.":c==="none"||c==="not_granted"?"클로드에 로그인한 화면에서만 글을 쓸 수 있어요. 허락을 묻는 창이 나오면 허락을 눌러 주세요.":c==="rate_limited"?"지금은 사용량이 많아요. 조금 뒤에 다시 눌러 주세요.":"글을 쓰지 못했어요. 다시 눌러 주세요."; if(!ab.signal.aborted)$("fa").hidden=false; fin() } finally{ab=null;b.textContent="피드백 글 쓰기"} };
-$("fa").onclick=async()=>{try{await navigator.clipboard.writeText(A.ask());$("fe").textContent="복사했어요. 클로드 새 대화에 붙여 넣고, 나온 글을 아래 피드백 글 칸에 넣어 주세요."}catch(e){$("fe").textContent="복사하지 못했어요. 한 번 더 눌러 주세요."}};
+  catch(e){ console.warn(e); const c=e?.code; if(!$("fb").value.trim())$("fb").value=old; $("fe").textContent=ab.signal.aborted?"멈췄어요.":c==="none"||c==="not_granted"?"클로드에 로그인한 화면에서만 글을 쓸 수 있어요. 허락을 묻는 창이 나오면 허락을 눌러 주세요.":c==="rate_limited"?"클로드 사용량을 다 쓴 것 같아요. 아래에서 챗지피티나 제미나이로 쓸 수 있어요.":"글을 쓰지 못했어요. 다시 눌러 주세요."; if(!ab.signal.aborted)$("oa").open=true; fin() } finally{ab=null;b.textContent="피드백 글 쓰기"} };
+/* 다른 AI로 쓰기 (12/22 원장님 "클로드 사용량을 다 쓰면"): 부탁 글을 복사해 원장님이 직접 붙여 넣는다. 다른 아이 글은 넣지 않는다 */
+const put2=t=>{const[p,z]=t.split(/[=＝]+\s*끝인사\s*[=＝]+/);$("fb").value=p.replace(/\*\*/g,"").trim();if(z&&z.trim())$("fz").value=z.replace(/\*\*/g,"").trim();fin();draft()};
+const clip=t=>{let ok=false;const x=document.createElement("textarea");x.value=t;x.readOnly=true;x.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.append(x);x.select();x.setSelectionRange(0,t.length);try{ok=document.execCommand("copy")}catch(e){}x.remove();return ok};
+const need=()=>!$("fo").value.trim()&&!F.mk.some(Boolean)?"오늘 연습한 것을 한 줄이라도 적거나, 위에서 잘함·연습을 골라 주세요.":"";
+const give=async(e,go)=>{const n=need(),m=$("oe");if(n){e.preventDefault();m.textContent=n;return} if(!$("fn").value.trim()&&!F.nx){F.nx=true;e.preventDefault();m.textContent="이름 칸이 비어 있어요. 메모에 아이 이름이 있으면 그대로 나가요. 맨 위 이름 칸에 적어 주시거나, 메모에 이름이 없으면 한 번 더 눌러 주세요.";setTimeout(()=>F.nx=false,15000);return} const t=A.ask(true);let ok=clip(t);if(!ok)try{await navigator.clipboard.writeText(t);ok=true}catch(x){} m.textContent=ok?`부탁 글을 복사했어요. ${go}에 붙여 넣고 보내세요.`:"복사하지 못했어요. 아래 [부탁 글만 다시 복사하기]를 눌러 주세요."};
+// 클로드 화면은 preventDefault를 해도 링크를 연다 → 준비됐을 때만 주소를 붙인다
+for(const i of["og","om"]){const a=$(i),g=()=>{if(need()||(!$("fn").value.trim()&&!F.nx))a.removeAttribute("href");else a.href=a.dataset.u};a.addEventListener("pointerdown",g);a.addEventListener("keydown",e=>{if(e.key!=="Enter")return;g();if(!a.href){e.preventDefault();a.click()}})}
+$("og").onclick=e=>{give(e,"챗지피티")};$("om").onclick=e=>{give(e,"제미나이")};$("oc").onclick=e=>{give(e,"챗지피티나 제미나이")};
+const grab=async m=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){m.textContent="바로 가져올 수 없어요. 아래 피드백 글 칸을 길게 눌러 붙여 넣어 주세요.";$("fb").focus();return}
+  if(!t.trim()||t.startsWith("너는 어린이 스키 강사")){m.textContent="AI가 쓴 글을 먼저 복사해 주세요.";return} if($("fb").value.trim()&&!F.sure){F.sure=true;m.textContent="지금 있는 글이 새 글로 바뀌어요. 괜찮으시면 한 번 더 눌러 주세요.";setTimeout(()=>F.sure=false,8000);return} F.sure=false;put2(t);m.textContent="가져왔어요. 읽어 보시고 고칠 곳은 바로 고쳐 주세요."};
+if($("op"))$("op").onclick=()=>grab($("oe"));$("fb").addEventListener("input",()=>{if(/[=＝]+\s*끝인사\s*[=＝]+/.test($("fb").value))put2($("fb").value)});
 const full=()=>{const q=$("fq").value.trim(),n=q?(/^다음/.test(q)?q:"다음 시간에는 "+q):"";return[$("fb").value.trim(),n,$("fz").value.trim()].filter(Boolean).join("\n\n")};
 function fin(){ $("ff").textContent=$("fb").value.trim()?put(full(),$("fn").value):"글을 쓰면 여기에 엄마께 보낼 글이 완성돼요." }
 const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);m.textContent="복사했어요. 카톡 대화창을 길게 눌러 붙여 넣으세요."}catch(e){const r=document.createRange();r.selectNodeContents(m.id==="fh"?$("ff"):m.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r);m.textContent="글이 선택됐어요. 길게 눌러 복사해 주세요."}};
@@ -605,11 +620,8 @@ rows();kids();table();fin();
 (async()=>{ const late=setTimeout(()=>{$("hm").textContent="아직 불러오지 못했어요. 인터넷을 확인해 주세요."},12000); try{ F.db=LDB; if(!F.db){clearTimeout(late);$("hm").textContent="클로드에 로그인한 화면에서만 볼 수 있어요.";return}
   F.db.doc("style/voice").get().then(s=>{F.style=s.data()?.text||""}).catch(()=>{}); let first=true;
   F.db.collection("feedback").onSnapshot(s=>{clearTimeout(late);F.docs=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));kids();hist();if(first&&(F.docs.length||!s.metadata.fromCache)){first=false;pickKid()}},e=>{clearTimeout(late);console.warn(e);$("hm").textContent="지난 피드백을 불러오지 못했어요. 화면을 다시 열어 주세요."}) }catch(e){clearTimeout(late);$("hm").textContent="지난 피드백을 불러오지 못했어요."} })();
-const put2=t=>{const[p,z]=t.split(/=+\s*끝인사\s*=+/);$("fb").value=p.replace(/\*\*/g,"").trim();if(z&&z.trim())$("fz").value=z.trim();fin();draft()};
 $("fw").onclick=async()=>{if(!$("fo").value.trim()&&!F.mk.some(Boolean)){$("fe").textContent="오늘 연습한 것을 한 줄이라도 적거나, 위에서 잘함·연습을 골라 주세요.";return}try{await navigator.clipboard.writeText(A.ask());$("fe").textContent="복사했어요. ②를 눌러 클로드에 붙여 넣고 보내세요. 나온 글을 복사해서 돌아오면 ③을 눌러 주세요."}catch(e){$("fe").textContent="복사하지 못했어요. 한 번 더 눌러 주세요."}};
-$("fa").onclick=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){$("fe").textContent="바로 가져올 수 없어요. 아래 피드백 글 칸을 길게 눌러 붙여 넣어 주세요.";$("fb").focus();return}
-  if(!t.trim()||t.startsWith("너는 어린이 스키 강사")){$("fe").textContent="클로드가 쓴 글을 먼저 복사해 주세요.";return} if($("fb").value.trim()&&!F.sure){F.sure=true;$("fe").textContent="지금 있는 글이 새 글로 바뀌어요. 괜찮으시면 한 번 더 눌러 주세요.";setTimeout(()=>F.sure=false,8000);return} F.sure=false;put2(t);$("fe").textContent="가져왔어요. 읽어 보시고 고칠 곳은 바로 고쳐 주세요."};
-$("fb").addEventListener("input",()=>{if(/=+\s*끝인사\s*=+/.test($("fb").value))put2($("fb").value)});
+$("fa").onclick=()=>grab($("fe"));
 if(navigator.share){$("fsh").hidden=false;$("fsh").onclick=()=>{if(!$("fb").value.trim()){$("fh").textContent="먼저 피드백 글을 써 주세요.";return}if(!$("fn").value.trim()&&!F.nn){F.nn=true;$("fh").textContent="이름 칸이 비어 있어서 ○○로 나가요. 그대로 보내려면 한 번 더 눌러 주세요.";return}F.nn=false;navigator.share({text:$("ff").textContent}).catch(e=>{if(e.name!=="AbortError")$("fh").textContent="보내기 창이 열리지 않았어요. [글 복사하기]를 눌러 주세요."})}}
 /* 8. 웹앱: 설치·인터넷 없이 열기 */
 const alone=matchMedia("(display-mode:standalone)").matches||navigator.standalone; let ask=null; const UA=navigator.userAgent,IOS=/iPhone|iPad/.test(UA),AND=/Android/.test(UA),INAPP=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|; wv\)/i.test(UA);
