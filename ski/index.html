@@ -45,7 +45,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 </style></head><body>
 <main>
 <h1>아이키즈런 스키 자세비교</h1>
-<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">버전 11.0 · 2026년 12월 22일</p>
+<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">버전 12.0 · 2026년 12월 22일</p>
 <section id="lv"><h2>주니어 기술등급</h2><div id="lvb" role="group" aria-label="주니어 기술등급 고르기"></div><p id="lvt" role="status"></p><details id="lvd" hidden><summary>심사 기준 체크리스트</summary><dl id="lvi"></dl><h3>체크리스트 <span id="lvn"></span><button id="lvr" type="button" hidden>표시 지우기</button></h3><button id="lva" type="button">영상 보고 자동 체크</button><p id="lvs" role="status"></p><ul id="lvp"></ul><p id="lvv" hidden><b>심사영상 내는 급:</b> 15~30초, 슬로프 아래에 서서 찍기(따라가며 찍으면 안 됨), 소리 그대로, 얼굴 확인 장면 넣기, 30MB 이하. 이번 시즌 신청은 2027년 3월 20일까지예요. 선을 그린 영상 말고 원본을 내세요.</p><details id="lvx"><summary>감점·주의 참고</summary><ul id="lvm"></ul><p>이 칸은 연맹 자료가 아니라 교본과 주니어 대회 심사기준을 참고했어요.</p></details><p>기준: 대한스키지도자연맹 26/27 주니어기술등급제 연수회 자료를 쉬운 말로 풀었어요. 자동 체크는 화면으로 짐작한 것이라 틀릴 수 있고, 급 심사가 아니에요.</p></details></section>
 <div id="stage"><canvas id="cv" width="720" height="1280"></canvas>
 <div id="empty"><b>스키 영상을 고르면<br>바로 선이 그려져요</b><span style="font-size:15px">여러 개를 한 번에 골라도 돼요 (8개까지)</span>
@@ -55,14 +55,15 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 <div id="ctl" hidden>
 <div id="vl" role="group" aria-label="영상 바꾸기" hidden></div>
 <div class="row" id="jr" style="margin-bottom:8px" hidden><button id="chain" aria-pressed="true">차례로 이어 보기</button><button id="join" class="main">하나로 이어서 저장</button></div>
-<button id="find" class="main" style="width:100%">잘한 장면 찾기</button>
+<button id="auto" class="main" style="width:100%">잘한 장면 모아 영상 만들기</button>
+<button id="find" style="width:100%;margin-top:8px">잘한 장면 직접 고르기</button>
 <input type="range" id="seek" min="0" max="1000" value="0" aria-label="영상 위치">
 <div class="row"><button id="play">멈추기</button><button id="slow" aria-pressed="false">천천히 보기</button></div>
 <div class="row"><button id="zoom" aria-pressed="true">아이 크게 보기</button><button id="face" aria-pressed="true">얼굴 가리기</button></div>
 <div class="row"><button id="shot">사진 저장</button><button id="rec">영상으로 저장</button></div>
 <div class="row"><button id="par" aria-pressed="true">중심·슬로프 선</button><label class="b">다른 영상 고르기<input type="file" id="pick2" accept="video/*" multiple></label></div>
 </div>
-<section id="best" hidden><h2>잘한 장면 후보</h2><div>마음에 드는 장면을 1~2개 눌러 주세요. (✓ 맞아요, · 부족해요, ? 안 보여요)</div><div id="cand"></div>
+<section id="best" hidden><h2>잘한 장면 후보</h2><div>마음에 드는 장면을 눌러 주세요. 분홍 테두리가 고른 장면이에요. (✓ 맞아요, · 부족해요, ? 안 보여요)</div><div id="cand"></div>
 <div id="mk" hidden><label for="praise" style="display:block;margin-top:12px;font-weight:700">칭찬 한 줄 (고쳐 쓰셔도 돼요)</label><input id="praise" maxlength="60" autocomplete="off">
 <div class="row"><button id="bshot" class="main">사진 만들기</button><button id="bclip" class="main">짧은 영상 만들기</button></div></div></section>
 <div id="app" hidden style="margin:20px 0 12px"><button id="inst" class="main" style="width:100%;min-height:60px;font-size:19px">폰에 앱으로 설치하기</button><p id="how" role="status" hidden style="margin:8px 0 0;padding:12px 14px;border:2px solid var(--sky);border-radius:12px;line-height:1.6;white-space:pre-line;font-size:17px"></p></div>
@@ -273,7 +274,9 @@ async function again(c){ // 그 장면으로 돌아가 다시 그리기
   if((c.i??A.cur)!==A.cur)await sw(c.i);
   await seek(c.t);A.k={...c.k,dx:0,dy:0};A.lm=null;A.wd=c.side?0:1;A.fix={t:V.currentTime,v:c.v};f1=null;A.miss=0;A.snap=true;step();A.last=V.currentTime } // 고른 값과 그림 속 글자가 같게
 A.measure=measure;A.pose3=pose3;
-A.find=async()=>{ if(!mk||!V.duration||A.busy)return; V.pause();A.hold=true;lock(true);$("best").hidden=true;$("mk").hidden=true;A.sel=[];
+// auto(12/22 원장님 '잘한 장면을 2~3개 찾아서 영상을'): 영상마다 3개까지 저절로 골라 순서대로 잇는다. 기준에 두 가지 넘게 맞는 장면 먼저, 모자라면 두 개까지 채운다
+const pick3=(P,vi,gap)=>{ const o=[],sd={},Q=P.filter(c=>c.i===vi); while(o.length<5){ let b=null,bs=1; for(const c of Q){ if(o.some(x=>Math.abs(x.t-c.t)<gap))continue; const v=c.s-(c.out?(sd[c.out]||0)*.35:0); if(v>bs){bs=v;b=c} } if(!b)break; if(b.out)sd[b.out]=(sd[b.out]||0)+1; o.push(b) } return o };
+A.find=async auto=>{ if(!mk||!V.duration||A.busy)return; A.many=!!auto;A.mine=false;$("praise").value="";$("praise").placeholder=auto?"비워 두면 장면마다 칭찬이 들어가요":""; V.pause();A.hold=true;lock(true);$("best").hidden=true;$("mk").hidden=true;A.sel=[];
   const back=A.cur,m1=A.list.length,P=[],bad=[];let span=0;
   try{ for(let vi=0;vi<m1;vi++){ if(m1>1&&A.SE?.find(u=>u.i===vi)?.on===false)continue; if(m1>1||vi!==A.cur)try{await sw(vi)}catch(e){bad.push(vi+1);continue}
     const dur=V.duration,n=Math.min(m1>1?120:240,Math.max(8,Math.floor(dur*4))),R=[];span=Math.max(span,dur);A.pick=!!A.sig;A.k=null;A.lm=null;f1=null;
@@ -281,20 +284,22 @@ A.find=async()=>{ if(!mk||!V.duration||A.busy)return; V.pause();A.hold=true;lock
       const g=A.lm&&A.miss===0?measure(A.lm):null; R.push(g?{...g,t:V.currentTime,k:{...A.k}}:null) }
     P.push(...R.map((m,i)=>{ if(!m)return null; const Q=[R[i-1],m,R[i+1]].filter(Boolean),g=Q.length>1||n<9?grade(Q):null; return g&&{...g,t:m.t,k:m.k,i:vi} }).filter(Boolean)) }
     const out=[]; let sd={};
-    while(out.length<8&&P.length){ let b=-1,bs=1; P.forEach((c,i)=>{ if(out.some(o=>o.i===c.i&&Math.abs(o.t-c.t)<Math.min(5,span/7)))return; const v=c.s-(c.out?(sd[c.out]||0)*.35:0); if(v>bs){bs=v;b=i} }); if(b<0)break; const c=P.splice(b,1)[0]; if(c.out)sd[c.out]=(sd[c.out]||0)+1; out.push(c) } // 왼쪽·오른쪽 턴이 섞이게
+    if(auto)for(let vi=0;vi<m1;vi++)out.push(...pick3(P,vi,4));
+    while(!auto&&out.length<8&&P.length){ let b=-1,bs=1; P.forEach((c,i)=>{ if(out.some(o=>o.i===c.i&&Math.abs(o.t-c.t)<Math.min(5,span/7)))return; const v=c.s-(c.out?(sd[c.out]||0)*.35:0); if(v>bs){bs=v;b=i} }); if(b<0)break; const c=P.splice(b,1)[0]; if(c.out)sd[c.out]=(sd[c.out]||0)+1; out.push(c) } // 왼쪽·오른쪽 턴이 섞이게
     for(const c of out){ await again(c); const q=A.lm&&slope(A.lm),z=q&&["sh","hp","kn"].map(k=>q[k]).filter(x=>x!=null).map(Math.abs); // 보여 줄 바로 그 장면에서도 나란한지 다시 확인
       if(!c.side&&c.c.par&&!(z&&z.length===3&&z.filter(x=>x<=PO).length>=2&&Math.max(...z)<=PB)){c.c.par=false;c.s-=1.6;c.ok=c.ok.filter(k=>k!=="par");c.tags=c.tags.filter(g=>g[0]!=="par")} }
-    { const two=out.filter(c=>c.ok.length>1),g=(two.length?two:out.filter(c=>c.ok.length)).sort((a,b)=>b.ok.length-a.ok.length||b.s-a.s).slice(0,5); out.splice(0,out.length,...g) }
+    if(auto){ const g=[]; for(let vi=0;vi<m1;vi++){ const q=out.filter(c=>c.i===vi&&c.ok.length).sort((a,b)=>b.ok.length-a.ok.length||b.s-a.s),n=Math.min(3,Math.max(2,q.filter(c=>c.ok.length>1).length)); g.push(...q.slice(0,n).sort((a,b)=>a.t-b.t)) } out.splice(0,out.length,...g) }
+    else{ const two=out.filter(c=>c.ok.length>1),g=(two.length?two:out.filter(c=>c.ok.length)).sort((a,b)=>b.ok.length-a.ok.length||b.s-a.s).slice(0,5); out.splice(0,out.length,...g) }
     A.cap=""; $("cand").replaceChildren();
     for(const c of out){ A.clean=false;await again(c); const z=document.createElement("canvas");z.width=720;z.height=1280;z.getContext("2d").drawImage(cv,0,0); // 고를 때는 비교 선까지, 저장할 사진은 노란 선만
       A.clean=true;draw(); const s=c.shot=document.createElement("canvas");s.width=720;s.height=1280;s.getContext("2d").drawImage(cv,0,0);
       const b=document.createElement("button"),th=document.createElement("canvas"),m=document.createElement("i"),x=document.createElement("span");th.width=270;th.height=420;th.getContext("2d").drawImage(z,0,160,720,1120,0,0,270,420);m.textContent="골랐어요";
-      const hd=document.createElement("b");hd.style.display="block";const un=Object.keys(c.tx).filter(q=>c.c[q]==null).length;hd.textContent=`${m1>1?`영상 ${c.i+1} · `:""}${c.side?"옆모습 · ":""}${Object.keys(c.tx).length}개 중 ${c.ok.length}개`+(un?` (${un}개는 안 보임)`:"");x.append(hd);for(const q in c.tx){const e=document.createElement("em");e.style.cssText=`display:block;font-style:normal;font-weight:${c.c[q]?600:400};opacity:${c.c[q]?1:.6}`;e.textContent=(c.c[q]?"✓ ":c.c[q]==null?"? ":"· ")+c.tx[q][0]+(q==="load"&&c.out?`(${c.out})`:"");x.append(e)}b.setAttribute("aria-pressed",false);b.append(th,m,x);b.onclick=()=>choose(c,b);$("cand").append(b) }
-    A.cands=out; $("best").hidden=!out.length; if(m1>1&&A.cur!==back)await sw(back).catch(()=>{}); say((bad.length?`영상 ${bad.join(", ")}은 열지 못했어요. `:"")+(out.length?`후보 ${out.length}개를 찾았어요. 아래에서 골라 주세요.`:"기준에 맞는 장면을 못 찾았어요. 우리 아이를 한 번 누르고 다시 하거나, 더 가까이 찍은 영상으로 해 보세요.")); if(out.length)$("best").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
+      const hd=document.createElement("b");hd.style.display="block";const un=Object.keys(c.tx).filter(q=>c.c[q]==null).length;hd.textContent=`${m1>1?`영상 ${c.i+1} · `:""}${c.side?"옆모습 · ":""}${Object.keys(c.tx).length}개 중 ${c.ok.length}개`+(un?` (${un}개는 안 보임)`:"");x.append(hd);for(const q in c.tx){const e=document.createElement("em");e.style.cssText=`display:block;font-style:normal;font-weight:${c.c[q]?600:400};opacity:${c.c[q]?1:.6}`;e.textContent=(c.c[q]?"✓ ":c.c[q]==null?"? ":"· ")+c.tx[q][0]+(q==="load"&&c.out?`(${c.out})`:"");x.append(e)}b.setAttribute("aria-pressed",false);b.append(th,m,x);b.onclick=()=>choose(c,b);$("cand").append(b);if(auto){A.busy=false;choose(c,b);A.busy=true} }
+    A.cands=out; $("best").hidden=!out.length; if(m1>1&&A.cur!==back)await sw(back).catch(()=>{}); say((bad.length?`영상 ${bad.join(", ")}은 열지 못했어요. `:"")+(out.length?auto?`잘한 장면 ${out.length}개를 찾았어요.`:`후보 ${out.length}개를 찾았어요. 아래에서 골라 주세요.`:"기준에 맞는 장면을 못 찾았어요. 우리 아이를 한 번 누르고 다시 하거나, 더 가까이 찍은 영상으로 해 보세요.")); if(out.length&&!auto)$("best").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
   }catch(e){console.error(e);say("찾다가 멈췄어요. 다시 눌러 주세요.")} finally{A.clean=false;A.hold=false;lock(false);A.last=V.currentTime} };
-function choose(c,b){ if(A.busy)return; const on=b.getAttribute("aria-pressed")!=="true"; if(on&&A.sel.length>=2){say("두 개까지 고를 수 있어요. 하나를 다시 눌러 빼 주세요.");return}
+function choose(c,b){ if(A.busy)return; const on=b.getAttribute("aria-pressed")!=="true"; if(on&&!A.many&&A.sel.length>=2){say("두 개까지 고를 수 있어요. 하나를 다시 눌러 빼 주세요.");return}
   b.setAttribute("aria-pressed",on);A.sel=on?[...A.sel,c]:A.sel.filter(x=>x!==c);$("mk").hidden=!A.sel.length;
-  if(!A.mine){const u=[...new Map(A.sel.flatMap(x=>x.tags).map(g=>[g[0],g])).values()].slice(0,2);$("praise").value=u.length>1?u[0][2]+" "+u[1][1]:(u[0]?.[1]||"")} }
+  if(!A.mine&&!A.many){const u=[...new Map(A.sel.flatMap(x=>x.tags).map(g=>[g[0],g])).values()].slice(0,2);$("praise").value=u.length>1?u[0][2]+" "+u[1][1]:(u[0]?.[1]||"")} }
 /* 주니어 기술등급 1~10급: 원장님이 구해 주신 대한스키지도자연맹 주니어위원회 '2627 주니어기술등급제 레벨2,3 연수회' 자료(7, 14~23쪽)가 기준. 체크리스트는 뜻만 쉬운 말로 풀어 씀(원문 그대로 싣지 않음).
    [종목,색,색코드,{mid,st},사면,체크리스트,감점·주의(연맹 자료에는 없음, 교본·대회 심사기준 참고),경사,턴 폭,턴 수] · 앱이 등급에 맞춰 보는 것은 발 모양(st: A 넓게·P 나란히)과 중심(mid)뿐 */
 const LV=[["스노플라우", "흰색", "#ffffff", {"mid": 1, "st": "A"}, "초급~초중급", ["안정된 자세로 균형 잡고 타기", "A자 모양 지키기", "A자 크기를 바꿔 빠르기 조절하기", "뒤로 많이 빠지거나 윗몸이 흔들리지 않기", "혼자 속도를 줄여 정해진 곳에 안전하게 멈추기"], ["앞이나 뒤로 치우쳐 섬", "양쪽 A자 크기가 다름", "A자 모양이 커졌다 작아졌다 함"], "완사면 약 4~8°", "해당 없음", "약 15~20m 타고 멈추기 2번 이상"],
@@ -409,16 +414,17 @@ $("join").onclick=async()=>{ if(A.rec){A.stop=true;return} if(A.busy||A.list.len
     const b=new Blob(out,{type:mime.split(";")[0]});A.lastJoin=b; if(b.size<2e4)say("영상이 저장되지 않았어요. 화면을 켜 둔 채 다시 눌러 주세요."); else{say(`영상 ${done}개를 하나로 만들었어요.${bad.length?` ${bad.join(", ")}번 영상은 열 수 없어 뺐어요.`:""}`);await save(b,`스키_이어보기_${day()}.${mime.includes("mp4")?"mp4":"webm"}`,true)}
   }catch(e){console.error(e);say("만들다가 멈췄어요. 다시 눌러 주세요.")} finally{ A.rec=null;A.no="";$("join").textContent="하나로 이어서 저장";lock(false);if(A.cur!==back)await sw(back).catch(()=>{});V.playbackRate=A.slow?.5:1;lp();try{await seek(.05);await wait(150);f1=null;A.snap=true;step(true);$("seek").value=0}catch(e){} A.hold=false;A.last=V.currentTime;lab() } };
 /* 7. 고른 장면 → 사진·짧은 영상 (숫자는 넣지 않음) */
-$("find").onclick=()=>A.find(); $("praise").oninput=()=>{A.mine=true};
-$("bshot").onclick=()=>{ const n=A.sel.length; if(!n)return; const s=[...A.sel].sort((a,b)=>a.i-b.i||a.t-b.t),o=document.createElement("canvas"),g=o.getContext("2d"); o.width=1080;o.height=1350;g.fillStyle="#fff";g.fillRect(0,0,1080,1350);
+$("find").onclick=()=>A.find(); $("auto").onclick=async()=>{await A.find(true); if(A.many&&A.sel.length)await $("bclip").onclick()}; $("praise").oninput=()=>{A.mine=true};
+$("bshot").onclick=()=>{ const n=A.sel.length; if(!n)return; if(n>2){say("사진은 두 장면까지 넣을 수 있어요. 두 개만 남기고 눌러 빼 주세요.");return} const s=[...A.sel].sort((a,b)=>a.i-b.i||a.t-b.t),o=document.createElement("canvas"),g=o.getContext("2d"); o.width=1080;o.height=1350;g.fillStyle="#fff";g.fillRect(0,0,1080,1350);
   const w=n>1?532:1080; s.forEach((c,i)=>{const sw=720,sh=Math.min(1280,720*1350/w),cw=sh<1350*720/w?1280*w/1350:720; g.drawImage(c.shot,(720-cw)/2,(1280-sh)/2,cw,sh,i*548,0,w,1350)});
   if($("praise").value.trim())capt(g,$("praise").value.trim(),1080,1350); o.toBlob(b=>{A.lastShot=b;save(b,`잘한장면_${day()}.jpg`)},"image/jpeg",.92) };
 $("bclip").onclick=async()=>{ if(!A.sel.length||A.busy)return; const mime=["video/mp4;codecs=avc1.42E01F","video/mp4","video/webm;codecs=vp9","video/webm"].find(t=>self.MediaRecorder&&MediaRecorder.isTypeSupported(t)); if(!mime){say("이 폰에서는 영상 저장이 안 돼요. 사진으로 만들어 주세요.");return}
-  V.pause();A.hold=true;lock(true);A.clean=true;A.cap=$("praise").value.trim();A.pick=true;V.loop=false;const rate=V.playbackRate;V.playbackRate=1; const out=[],rc=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:6e6});rc.ondataavailable=e=>e.data.size&&out.push(e.data);A.rec=rc;
-  try{ let pz=0; const L=[...A.sel].sort((a,b)=>a.i-b.i||a.t-b.t); for(let i=0;i<L.length;i++){ const c=L[i];if(c.i!==A.cur)await sw(c.i);V.playbackRate=1;if(i&&L[i-1].i!==c.i)pz=0; const a=Math.min(c.t-.3,Math.max(0,pz,Math.min(c.t-2.5,V.duration-5))),z=Math.min(V.duration-.05,a+5);pz=z; say(`짧은 영상 만드는 중… ${i+1}/${L.length} (화면을 그대로 두세요)`);
+  V.pause();A.hold=true;lock(true);A.clean=true;const cap0=$("praise").value.trim(),ln=A.many?4:5;A.cap=cap0;A.pick=true;V.loop=false;const rate=V.playbackRate;V.playbackRate=1; const out=[],rc=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:6e6});rc.ondataavailable=e=>e.data.size&&out.push(e.data);A.rec=rc;
+  try{ let pz=0; const us={},L=[...A.sel].sort((a,b)=>a.i-b.i||a.t-b.t); for(let i=0;i<L.length;i++){ const c=L[i];if(c.i!==A.cur)await sw(c.i);V.playbackRate=1;V.loop=false;if(i&&L[i-1].i!==c.i)pz=0; if(A.many&&!cap0){const u=[...c.tags].sort((a,b)=>(us[a[0]]||0)-(us[b[0]]||0)).slice(0,2);u.forEach(g=>us[g[0]]=(us[g[0]]||0)+1); // 같은 칭찬이 이어지지 않게
+      A.cap=u.length>1?u[0][2]+" "+u[1][1]:u[0]?.[1]||""} const a=Math.min(c.t-.3,Math.max(0,pz,Math.min(c.t-ln/2,V.duration-ln))),z=Math.min(V.duration-.05,a+ln);pz=z; say(`${A.many?"잘한 장면 모으는":"짧은 영상 만드는"} 중… ${i+1}/${L.length} (화면을 그대로 두세요)`);
       await again(c); for(let t=c.t-.25;t>a;t-=.25){await seek(t);f1=null;step()} await seek(a);f1=null;step(); if(!A.lm){A.k={...c.k,dx:0,dy:0};step(true)} A.snap=true;draw(); // 아이를 놓치지 않게 잘한 장면에서 거꾸로 따라가며 시작점으로
       if(i)rc.resume();else rc.start(300); A.hold=false;await V.play().catch(()=>{}); const t0=performance.now(); while(V.currentTime<z&&!V.ended&&performance.now()-t0<12000)await wait(40); V.pause();A.hold=true; if(rc.state==="recording"&&i<L.length-1)rc.pause() }
-    const end=new Promise(r=>rc.onstop=r);rc.stop();await end;A.rec=null; const b=new Blob(out,{type:mime.split(";")[0]});A.lastClip=b; if(b.size<2e4)say("영상이 저장되지 않았어요. 화면을 켜 둔 채 다시 눌러 주세요."); else{say("짧은 영상을 만들었어요.");await save(b,`잘한장면_${day()}.${mime.includes("mp4")?"mp4":"webm"}`,true)}
+    const end=new Promise(r=>rc.onstop=r);rc.stop();await end;A.rec=null; const b=new Blob(out,{type:mime.split(";")[0]});A.lastClip=b; if(b.size<2e4)say("영상이 저장되지 않았어요. 화면을 켜 둔 채 다시 눌러 주세요."); else{say(A.many?`잘한 장면 ${L.length}개를 영상 하나로 만들었어요. 뺄 장면은 아래에서 눌러 빼고 [짧은 영상 만들기]를 다시 누르세요.`:"짧은 영상을 만들었어요.");await save(b,`잘한장면${A.many?"모음":""}_${day()}.${mime.includes("mp4")?"mp4":"webm"}`,true)}
   }catch(e){console.error(e);say("만들다가 멈췄어요. 다시 눌러 주세요.")} finally{A.rec=null;A.clean=false;A.cap="";A.hold=false;lp();V.playbackRate=rate;lock(false);A.last=V.currentTime} };
 /* 8. 웹앱: 설치·인터넷 없이 열기 */
 const alone=matchMedia("(display-mode:standalone)").matches||navigator.standalone; let ask=null; const UA=navigator.userAgent,IOS=/iPhone|iPad/.test(UA),AND=/Android/.test(UA),INAPP=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|; wv\)/i.test(UA);
