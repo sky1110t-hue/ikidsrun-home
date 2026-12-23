@@ -53,11 +53,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;background:var(--soft);color:var(--ink);font-weight:700;text-decoration:none;text-align:center;padding:6px 10px}#fo2,#fa,#oa{margin-top:10px}.row .btn{flex:1 1 130px}.old{border-bottom:1px solid light-dark(#d5e0ec,#2a4365);padding:6px 0}.old summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 #fw,#fd{margin-top:14px}
 :is(#fr,#gr) .u{display:block;height:10px;border-radius:5px;margin:7px 0 2px;background:linear-gradient(90deg,var(--sky) var(--p),light-dark(#dbe5ee,#2a4365) var(--p))}:is(#fr,#gr) em{font-style:normal;font-weight:700;font-size:14px}
-#gh{margin:22px 0 4px;font-size:18px}
+#fi{scroll-margin-top:76px}#fj{margin:10px 0 4px}#gh{margin:22px 0 4px;font-size:18px}
 </style></head><body>
 <main>
 <h1>스키 피드백창</h1>
-<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">나눠 쓰는 판 2.1 · 분석 14.0</p>
+<p id="ver" style="margin:-4px 0 10px;font-size:15px;opacity:.8">나눠 쓰는 판 2.2 · 분석 14.0</p>
 <div id="tabs" role="group" aria-label="화면 바꾸기"><button data-t="0" aria-pressed="true">영상 분석</button><button data-t="1" aria-pressed="false">피드백 쓰기</button><button data-t="2" aria-pressed="false">지난 피드백</button></div>
 <div id="t0">
 <section id="lv"><h2>주니어 기술등급</h2><div id="lvb" role="group" aria-label="주니어 기술등급 고르기"></div><p id="lvt" role="status"></p><details id="lvd" hidden><summary>심사 기준 체크리스트</summary><dl id="lvi"></dl><h3>체크리스트 <span id="lvn"></span><button id="lvr" type="button" hidden>표시 지우기</button></h3><button id="lva" type="button">영상 보고 자동 체크</button><p id="lvs" role="status"></p><ul id="lvp"></ul><p id="lvv" hidden><b>심사영상 내는 급:</b> 15~30초, 슬로프 아래에 서서 찍기(따라가며 찍으면 안 됨), 소리 그대로, 얼굴 확인 장면 넣기, 30MB 이하. 이번 시즌 신청은 2027년 3월 20일까지예요. 선을 그린 영상 말고 원본을 내세요.</p><details id="lvx"><summary>감점·주의 참고</summary><ul id="lvm"></ul><p>이 칸은 연맹 자료가 아니라 교본과 주니어 대회 심사기준을 참고했어요.</p></details><p>기준: 대한스키지도자연맹 26/27 주니어기술등급제 연수회 자료를 쉬운 말로 풀었어요. 자동 체크는 화면으로 짐작한 것이라 틀릴 수 있고, 급 심사가 아니에요.</p></details></section>
@@ -94,7 +94,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sky)}
 <p id="fp" class="past" hidden></p>
 <h2>영상 분석 결과</h2>
 <button id="fs" class="main wide">고른 영상 분석하기</button><p id="fm" role="status">[영상 분석] 화면에서 영상을 먼저 골라 주세요. 영상 없이 메모만으로도 쓸 수 있어요.</p>
-<div id="fr"></div><h3 id="gh">급수 체크리스트</h3><p id="gm"></p><div id="gr"></div><ul id="fx"></ul>
+<button id="fj" class="main wide" hidden>결과지 보기</button><div id="fr"></div><h3 id="gh">급수 체크리스트</h3><p id="gm"></p><div id="gr"></div><ul id="fx"></ul>
 <h2>오늘 연습한 것</h2>
 <textarea id="fo" rows="6" placeholder="연습한 동작, 잘한 것, 고칠 것을 편하게 적어 주세요"></textarea>
 <div class="two"><label>오늘 한 동작<input id="fv" autocomplete="off" placeholder="예: 베이직숏턴"></label><label>몇 번째 강습<input id="fc" autocomplete="off" placeholder="모르면 비워 두세요"></label></div>
@@ -570,7 +570,7 @@ A.eight=U=>{ // 바깥발(B)은 좌우로 두 번 넘게 돈 영상에서만 본
 const put8=U=>{const r=A.eight(U);F.mk=r.E.map(e=>e[0]);F.note=r.E.map(e=>e[1]);F.res=r.E.map(e=>e[2]);F.man=Array(8).fill(false);F.why=r.w;F.done=F.live=true};
 // [영상 보고 자동 체크]와 손으로 누른 체크도 바로 결과지로. 다시 분석하지 않아도 된다
 const lvs0=lvs,level0=level,vmove=()=>{if(A.lv&&!$("fv").value.trim())$("fv").value=LV[A.lv-1][0]};
-lvs=function(){lvs0();const U=(A.SE||[]).filter(u=>u.on&&u.ok);if(U.length)put8(U);take(true);F.live=true;vmove();grows();rows();table();draft();if(U.length)say("자동 체크를 마쳤어요. [피드백 쓰기]에 결과지도 만들었어요.")};
+lvs=function(){lvs0();const U=(A.SE||[]).filter(u=>u.on&&u.ok);if(U.length)put8(U);take(true);F.live=true;vmove();grows();rows();table();draft();if(U.length){say("자동 체크를 마쳤어요. 결과지도 만들었어요.");const b=document.createElement("button");b.type="button";b.textContent="결과지 보기";b.style.cssText="display:block;width:100%;margin-top:10px;background:var(--sky);color:#fff";b.onclick=()=>{if(!A.busy&&!A.rec)seeR()};$("lvs").append(b)}};
 level=function(n,tell){level0(n,tell);if(!tell)return;take();F.live=true;if(gHas(F.g))vmove();grows();table();draft()};
 $("lvp").onchange=()=>{lvc();take();F.live=true;vmove();grows();table();draft()};
 {const z=$("lvr").onclick;$("lvr").onclick=()=>{z();if(F.g){F.g=null;take(true);grows();table();draft()}}}
@@ -598,7 +598,7 @@ function sheet(o){ const X=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"
   const by=(k,f)=>BR.map((r,i)=>i).filter(i=>k.includes(st(i))).sort((a,b)=>f*((o.res[a]?.s??5)-(o.res[b]?.s??5))),top=by([0],-1)[0],nx=by([2],1)[0]??by([1],1)[0]; let b="",y=236;
   [0,1,2].forEach((k,n)=>{b+=R(52+n*330,y,316,118,20,"#fff")+R(52+n*330,y,14,118,7,C[k][1])+T(92+n*330,y+74,34,700,I,C[k][0])+T(338+n*330,y+80,58,800,I,cnt(k),'text-anchor="end"')}); y+=138;
   [[top,"오늘 제일 잘한 것","#e6f5ec"],[nx,"다음에 볼 것 하나","#fff6d8"]].forEach(([i,h,c])=>{if(i==null)return;b+=R(52,y,976,92,18,c)+T(80,y+57,30,700,S,h)+T(360,y+58,34,800,I,`${BR[i][0]}: ${BR[i][1]}`);y+=104});
-  let hd=-1;BR.forEach((r,i)=>{ const k=st(i);if(k===3)return;const g=i>>2;if(g!==hd){if(hd>=0)y+=16;hd=g;b+=T(52,y+48,36,800,I,g?"앞에서 볼 때":"옆에서 볼 때");y+=64} const q=o.res[i],L=wrap(o.note[i]||r[1],29.5),h=92+L.length*42;
+  let hd=-1;BR.forEach((r,i)=>{ const k=st(i);if(k===3)return;const g=i>>2;if(g!==hd){if(hd>=0)y+=16;hd=g;b+=T(52,y+48,36,800,I,g?"앞에서 볼 때":[0,1,3].some(n=>st(n)!==3)?"옆에서 볼 때":"기본 자세");y+=64} const q=o.res[i],L=wrap(o.note[i]||r[1],29.5),h=92+L.length*42;
     b+=R(52,y,976,h,0,"#fff")+T(76,y+52,34,800,I,r[0])+R(872,y+18,136,50,12,C[k][1])+T(940,y+52,27,800,C[k][2],C[k][0],M);
     if(q&&!o.man[i]){for(let n=0;n<10;n++)b+=R(334+n*42,y+26,36,30,6,n<q.s?C[k][1]:"#e3ebf2");b+=T(812,y+53,32,800,I,q.s+"/10",M)} else if(o.man[i]&&o.mk[i])b+=T(334,y+52,28,600,S,"강사가 직접 봤어요");
     L.forEach((t,n)=>b+=T(76,y+104+n*42,31,500,I,t)); y+=h+6 });
@@ -610,7 +610,9 @@ function sheet(o){ const X=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"
   const d=o.date.split("-"),H=y+150; return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${H}" font-family="Pretendard,'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif"><rect width="1080" height="${H}" fill="#eef4f9"/>${T(52,116,66,800,I,"스키 자세 결과지")}${T(52,180,33,500,S,`${+d[1]}월 ${+d[2]}일`+(o.mv?` · 오늘 한 동작: ${o.mv}`:""),o.mv.length>22?'textLength="976" lengthAdjust="spacingAndGlyphs"':"")}${b}${T(52,y+44,27,500,S,"칸은 영상에서 10번 중 잘 된 횟수예요. 8번 이상 잘함, 5~7번 조금 더, 4번 이하 연습.")}${T(52,y+82,27,500,S,"찍은 방향에 따라 달라지는 참고값이에요. 급수 심사 결과가 아니라 연습할 때 봐요.")}${T(52,y+120,27,700,S,NM())}</svg>` }
 const png=async s=>{const i=new Image();i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);await i.decode();const c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext("2d").drawImage(i,0,0);return new Promise(r=>c.toBlob(r,"image/png"))};
 const isR=r=>Array.isArray(r)&&r.some(Boolean), has=()=>isR(F.res)||gHas(F.g);
-let tq=0; async function table(){const q=++tq,R=has(),b=R?await png(sheet({mk:F.mk,res:F.res,man:F.man,note:F.note,g:F.g,mv:$("fv").value.trim(),date:F.id?F.id.slice(0,10):today()})):await A.tbl(F.mk.flatMap((v,i)=>v===2?[i]:[]),$("fv").value.trim());if(q!==tq)return;F.png=b;$("fg").textContent=R?"결과지 저장":"기준표 저장";$("fi").alt=R?"영상으로 잰 스키 자세 결과지":"오늘 연습을 표시한 스키 자세 기준표";const o=$("fi").src;$("fi").src=URL.createObjectURL(b);if(o)URL.revokeObjectURL(o)}
+// 결과지는 화면 맨 아래에 있어서 바로 가는 단추를 둔다(12/23 원장님 "나눠 쓰는 판에는 이렇게 안 나오는 것 같은데")
+const seeR=()=>{tab(1);setTimeout(()=>$("fi").scrollIntoView({block:"start"}),250)}; $("fj").onclick=seeR;
+let tq=0; async function table(){const q=++tq,R=has(),b=R?await png(sheet({mk:F.mk,res:F.res,man:F.man,note:F.note,g:F.g,mv:$("fv").value.trim(),date:F.id?F.id.slice(0,10):today()})):await A.tbl(F.mk.flatMap((v,i)=>v===2?[i]:[]),$("fv").value.trim());if(q!==tq)return;F.png=b;$("fj").hidden=!R;$("fg").textContent=R?"결과지 저장":"기준표 저장";$("fi").alt=R?"영상으로 잰 스키 자세 결과지":"오늘 연습을 표시한 스키 자세 기준표";const o=$("fi").src;$("fi").src=URL.createObjectURL(b);if(o)URL.revokeObjectURL(o)}
 /* 글쓰기 */
 const RULE=`너는 어린이 스키 강사(원장님)가 강습한 날 저녁에 엄마께 카톡으로 보내는 피드백 글을 대신 쓴다. 아래 [자료]에 있는 것만 쓴다.
 지킬 것

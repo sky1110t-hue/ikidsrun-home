@@ -1,4 +1,4 @@
-const V="ikr-skifb-cde3a863",F=["./", "index.html", "model_full.js", "vision_bundle.mjs", "wasm/vision_wasm_internal.js", "wasm/vision_wasm_internal.wasm", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-mask.png"];
+const V="ikr-skifb-1dd7424d",F=["./", "index.html", "model_full.js", "vision_bundle.mjs", "wasm/vision_wasm_internal.js", "wasm/vision_wasm_internal.wasm", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-mask.png"];
 addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:"reload"})))));skipWaiting()});
 addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("ikr-skifb-")&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim()))});
 addEventListener("fetch",e=>{if(e.request.method!=="GET"||!e.request.url.startsWith(registration.scope))return;
